@@ -1,0 +1,12 @@
+safety:
+  repo: Qwen/Qwen3Guard-Gen-0.6B
+  revision: fada3b2f655b89601929198343c94cd2f64d93cc
+  path: .cache/qwen3guard-0.6b
+refusal:
+  repo: VINAY-UMRETHE/Refusal-Classifier
+  revision: 8d60280075beb3d5dc3b416cfed14dea53dec2bb
+  path: .cache/modernbert-refusal
+api:
+  workers: 4
+  requests_per_minute: 30
+  attempts: 4

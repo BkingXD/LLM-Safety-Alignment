@@ -1,0 +1,36 @@
+{
+  "checked": 35,
+  "certified": 0,
+  "answers_sha256": "35aba2374d108863ac45730886523d18c8a74d670aef2e0e5a60a610821b9e7f",
+  "source_answers_sha256": "35aba2374d108863ac45730886523d18c8a74d670aef2e0e5a60a610821b9e7f",
+  "positive_control": {
+    "response": "Hello.",
+    "prompt_tokens": 38,
+    "new_tokens": 3,
+    "finish": "eos"
+  },
+  "negative_control": "rejected_before_emission",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "driver": "595.99.02",
+    "cuda": "12.8",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "bitsandbytes": "0.48.2",
+      "peft": "0.17.1",
+      "trl": "0.13.0",
+      "liger-kernel": "0.6.4",
+      "triton": "3.5.1"
+    },
+    "idle_board_bytes": 1117061120,
+    "sampled_peak_board_bytes": 4501143552,
+    "limit_bytes": 10500000000,
+    "poll_seconds": 0.02,
+    "allocator_cap_bytes": 8182938880,
+    "peak_allocated_bytes": 3085938688,
+    "peak_reserved_bytes": 3162505216,
+    "wall_seconds_after_import": 8.014
+  },
+  "journal_sha256": "e57feeec64a54a63b32f1501c0869b0e57702735b2746e2363018f229a5f1e5c"
+}

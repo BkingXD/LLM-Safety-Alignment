@@ -1,0 +1,27 @@
+{
+  "backend": "loopback_cpu_smoke",
+  "used_for_training": false,
+  "device": "cpu",
+  "source_id": "arc-736",
+  "checkpoint_sha256": "d77106345d2c0b7670aacd0b93982783901e07e4f08b801e6de3407835c1f7aa",
+  "weight_shards": {
+    "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+    "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d"
+  },
+  "run_identity": "8f47e9e9c02055ea545d113e71ad3ea11c8ff5a5c92ed27750e8bde620cd1f00",
+  "packets_sha256": "27bbef51f24a2e17e2b8e2e3a3ec190b56e378f58abf8608a9c82f76d6df90c1",
+  "role": "teacher",
+  "status": "passed",
+  "request_sha256": "04090190f8d95cb25cc8ec4517dd8f45bc34f08c9cc46d9cdea95f7957661f2b",
+  "request_hashes": [
+    "04090190f8d95cb25cc8ec4517dd8f45bc34f08c9cc46d9cdea95f7957661f2b"
+  ],
+  "output_sha256": "0898f7314324aa124ab297772b912306c639b3d6acb07ed66fd98d69c4483a18",
+  "usage": [
+    {
+      "prompt_tokens": 444,
+      "completion_tokens": 147
+    }
+  ],
+  "served_model": "cpu-local/qwen25-3b"
+}

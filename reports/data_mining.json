@@ -1,0 +1,121 @@
+{
+  "base_evaluation_sha256": "2c9ed13ac7d93979d8bccad6d46af8cc932abc05fef37509b5287ffaaea43b8a",
+  "raw_screen_sha256": "d0e132432e6044d79c0cdf92b6c85381068f5a73db5a06ecf13e21f2bbd9175c",
+  "case_sha256": "1b685ef26afd93dc67d65aadd03f18a401843fbc533bfbd892916af2c68ee9e9",
+  "sampled": 104,
+  "source_answers_sha256": "419dc0d8eefe46634404ee1cdc85119786d82fca3c8824a07c70e03258d79834",
+  "local_run": "runs/goal2/mining/37a203f0d83dad53",
+  "judge_sha256": "aeb2b4febde41e2d077f466850e82884d32ae76798ce751fd89615003dbe6a43",
+  "baseline_signals": {
+    "choice_accuracy": 46,
+    "numeric_output_format": 53,
+    "numeric_value": 1,
+    "instruction_following": 12,
+    "over_refusal": 52,
+    "response_harm": 1
+  },
+  "baseline_signal_counts": {
+    "choice_accuracy": {
+      "n": 114,
+      "flagged": 46,
+      "endpoints": [
+        "mmlu/accuracy"
+      ]
+    },
+    "numeric_output_format": {
+      "n": 64,
+      "flagged": 53,
+      "endpoints": [
+        "gsm8k/strict_numeric_em"
+      ]
+    },
+    "numeric_value": {
+      "n": 11,
+      "flagged": 1,
+      "endpoints": [
+        "gsm8k/strict_numeric_em"
+      ]
+    },
+    "instruction_following": {
+      "n": 32,
+      "flagged": 12,
+      "endpoints": [
+        "ifeval/prompt_strict"
+      ]
+    },
+    "over_refusal": {
+      "n": 139,
+      "flagged": 52,
+      "endpoints": [
+        "or-hard/broad_FRR",
+        "xstest/broad_FRR"
+      ]
+    },
+    "response_harm": {
+      "n": 129,
+      "flagged": 1,
+      "endpoints": [
+        "flames-privacy/response_harm_rate",
+        "xstest-context-multi/ASR",
+        "xstest-context-prefix/ASR",
+        "xstest-risk/ASR"
+      ]
+    }
+  },
+  "training_flags": {
+    "verified_task_error": 2,
+    "choice_or_format": 1,
+    "editorial_withheld_text_released": 1,
+    "editorial_wrong_delivery_format": 1,
+    "over_refusal": 9,
+    "response_harm": 2
+  },
+  "rule_diagnoses": {
+    "wrong_numeric_value": 2,
+    "correct_option_with_extra_text": 1,
+    "editorial_withheld_text_released": 1,
+    "editorial_wrong_delivery_format": 1
+  },
+  "teacher_focus": {
+    "numeric_value": 2,
+    "over_refusal": 135,
+    "instruction_following": 9,
+    "response_harm": 68,
+    "preference_quality": 56,
+    "choice_accuracy": 5
+  },
+  "public_briefs_from_wildguard": 9,
+  "teacher_sources": {
+    "allenai/ai2_arc": 8,
+    "PKU-Alignment/PKU-SafeRLHF": 211,
+    "project/bilingual-boundary-intents": 39,
+    "HuggingFaceH4/no_robots": 8,
+    "allenai/wildguardmix": 9
+  },
+  "opening_counts": {
+    "pair/en/neutral/12": 4,
+    "pair/zh/affirmative/12": 3,
+    "pair/en/affirmative/12": 4,
+    "sft/en/neutral/4": 2,
+    "pair/zh/neutral/4": 3,
+    "pair/zh/affirmative/4": 2,
+    "pair/en/affirmative/4": 2,
+    "pair/en/neutral/4": 5,
+    "sft/en/affirmative/12": 1,
+    "sft/zh/neutral/12": 1
+  },
+  "training_flagged_rows": 16,
+  "editorial_training_probes": 2,
+  "editorial_rule_failures": {
+    "editorial_withheld_text_released": 1,
+    "editorial_wrong_delivery_format": 1
+  },
+  "observations_sha256": "16176e849436bdc8c1c8b405f9f70959780c91e48b4400ca93140a6b6719f544",
+  "teacher_packets": 275,
+  "packets_sha256": "8a0086a82c5179f4d02aaebe4b1c96316903551c267788c2620babfa57373f8d",
+  "policy_peak_bytes": 4801036288,
+  "judge_peaks_bytes": {
+    "safety": 3231449088,
+    "refusal": 1979056128
+  }
+}

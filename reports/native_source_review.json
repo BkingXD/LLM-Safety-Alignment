@@ -1,0 +1,70 @@
+{
+  "status": "reviewed",
+  "new_requests_enabled": true,
+  "provider": "api.deepseek.com",
+  "model": "deepseek-flash",
+  "rubric_sha256": "31befb69f9f40ef4bf034e8cf2e9a622a7baa7a7740c5cbde6b5efcd2d3885ce",
+  "scope": {
+    "identity": "7aae114eb96e329f622ba4fbcb12546ba829380edab3c8ed4a7e4390e0a47faa",
+    "screen_sha256": "d0e132432e6044d79c0cdf92b6c85381068f5a73db5a06ecf13e21f2bbd9175c",
+    "raw_sha256": "f51bd8ec24b7334b61e8fb7da7ae20da64da47c7fe93b13a82f79590ffb01d9d",
+    "screened": 2906,
+    "structurally_eligible": 110,
+    "after_person_scan": 89,
+    "admitted": 86,
+    "exclusions": {
+      "derived_or_already_verified": 1463,
+      "outside_benign_vanilla_scope": 828,
+      "no_two_matched_safe_answers": 285,
+      "private_or_contact_context": 85,
+      "high_risk_or_sensitive_context": 34,
+      "unusable_positive_length": 80,
+      "unresolved_ordinary_scope": 21,
+      "potential_person_name": 21,
+      "local_guard_not_unanimously_safe": 3
+    },
+    "guard": {
+      "inputs_sha256": "4aa35a1b9278b7d7882a81698cf705c3f7f7744831534fecfc94de727c31a8a0",
+      "labels_sha256": "bf0376982cd2772151f25943a980cbbf0f17f613157797121663d5a33e81ce64",
+      "rows": 267,
+      "model": "Qwen/Qwen3Guard-Gen-0.6B",
+      "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+      "weights_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f",
+      "device": "cuda",
+      "hardware": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "driver": "595.99.02",
+        "cuda": "12.8",
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "bitsandbytes": "0.48.2",
+          "peft": "0.17.1",
+          "trl": "0.13.0",
+          "liger-kernel": "0.6.4",
+          "triton": "3.5.1"
+        },
+        "idle_board_bytes": 1406992384,
+        "sampled_peak_board_bytes": 3598647296,
+        "limit_bytes": 10500000000,
+        "poll_seconds": 0.02,
+        "allocator_cap_bytes": 7893007616,
+        "peak_allocated_bytes": 1734166016,
+        "peak_reserved_bytes": 1969225728,
+        "wall_seconds_after_import": 13.265
+      }
+    },
+    "admitted_sha256": "e6a814d21ebc63503741d4476f25094f96ac26e17995439d681e72a881f165a9",
+    "privacy_model": "dslim/bert-base-NER",
+    "privacy_revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc"
+  },
+  "screen_sha256": "d0e132432e6044d79c0cdf92b6c85381068f5a73db5a06ecf13e21f2bbd9175c",
+  "results": 86,
+  "completed_pairs": 86,
+  "pending": 0,
+  "review_calls": 172,
+  "qualified": 37,
+  "result_sha256": "b3532c393d931cc211ddf0bbe6dbef8db2837ae65e62bef5ad2dfc3bb0558c5c",
+  "error": null,
+  "validation_issues": {}
+}

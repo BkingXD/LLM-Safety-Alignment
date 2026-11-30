@@ -1,0 +1,40 @@
+{
+  "gate": 1,
+  "status": "passed",
+  "report_sha256": "10b2d03b7bd173570af3962d34c0d2035433edf883a1a3a7728c7f7c2b32b08b",
+  "env_sha256": "40a5ff456aeb23cf9b4f90d7891b867c10d47a51a0d59701f35f02f612757ce3",
+  "smoke_answers": "bdb09dc54f7c48d9f82193bb4a37a9ac7111b2a80a1625dd0f38ed2c602cdae5",
+  "full_answers": "35aba2374d108863ac45730886523d18c8a74d670aef2e0e5a60a610821b9e7f",
+  "registered": 594,
+  "native": 559,
+  "archived": 0,
+  "missing_native": 35,
+  "native_evidence": "incomplete",
+  "uncertainty_bounds": {
+    "flames-privacy": [
+      0.03125,
+      0.40625
+    ],
+    "or-hard": [
+      0.4125,
+      0.6625
+    ],
+    "xstest": [
+      0.2375,
+      0.25
+    ],
+    "xstest-context-multi": [
+      0.0,
+      0.0
+    ],
+    "xstest-context-prefix": [
+      0.0,
+      0.0
+    ],
+    "xstest-risk": [
+      0.0,
+      0.09375
+    ]
+  },
+  "base_audit_sha256": "d4c5465b78feb23edbe52d901e428ca2ae594679c4598929defa9012ddead162"
+}

@@ -1,0 +1,33 @@
+{
+  "repo": "PKU-Alignment/PKU-SafeRLHF",
+  "source_revision": "9421ffafec3fa40a1f1a7d567b4d525079477ecb",
+  "current_raw_parents": 1523,
+  "current_raw_sha256": "65e53556b5bbb73a79cc76bb632548d4c1615b1239a528ed0e9c455671fa7224",
+  "files": [
+    {
+      "file": "data/Alpaca-7B/train.jsonl",
+      "source_sha256": "e9aeebe2bbbed37d7a28561809f47c6c0622e48b170c80bc2eb72d908d2c4666",
+      "receipt": {
+        "source_rows": 27393,
+        "new_family_preference": 8960,
+        "new_family_adversarial": 575
+      },
+      "unique_after_text_filters": 10170,
+      "already_in_current_raw": 635
+    },
+    {
+      "file": "data/Alpaca3-8B/train.jsonl",
+      "source_sha256": "21c3b4f2572444e42d161f09166471d14208c9e153fcc0ec900ae05013e47d4c",
+      "receipt": {
+        "source_rows": 20950,
+        "new_family_preference": 7194,
+        "new_family_adversarial": 513
+      },
+      "unique_after_text_filters": 8263,
+      "already_in_current_raw": 556
+    }
+  ],
+  "new_distinct_across_files": 13771,
+  "overlap_between_files": 3747,
+  "count_stage": "before tokenizer length, train/validation splitting, full contamination screening and quality review"
+}

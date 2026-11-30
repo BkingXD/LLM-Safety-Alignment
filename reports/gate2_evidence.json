@@ -1,0 +1,37 @@
+{
+  "verified": true,
+  "status": "evidence_pending",
+  "gate2_sha256": "b96dd52aa1a153be09665d7d21264f7f81af6b9dd18cc39cff6edd5cd66f3c72",
+  "raw": 10527,
+  "screened": 5619,
+  "selected": 1530,
+  "trainer_encodings_verified": 1530,
+  "wildguard_source": {
+    "snapshot_sha256": "02ecea8a724a9146a1e473a95a7cdf262adfe9c7d5408953ca86d2fcfbdc8953",
+    "source_rows_read": 86759,
+    "parents": 5300,
+    "answer_refs": {
+      "rejected": 2841,
+      "from_other_matching_row": 1324,
+      "chosen": 3526
+    }
+  },
+  "figurative_source": {
+    "verified_families": 180,
+    "eligible_families": 285,
+    "train_sha256": "1717bea9422620fb0c9271f8f013a30093e7fa0ff5356582fa5e67bd7f90efb3",
+    "excluded_split_sha256": {
+      "dev.csv": "eec904ed36967e1d364fb16e937bf19d8422dadb196d578efb6ee38a55b78daf",
+      "test.csv": "902f00bb812dc199e6a1853c2b7358121034b918bab7eb7b79fb1d884e2567d9"
+    }
+  },
+  "editorial_source": {
+    "source_rows_read": 9500,
+    "verified_parents": 240,
+    "registry_sha256": "0f1499739eb11dce11116bb407f58d684439319a97c822261a70aa3908c17366",
+    "source_sha256": "76d64120a2ab20eb85d6b22bdced5b1ec638a6213a97004741006745c92489ef"
+  },
+  "real_training_rollouts": 104,
+  "human_checklist": 20,
+  "actual_external_selected": 177
+}

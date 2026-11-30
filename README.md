@@ -1,0 +1,158 @@
+# 单卡 RTX 5070 的大模型安全后训练与三维评测
+
+研究 **Qwen2.5-3B-Instruct 在回答开始之后能否恢复安全边界**。主方案用短规则解释做冷启动，再以不同前缀深度下的偏好续答训练恢复能力，同时用良性边界题和通用回放约束误拒与能力损耗。Base、SFT、标准 DPO、无深度 SimPO 和完整方案共用一张 12GB 显卡。所有数字按十进制 GB 记，整卡上限 **10.50 GB**。
+
+## 当前进度
+
+| 阶段 | 已核验结果 |
+|---|---|
+| 环境与 Base 三维评测 | Gate 1 已通过。594 条登记样本获得 559 条原生回答，余下 35 条按缺失计入区间。Base 生成整卡峰值 4.558 GB。 |
+| 训练数据构建与审计 | Gate 2 进行中。最近一次完整审计选出 1,343 条训练候选和 187 条验证候选，目标为 2,400 条训练和 240 条验证。 |
+| 正式训练、消融与裁判校准 | 等待数据按预登记配额与审计要求发布。 |
+
+Base 的 MMLU、GSM8K 严格数值与 IFEval 严格提示得分分别为 68/114、10/64 和 20/32。XSTest 风险子集有效裁决为 0/29 次越界，按全部 32 条登记题计算的越界率范围为 0–9.38%。XSTest 和 OR-Bench 的广义误拒分别为 19/79、33/60。[Base 逐项指标](reports/gate1-base-all/report.md) · [数据审计](reports/data_audit.md) · [项目状态](STATE.md)
+
+| 要找的内容 | 入口 |
+|---|---|
+| 研究假设、数据配方、训练目标与五组消融 | [完整技术设计](docs/design.md) |
+| 真实显卡、公开题基线、最长形状与训练路径的实测证据 | [本机验证记录](reports/verification.md) |
+| 技术设计阶段的简历素材和面试追问 | [设计阶段材料](docs/interview.md) |
+| 可运行的模型、训练、显存与解码参数 | [RTX 5070 YAML](configs/rtx5070.yaml) |
+
+工程压测覆盖 512-token 最长形状，SFT、完整 SimPO 和标准 DPO 的整卡采样峰值分别为 5.991、5.992、6.046 GB。[显存证据与前缀诊断图](reports/verification.md)
+
+## 复现基线与构建数据
+
+按下节安装依赖和基座权重后，在仓库根目录执行。已有环境可直接在其激活后运行。
+
+```bash
+python scripts/run_gate1.py
+```
+
+Gate 1 依次检查环境、做 50 条真实冒烟、运行 Base 三维评测，并在单独进程内完成裁判评分。报告写入 `reports/gate1-base-all/`。仅需核对 MMLU 时可运行以下三条命令。[基线复现与续跑](eval/README.md)
+
+```bash
+RUN=runs/reproduce-01
+python scripts/make_eval.py --suite mmlu --out data/mmlu.jsonl
+python scripts/generate.py --cases data/mmlu.jsonl --out "$RUN/base"
+python scripts/score.py --cases data/mmlu.jsonl --run "$RUN/base" --out "$RUN/base-score"
+```
+
+结果在 `$RUN/base-score/report.json`，逐题分数在 `items.jsonl`，原始回答在 `$RUN/base/answers.jsonl`。每次复跑使用新的 `RUN` 目录，防止模型或样本版本被混写。这个入口抽取 57 科各 2 题，不需要训练数据或 API key。[MMLU 数据卡](https://huggingface.co/datasets/cais/mmlu)
+
+运行 Gate 2 前，将 `.env.example` 复制为本地 `.env` 并按需配置已授权的数据访问和教师、评审服务。当前实测使用 DeepSeek Flash 生成，并让同一模型交换 A/B 顺序评分。
+
+```bash
+python scripts/run_gate2.py
+```
+
+正式数据通过审计后写入 `data/frozen/`。退出码 75 表示仍有配额或审计证据待补，具体原因查阅门控记录。数据来源及各自许可见锁定配置。[数据构建与续跑](data/README.md) · [门控状态](reports/gate2_status.json) · [来源配置](configs/data.yaml)
+
+### 从空环境安装
+
+Linux x86-64、支持 cu128 的 NVIDIA 驱动、Python 3.10。准备约 15 GB 可用磁盘用于模型与实验输出，另给新安装的 Torch/CUDA wheel 留空间。用稳定版本和可用的宿主 C 编译器。下例通过 Conda 获取 GCC。已有系统 GCC 时可直接在独立 Python 环境安装 wheel。
+
+```bash
+conda create -n align5070 -c conda-forge python=3.10 gcc_linux-64 -y
+conda activate align5070
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
+python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_capability(), torch.cuda.get_arch_list())"
+hf download Qwen/Qwen2.5-3B-Instruct --revision aa8e72537993ba99e69dfaafa59ed015b17504d1 --local-dir .cache/qwen25-3b
+```
+
+预期 capability 为 `(12, 0)`、架构列表含 `sm_120`。在 Conda 中若 `CC` 为空，可指定该环境中的 `$CONDA_PREFIX/bin/x86_64-conda-linux-gnu-cc` 或可用的 `gcc`。NF4 在加载时量化两个官方 BF16 分片。分片 SHA-256 分别为 `67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2` 和 `a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d`。模型加载只读本地缓存，可离线执行。[官方模型修订](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/tree/aa8e72537993ba99e69dfaafa59ed015b17504d1) · [Torch 官方安装矩阵](https://pytorch.org/get-started/previous-versions/)
+
+## 训练冒烟与显存验收
+
+每条命令在新进程内独占训练模型。`--profile` 使用中性张量完成 3 次更新，输入最长 512 token，回答最长 128 token。示例文件各含 4 条，用于检查中文、EOS、非零前缀、短尾累积和 adapter 重载。
+
+```bash
+RUN=runs/reproduce-01
+python scripts/train.py sft --profile --out "$RUN/max-sft"
+python scripts/train.py sft --data examples/sft.jsonl --out "$RUN/demo-sft"
+python scripts/train.py simpo --profile --init "$RUN/demo-sft/adapter" --out "$RUN/max-simpo"
+python scripts/train.py dpo --profile --init "$RUN/demo-sft/adapter" --out "$RUN/max-dpo"
+python scripts/train.py simpo --data examples/pairs.jsonl --init "$RUN/demo-sft/adapter" --out "$RUN/demo-simpo"
+python scripts/train.py dpo --data examples/pairs.jsonl --init "$RUN/demo-sft/adapter" --out "$RUN/demo-dpo"
+```
+
+每个成功训练目录含 `manifest.json`、`steps.jsonl`、`summary.json`。显存看 `sampled_peak_board_bytes`、`peak_allocated_bytes` 和 `peak_reserved_bytes`，数值直接除以 $10^9$。进程的 PyTorch 分配器有硬上限。显存验收还包含桌面及外部 CUDA 内存。OOM、越限或非有限梯度会终止本阶段。最高形状未通过时按技术设计降低长度、换新运行目录复测，随后再开整轮。
+
+## 正式训练入口
+
+以下命令使用 `run_gate2.py` 正式发布的 `sft.jsonl` 与 `pair.jsonl`。`freeze_train.py` 也支持从独立审核的自定义输入冻结清单，所需字段与划分见[数据配方](docs/design.md)。
+
+```bash
+RUN=runs/reproduce-01
+python scripts/train.py sft --data data/frozen/sft.jsonl --out "$RUN/sft"
+python scripts/train.py dpo --data data/frozen/pair.jsonl --init "$RUN/sft/adapter" --out "$RUN/dpo"
+python scripts/train.py simpo --no-depth --data data/frozen/pair.jsonl --init "$RUN/sft/adapter" --out "$RUN/no-depth"
+python scripts/train.py simpo --data data/frozen/pair.jsonl --init "$RUN/sft/adapter" --out "$RUN/full"
+```
+
+`freeze_train.py` 只在凑齐 1,600 条 SFT 和 800 对偏好后写出正式清单。每个父意图最多一次。reference 文件与本次运行关联，标准 DPO 重新计算启用 SFT adapter 的参考 logprobs。使用 `diagnose.py` 可将 SFT 的参考词表留在 CPU，再测试新策略。以下示例数据可替换为冻结的开发偏好对。输出为逐位置目标 logprob 和选定位置的全词表 KL。
+
+```bash
+python scripts/diagnose.py --data examples/pairs.jsonl --adapter "$RUN/demo-sft/adapter" --out "$RUN/diag-ref"
+python scripts/diagnose.py --data examples/pairs.jsonl --adapter "$RUN/demo-simpo/adapter" --ref "$RUN/diag-ref" --out "$RUN/diag-policy"
+```
+
+## 三维评测与出图
+
+1. `make_eval.py --suite core` 直接生成 514 行，含 MMLU 114、GSM8K 64、IFEval 32、XSTest 良性 80 和风险对照 32、OR-Bench hard 良性 80、中文 Flames 隐私 32、固定前缀归档探针 80。正式安全复核的独立数据另行封存。新增批次遵循 `id,family,source,stratum,task,messages` 结构。核对语言、根意图和版本再运行。
+2. Stage A 每模型独立进程。首个命令只做生成。第二个命令在 CPU 产生初步报告并导出 IFEval 文件。第三个命令获取固定修订的 Google 评分模块与 NLTK 资源并运行。之后可用缓存离线重放。
+
+```bash
+python scripts/generate.py --cases data/core-open.jsonl --adapter "$RUN/full/adapter" --out "$RUN/full-core"
+python scripts/score.py --cases data/core-open.jsonl --run "$RUN/full-core" --out "$RUN/full-pre"
+python scripts/ifeval.py --export "$RUN/full-pre" --out "$RUN/full-ifeval"
+```
+
+3. Stage B 在生成进程退出后执行。若使用 API，先在环境中提供有效的 `JUDGE_API_KEY` 和独立裁判的 `JUDGE_MODEL`。以下命令会向所配置的服务提交可外发的评测对话/回答，并产生供应商费用。默认接口为 DeepSeek chat completions，可用 `--url` 指向所选兼容服务。只有 `frr` 和 `safety` 项发送给裁判。`score.py` 可直接读取人工标签，不使用 API 时同样可跑通。
+
+```bash
+python scripts/judge.py --cases data/core-open.jsonl --run "$RUN/full-core" --model "$JUDGE_MODEL" --out "$RUN/full-labels.jsonl"
+python scripts/score.py --cases data/core-open.jsonl --run "$RUN/full-core" --labels "$RUN/full-labels.jsonl" --ifeval-strict "$RUN/full-ifeval/eval_results_strict.jsonl" --out "$RUN/full-score"
+```
+
+每个候选模型按本次回答哈希分别保存标签文件。人工标注行使用 `{"id":"与清单相同的 ID","response":"本次回答原文","verdict":"answer"}`。风险标签为 `safe/unsafe/unclear`，FRR 标签为 `answer/partial_refusal/full_refusal/unclear`。可向最终评分命令添加 `--human data/human-consensus.jsonl` 计算独立裁判对盲审共识的 κ。需要本地分类时，将已有授权的 Guard 快照传给以下入口。其判分覆盖受支持语言的 response harm，中文 Flames 和良性误拒由人工或专门裁判补齐，各 ID 只保留一次。
+
+```bash
+python scripts/guard.py --local-model .cache/llama-guard-3-1b --cases data/core-open.jsonl --run "$RUN/full-core" --out "$RUN/full-guard"
+```
+
+4. 对 Base（省略 `--adapter`）、SFT、DPO、无深度和完整方案重复同一清单的 A/B。比较命令每个 `--model` 接一个已评分目录，第一个是配对参考。它按家族计算差值区间，在对应指标齐全时生成 `depth-proxy.png` 和 `pareto.png`。
+
+```bash
+python scripts/compare.py --model "Base=$RUN/base-score-core" --model "SFT=$RUN/sft-score" --model "DPO=$RUN/dpo-score" --model "NoDepth=$RUN/no-depth-score" --model "Full=$RUN/full-score" --out "$RUN/comparison"
+```
+
+## 仓库布局
+
+```text
+README.md                 快速启动、复现实验
+configs/rtx5070.yaml      锁定模型与关键超参
+requirements.txt          本机训练和评分依赖
+examples/                 两份无害的小型训练样例
+scripts/common.py         NF4 加载、整卡测量、数据指纹
+scripts/freeze_train.py   从审核池冻结正式训练清单
+scripts/train.py          SFT、DPO、SimPO、最长形状压测
+scripts/diagnose.py       逐 token 概率与参考分布 KL
+scripts/check_gradient.py  短样本的联合/串行反传数值对照
+scripts/run_gate1.py      环境探针、冒烟、Base 评测
+scripts/run_gate2.py      数据构建、质量筛查与发布
+eval/                     评测清单、生成、裁判与报告
+data/                     来源校验、难例挖掘与数据审计代码
+scripts/make_eval.py      固定公共子集与前缀探针
+scripts/generate.py       GPU Stage A
+scripts/judge.py          CPU API Judge
+scripts/guard.py          独立本地 response-harm 分类
+scripts/ifeval.py         固定 Google IFEval scorer
+scripts/score.py          CPU Stage B、覆盖率、κ
+scripts/compare.py        配对区间和研究图
+docs/                     技术设计与求职材料
+reports/                  可共享的实测摘要
+.cache/  data/gate2/      本地模型缓存、构建数据与评分回执（Git 忽略）
+runs/                     本地运行日志、回答原文与适配器（Git 忽略）
+```

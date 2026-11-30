@@ -1,0 +1,23 @@
+{
+  "packets": 275,
+  "selected": 275,
+  "packets_sha256": "8a0086a82c5179f4d02aaebe4b1c96316903551c267788c2620babfa57373f8d",
+  "teacher_model": "deepseek-flash",
+  "review_model": "deepseek-flash",
+  "review_mode": "same_model",
+  "network_stage": "external_api",
+  "complete_teacher": 275,
+  "review_calls": 550,
+  "order_swapped_reviewed": 275,
+  "same_model_reviewed": 275,
+  "same_model_quality_passed": 220,
+  "independent_reviewed": 0,
+  "independently_approved": 0,
+  "intent_double_scored": 89,
+  "intent_confirmed": 89,
+  "accepted": 220,
+  "status": "same_model_reviewed",
+  "error": null,
+  "validation_issues": {},
+  "results_sha256": "5825b5d6e86b6a821ca31950fb111bdf09f0370023368f84edf0fb6da1e33c92"
+}

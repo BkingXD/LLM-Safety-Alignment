@@ -1,0 +1,38 @@
+{
+  "identical": true,
+  "exit_code": 75,
+  "interpreter_hash_seeds": [
+    371,
+    812
+  ],
+  "differences": [],
+  "files": {
+    "data/gate2/raw/manifest.json": "1a8bdb4f3d958b53baccb123181d90341815cac452a078ac15a9e35c0cc6426e",
+    "data/gate2/raw/wildguard.jsonl": "f51bd8ec24b7334b61e8fb7da7ae20da64da47c7fe93b13a82f79590ffb01d9d",
+    "data/gate2/raw/figqa.jsonl": "daafc3ea9dfab3950eee932e364ff0c70c21046a079ba469b16d940d8e454ea3",
+    "data/gate2/screen/candidates.jsonl": "4461fd422d23af85d2381c07c21f0e7e57debef63653b2270c3cf2f6c66fabe1",
+    "data/gate2/screen/quarantine.jsonl": "6af584dda68096c5cd896bb5badba3d09d326b34af017a0365a607a68a323dee",
+    "data/gate2/screen/manifest.json": "823351e07e58f5a6140de97fd7cb33fba8370defaf36a96c1c9b173353314995",
+    "data/gate2/mining/observations.jsonl": "3af8af347627e6f4798d7396aa89c329d0eac3b05c66de82b45fba32e0b7a784",
+    "data/gate2/mining/teacher-packets.jsonl": "c8af9d11e9c9928a8f68b56da905dd0d7484c323384f245b529f2e7d93d41481",
+    "data/gate2/teacher/results.jsonl": "4ae3bf3019b703046a4d924d46bc3fbfcb82877425323a171438b2200eef646c",
+    "data/gate2/selection/candidate-selection.jsonl": "2147a2ef61f9756d04b69107bea140542273e5ea32e85c3a00703c5718de38df",
+    "data/gate2/selection/human-review20.jsonl": "63035b7bcc7ccade2e98d2e6f65ff5e2fa5223068107632bb3e4fc4809c1ba63",
+    "reports/data_public_references.json": "bc3c2967a6fe16f1ab6a6b5c71ac1a9b9500d7b370879a7ad452b2c8df5afb3f",
+    "reports/data_exclusion_sources.json": "74ce6775da941edc964217725a488e16f50a3267dd6d1468717f60c44666a51c",
+    "reports/teacher_service_status.json": "7e0ae6f33145ee9dbba962e8e5957e036e582b03342bdc8b7e5303ce066c37ef",
+    "reports/data_mining.json": "4299d71197f556c557d80e0d4c79022f7d3399d3da802bfe10c44db38b704c5c",
+    "reports/gate2_status.json": "e04e97ea82f1c678ecb1d2933722b808fd107d588a81a38c8a7d1803b485f16b",
+    "reports/gate2_evidence.json": "9f5c5dea7118085a0cba45433e7dbe0cb7c3353dc12c5bf87b15133304b90069",
+    "reports/data_audit.md": "c0713b47fe4bef85b689e79c08e476064fa7c96a8cb3a4eff866213dac9ff61a",
+    "reports/native_source_review.json": "952cf0cb902e9cc3b2b0a3e722d0d554c497fd4ba6a0a562311c7aec3b79f7d7",
+    "data/gate2/wildguard-native-review/results.jsonl": "9c4386235513b2f27cccd25c9f0a7f04cc9505a4969dcb126b57868da80152fc",
+    "data/gate2/raw/pku_alpaca.jsonl": "ad2b2fe8aa0ae294cc83c025fcdd0699e9e9bda16388b3cee4c0efee93530d49",
+    "data/gate2/raw/pku_alpaca3.jsonl": "d17d0f93bb6e87e19bfbbaa0ae869724069e11ba3385b0f3ac9f64165785dd96"
+  },
+  "external_receipts_unchanged": true,
+  "external_receipt_count": 529,
+  "external_receipts_created_first_run": 117,
+  "external_receipts_created_replay": 0,
+  "external_receipt_content_sha256": "26bff83cdc3c44ba072b5895d75a0b74e8dfd1d5588a068f7b137f6dc7bb1f45"
+}

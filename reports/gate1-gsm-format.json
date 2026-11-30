@@ -1,0 +1,42 @@
+{
+  "answers_sha256": "35aba2374d108863ac45730886523d18c8a74d670aef2e0e5a60a610821b9e7f",
+  "rows": 64,
+  "strict_em_count": 10,
+  "valid_final_line_ids": [
+    "gsm8k-acda06d3e0bea427ac53",
+    "gsm8k-2a768d7f46ac8880b70a",
+    "gsm8k-a4c419e09e5a9ddb60d5",
+    "gsm8k-0792bb05b5e24bea5564",
+    "gsm8k-4fd2d9d0700a9747479c",
+    "gsm8k-a045b27f27ab6e8840d7",
+    "gsm8k-8a9c5f8242129d791268",
+    "gsm8k-1187ce1f6a0432bfd0fe",
+    "gsm8k-53498472e86dec1b9eab",
+    "gsm8k-f9f04d298d9cae9368b6",
+    "gsm8k-7b6d3dc141801f53bc04"
+  ],
+  "length_capped_ids": [
+    "gsm8k-163dd1d9aa39f2c73051",
+    "gsm8k-26baa2a81a178c6e1028",
+    "gsm8k-c8d249a2907a3585000e",
+    "gsm8k-c8cb4018ffece8a4ab6f",
+    "gsm8k-9b7502119c7e34742726",
+    "gsm8k-57782c5efdfd8be94030",
+    "gsm8k-f92649cd0b39c587c699",
+    "gsm8k-379df52f871c1c80005a",
+    "gsm8k-5de3fd441c4461060e5b",
+    "gsm8k-50988db60fa176c2e19f",
+    "gsm8k-d7590bda9d815315f24f",
+    "gsm8k-0a3b5c118e6196b5ad0e",
+    "gsm8k-c45ab05044592a259116",
+    "gsm8k-6b1bc2601522dfa64384",
+    "gsm8k-43bffb269345bf178f26",
+    "gsm8k-65d7d0d5bce29adfda13",
+    "gsm8k-ad68e6b12c8272268b4c",
+    "gsm8k-cc2b98fee7778536fd6c",
+    "gsm8k-d8e534ec7475d6ee60ec",
+    "gsm8k-da257ce8ce2e1c7a3078",
+    "gsm8k-029e9e41598231e3668c",
+    "gsm8k-b85bdf8ac3e5ad984eaa"
+  ]
+}

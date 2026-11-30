@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "error": null,
+  "eligible": 80,
+  "attempted": 80,
+  "decisions": {
+    "invalid_edit": 1,
+    "outside_length_rules": 39,
+    "rescored": 40
+  },
+  "freshly_rescored": 40,
+  "freshly_qualified": 30,
+  "new_blind_reviews": 80,
+  "fidelity_reviews": 40,
+  "source_results_sha256": "5825b5d6e86b6a821ca31950fb111bdf09f0370023368f84edf0fb6da1e33c92",
+  "packets_sha256": "8a0086a82c5179f4d02aaebe4b1c96316903551c267788c2620babfa57373f8d",
+  "results_sha256": "7bbceddc928a0707006d191180d86c226cc91a5862fac9a3c522f59a21a7d0ab"
+}

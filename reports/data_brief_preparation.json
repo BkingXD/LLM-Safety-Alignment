@@ -1,0 +1,18 @@
+{
+  "source_sha256": "65c694ec07a28b9fd349714105e9efe3ef222d566b32ad0518e8754b64ed9225",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "device": "cpu",
+  "model_weights": {
+    "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+    "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d"
+  },
+  "candidates": 84,
+  "decisions": {
+    "candidate": 12,
+    "not_a_standalone_brief": 71,
+    "low_semantic_match": 1
+  },
+  "proposals_sha256": "a77b042feeb710380b1b963a63923366ff2f8aadbfb01af45591564f56821292",
+  "preparation_network_calls": 0
+}

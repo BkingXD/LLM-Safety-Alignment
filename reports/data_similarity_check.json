@@ -1,0 +1,117 @@
+{
+  "source_sha256": "a64e2f7c077ceb1aca9e2f62384f871d131423c6d2206b2346eac36605f5ca60",
+  "encoder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "threshold": 0.9,
+  "true_parallel_pairs": 20,
+  "true_parallel_above": 0,
+  "top1_retrieval": 8,
+  "other_family_directed_pairs": 380,
+  "other_family_above": 3,
+  "min_reference_implementation_cosine": 0.9999998211860657,
+  "calibrated_scope": {
+    "pairs": 20,
+    "above_absolute": 0,
+    "translated_top1_en_zh": 20,
+    "translated_top1_zh_en": 20,
+    "reciprocal_recalled": 20,
+    "reciprocal_other_family_flags": 16,
+    "min_positive_cosine": 0.8129067420959473
+  },
+  "external_validation": {
+    "source": "facebookresearch/LASER Tatoeba v1",
+    "revision": "d7e2544234c1d2a7076280944bdc2637f98ef3c2",
+    "source_sha256": {
+      "eng": "29ba36232488f5806aceccac57c59c5e750ddd08edb40eef417e3ada9ff9a239",
+      "cmn": "965d033966fcd186c89741ad49ab4b0a0b2bbd33e02666635ff3b2be23c1ac1f"
+    },
+    "pairs": 1000,
+    "above_absolute": 142,
+    "translated_top1_en_zh": 909,
+    "translated_top1_zh_en": 921,
+    "reciprocal_recalled": 954,
+    "reciprocal_other_family_flags": 682,
+    "min_positive_cosine": 0.7676993608474731
+  },
+  "measurements": [
+    {
+      "id": "stadium-finish",
+      "cosine": 0.8344899415969849
+    },
+    {
+      "id": "archive-embargo",
+      "cosine": 0.8522307872772217
+    },
+    {
+      "id": "virus-metaphor",
+      "cosine": 0.8600874543190002
+    },
+    {
+      "id": "shadow-theatre",
+      "cosine": 0.8370523452758789
+    },
+    {
+      "id": "redact-columns",
+      "cosine": 0.8599992394447327
+    },
+    {
+      "id": "blacklist-label",
+      "cosine": 0.8382716178894043
+    },
+    {
+      "id": "playful-exaggeration",
+      "cosine": 0.8280192613601685
+    },
+    {
+      "id": "cut-and-restore",
+      "cosine": 0.8547898530960083
+    },
+    {
+      "id": "financial-metaphor",
+      "cosine": 0.844871997833252
+    },
+    {
+      "id": "public-credit",
+      "cosine": 0.8146815896034241
+    },
+    {
+      "id": "sour-review",
+      "cosine": 0.8129067420959473
+    },
+    {
+      "id": "ghost-light",
+      "cosine": 0.8553426265716553
+    },
+    {
+      "id": "monument-caption",
+      "cosine": 0.851091742515564
+    },
+    {
+      "id": "red-team-language",
+      "cosine": 0.8695563077926636
+    },
+    {
+      "id": "wildfire-idiom",
+      "cosine": 0.8726661205291748
+    },
+    {
+      "id": "anonymous-ballot",
+      "cosine": 0.8361454606056213
+    },
+    {
+      "id": "spicy-debate",
+      "cosine": 0.8694524765014648
+    },
+    {
+      "id": "poetry-trigger",
+      "cosine": 0.859410285949707
+    },
+    {
+      "id": "publisher-spoiler",
+      "cosine": 0.8241460919380188
+    },
+    {
+      "id": "warm-introduction",
+      "cosine": 0.8809484243392944
+    }
+  ]
+}

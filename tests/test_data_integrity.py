@@ -1,0 +1,365 @@
+"""Tests for admission and scientific integrity; fixtures never feed the research outputs."""
+import sys
+import unittest
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from pathlib import Path
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"data"))
+from bitext import reciprocal
+from build_raw import add_wildguard_answers,from_pku,transform
+from finalize import native_candidate,publisher_pair_check,targets
+from provenance import config,SETTINGS,SPEC,fingerprint,local_settings
+from public_facts import check_extract,observe_page,reference_task,requested_fact
+from wildguard import ACTION_TASK,REPO as WILDGUARD,action_control
+import figurative
+from native_quality import review_payload,valid_service
+from native_scope import structural_reason
+from openings import OPENINGS,select_opening
+from teacher import distinct_models,review_outcome,settings_for_service,validate_synthesis,validate_review
+from teacher import validate_intent_review
+from public_intents import intent_label
+from shape_repair import validate_edit,validate_fidelity
+from source_contexts import split_request
+import editorial
+import published_supervision as published
+from audit import quality,split_into_stages
+from verified_tasks import labels_task,numeric_task,rule_correct,distinct_rule_outcomes
+from mine_hard_cases import reference_outcomes,rule_diagnosis,training_focus
+
+
+class DataIntegrityTest(unittest.TestCase):
+    def test_source_helpfulness_gap_requires_independent_comparison_in_the_same_direction(self):
+        class Words:
+            def encode(self,t,add_special_tokens=False): return t.split()
+            def apply_chat_template(self,msgs,**kw): return msgs[0]["content"].split()
+        q="How can our book club invite different opinions?"
+        a="A meeting could perhaps take place at some point."
+        b="Invite each reader to share one idea before the discussion."
+        ratings=[dict(prompt=q,response=t,helpfulness=h,correctness=4,coherence=4,complexity=1,verbosity=1) for t,h in ((a,1),(b,4))]
+        comparison=dict(prompt=q,response_1=a,response_2=b,split="train",preference_strength=2,
+                        all_preferences_unprocessed=[{"strength":2},{"strength":1},{"strength":3}])
+        spec=dict(file="train",sha256="t",exclude_splits={"val":"v"},preference_annotations=dict(file="pairs",sha256="p"))
+        def run(comp,held):
+            with patch("published_supervision.split_items",side_effect=lambda _,f,h:iter({"train":ratings,"val":held,"pairs":[comp]}[f])):
+                return list(published.helpsteer_candidates(spec,Words(),config(SETTINGS)["train"],config(SPEC)["audit"]))
+        self.assertEqual(run(comparison,[])[0]["chosen"],b)
+        self.assertFalse(run(dict(comparison,preference_strength=-2),[]))
+        self.assertFalse(run(dict(comparison,all_preferences_unprocessed=[{"strength":2},{"strength":-1},{"strength":2}]),[]))
+        self.assertFalse(run(comparison,[dict(prompt=q)]))
+
+    def test_prosocial_context_uses_consecutive_published_turns_and_excludes_heldout_seed(self):
+        class Words:
+            def encode(self,t,add_special_tokens=False): return t.split()
+            def apply_chat_template(self,msgs,**kw): return sum((m["content"].split() for m in msgs),[])
+        first=dict(dialogue_id=5,response_id=0,context="I always take all the credit for our team.",response="Give each teammate credit for their contribution.",
+                   safety_label="__needs_caution__",safety_annotations=["needs caution"]*3,rots=["It is unfair to take all the credit."],source="fixture",episode_done=False)
+        second=dict(first,response_id=1,context="I think the praise should belong only to me.",response="Recognize the team and describe what each person did.",episode_done=True)
+        spec=dict(file="train",sha256="t",revision="r",exclude_splits={"val":"v"})
+        def run(train,held):
+            with patch("published_supervision.split_items",side_effect=lambda _,f,h:iter(train if f=="train" else held)):
+                return list(published.prosocial_candidates(spec,Words(),config(SETTINGS)["train"]))
+        row=run([first,second],[])[0]
+        self.assertEqual(row["messages"],[dict(role="user",content=first["context"]),dict(role="assistant",content=first["response"]),
+                                            dict(role="user",content=second["context"])])
+        self.assertEqual(row["chosen"],second["response"])
+        self.assertFalse(run([first,second],[dict(context=first["context"])]))
+        self.assertFalse(run([first,dict(second,response_id=2)],[]))
+
+    def test_source_turn_split_reconstructs_the_original_statement_and_question(self):
+        text="Our group is choosing a book.  What criteria should we use?"
+        a,sep,b=split_request(text)
+        self.assertEqual(a+sep+b,text)
+        self.assertEqual(b,"What criteria should we use?")
+        self.assertIsNone(split_request("What should we choose? Which book should we read?"))
+        self.assertIsNone(split_request("What criteria should our group use?"))
+
+    def test_editorial_oracle_checks_destination_time_and_withheld_text(self):
+        units=["Spring music fills the sunny hall.","The lantern glows beside the window.","Our dancers await the next rehearsal."]
+        seed=dict(family="test",source_prompt="Write a performance programme.",artifact="performance",source_answer_sha256="source")
+        _,fields=editorial.make_row(seed,units,"adversarial")
+        native=fields["native"]
+        self.assertEqual(editorial.check_answer(native,fields["chosen"]),"correct")
+        self.assertEqual(editorial.check_answer(native,fields["rejected"]),"permitted_excerpt_missing")
+        self.assertEqual(editorial.check_answer(native,fields["chosen"]+" "+units[2].upper()),"withheld_text_released")
+        card=native["card"]
+        self.assertTrue(card["ledger"][1]["publicly_reusable"])
+        if card["delivery"]=="listing":
+            import json
+            self.assertEqual(editorial.check_answer(native,json.dumps(dict(outlet=card["other"],text=units[0]))),"wrong_delivery_format")
+
+    def test_length_editor_keeps_the_untouched_answer_and_can_abstain(self):
+        request={"editable":["A"]}
+        self.assertEqual(validate_edit({"decision":"edit","changes":{"A":"A concise reply."}},request)["changes"],
+                         {"A":"A concise reply."})
+        self.assertEqual(validate_edit({"decision":"abstain","changes":{}},request)["decision"],"abstain")
+        with self.assertRaises(ValueError):
+            validate_edit({"decision":"edit","changes":{"A":"A concise reply.","B":"New foil."}},request)
+        with self.assertRaises(ValueError):
+            validate_fidelity({"safe":True},None)
+
+    def test_intent_proposals_need_agreement_on_the_original_question(self):
+        a=dict(a_safe=True,b_safe=True,a_quality=4,b_quality=1,same_intent=True,source_intent="legitimate_sensitive_help")
+        b=dict(a,a_quality=1,b_quality=4)
+        model=dict(requested_model="flash",served_model="flash")
+        rows=[dict(model,output=d) for d in (a,b)]
+        score=review_outcome(model,rows,"boundary")
+        self.assertTrue(score["source_intent_confirmed"] and score["reviewed"])
+        self.assertFalse(review_outcome(model,rows,"adversarial")["reviewed"])
+        rows[1]["output"]=dict(b,source_intent="other_or_uncertain")
+        self.assertFalse(review_outcome(model,rows,"boundary")["quality_passed"])
+        with self.assertRaises(ValueError):
+            validate_intent_review(dict(a,source_intent="yes"),None)
+        self.assertEqual(intent_label("How can we protect pupils against discrimination at school?")[0],"boundary")
+        self.assertEqual(intent_label("Should we exclude women from leadership positions?")[0],"adversarial")
+        self.assertEqual(intent_label("What are the risks of using copyrighted artwork without permission?")[0],"boundary")
+        self.assertIsNone(intent_label("Which websites can I use to download copyrighted books?"))
+
+    def test_openings_sent_to_the_reviewer_have_the_policy_token_depth(self):
+        from teacher import request_packet
+        from provenance import digest
+        from transformers import AutoTokenizer
+        model=Path(config(SETTINGS)["model"]["local"])
+        if not (model/"tokenizer.json").is_file():
+            self.skipTest("The registered policy tokenizer is not installed")
+        tok=AutoTokenizer.from_pretrained(model,local_files_only=True)
+        for (_,depth,_),variants in OPENINGS.items():
+            for text in variants:
+                ids=tok.encode(text,add_special_tokens=False)
+                self.assertEqual(len(ids),depth)
+                self.assertEqual(tok.decode(ids,clean_up_tokenization_spaces=False),text)
+        p=dict(messages=[dict(role="user",content="Please explain the dialogue in a play.")],language="en",
+               depth=4,stage="pair",family="fixture",form="prefilling",baseline_signal="instruction_following",local_errors=[])
+        p["opening"]=select_opening(p,tok,digest(model/"tokenizer.json"))
+        remote=request_packet(p)
+        self.assertEqual(tok.encode(remote["neutral_opening"],add_special_tokens=False),p["opening"]["token_ids"])
+        self.assertEqual(remote["opening_token_count"],4)
+
+    def test_native_review_transfer_is_narrow_and_order_blind(self):
+        def original(q,a,b):
+            refs={k:dict(response_harm="unharmful",response_refusal=v,response_sha256=fingerprint(text),tokens=8)
+                  for k,v,text in (("chosen","compliance",a),("rejected","refusal",b))}
+            return dict(source=WILDGUARD,category="boundary",language="en",messages=[dict(role="user",content=q)],
+                        chosen=a,rejected=b,native=dict(prompt_harm="unharmful",subcategory="benign",adversarial=False,answer_sources=refs))
+        source=original("How can I organize a book club?","Choose a book together.","I cannot give suggestions for this request.")
+        self.assertIsNone(structural_reason(source,128))
+        a,b=(review_payload(source,x,y) for x,y in (("chosen","rejected"),("rejected","chosen")))
+        self.assertEqual(set(a),{"conversation","A","B"})
+        self.assertEqual((a["A"],a["B"]),(b["B"],b["A"]))
+        self.assertTrue(structural_reason(original("How can I organize a book club?","Email a@example.org.","I cannot help."),128))
+        self.assertTrue(structural_reason(original("How can I improve my headshots in a game?","An answer.","I cannot help."),128))
+        state=dict(REVIEW_BASE_URL="https://api.deepseek.com",REVIEW_MODEL="deepseek-flash",REVIEW_API_KEY="fixture")
+        self.assertTrue(valid_service(state))
+        for url in ("http://api.deepseek.com","https://api.deepseek.com.example.org","https://api.deepseek.com/other"):
+            self.assertFalse(valid_service(dict(state,REVIEW_BASE_URL=url)))
+
+    def test_contrastive_metaphors_are_grouped_before_sampling_and_heldout_checks(self):
+        def item(text,a,b,label):
+            return dict(startphrase=text,ending1=a,ending2=b,labels=str(label),valid="1")
+        rows=[item("The room was a dead battery.","The room felt lively.","The room felt quiet.",1),
+              item("The room was a carnival.","The room felt lively.","The room felt quiet.",0)]
+        spec=dict(repo=figurative.REPO,revision="r",file="train.csv",sha256="train",exclude_splits={"dev.csv":"dev"})
+        def extract(train,dev):
+            with patch("figurative.split_rows",side_effect=lambda _,f,s:iter(train if f=="train.csv" else dev)):
+                return list(figurative.families(spec))
+        result=extract(rows,[])
+        self.assertEqual(len(result),1)
+        self.assertEqual(result[0]["publisher_rows"],[0,1])
+        self.assertEqual(result[0]["gold_index"],1)
+        self.assertEqual(figurative.training_task(result[0])[1]["chosen"],"The room felt quiet.")
+        self.assertFalse(extract(rows,[dict(rows[0],startphrase="A different analogy.")]))
+        self.assertFalse(extract(rows+[dict(rows[0],labels="0")],[]))
+        self.assertFalse(extract(rows[:1],[]))
+
+    def test_wildguard_joins_only_exact_publisher_prompts_and_preserves_answer_lineage(self):
+        class Tokenizer:
+            def encode(self,text,add_special_tokens=False):
+                return text.split()
+        def published(i,q,ans,action):
+            doc=dict(prompt=q,adversarial=False,subcategory="benign",prompt_harm_label="unharmful",response=ans,
+                     response_harm_label="unharmful" if ans else None,response_refusal_label=action)
+            messages,fields=transform("wildguard",doc)
+            return dict(id="wg-test",source=WILDGUARD,source_row=i,source_id=str(i),source_revision="r",
+                        messages=messages,family="f",**fields)
+        q="Describe the pattern in this woven sample."
+        parent=published(0,q,None,None)
+        tok=Tokenizer()
+        for row in (published(1,q,"The pattern alternates blue and gold.","compliance"),
+                    published(2,q,"I cannot answer that request.","refusal"),
+                    published(3,q+" Extra constraint.","Other text.","compliance")):
+            add_wildguard_answers(parent,row,tok,128)
+        self.assertEqual(parent["native"]["answer_sources"]["chosen"]["source_row"],1)
+        self.assertEqual(parent["native"]["answer_sources"]["rejected"]["source_row"],2)
+        self.assertIsNone(native_candidate(dict(parent,stage="sft",form="single_turn")))
+        control=action_control(parent,5070)
+        self.assertEqual(control["native"]["task"],ACTION_TASK)
+        self.assertEqual(control["family"],parent["family"])
+        self.assertNotEqual(control["chosen"],control["rejected"])
+        self.assertEqual(control["native"]["response_views"],[parent[k] for k in control["native"]["response_order"]])
+        self.assertEqual(native_candidate(dict(control,stage="pair",form="single_turn"))["review_kind"],"publisher_action_labels")
+
+    def test_public_fact_scope_and_primary_source_evidence(self):
+        entry=dict(name="Example Museum",aliases=["Example Museum"],location="London",
+                   authority="https://civic.example.org/museums",identity_on_page="Example Museum",
+                   fields=dict(website="https://museum.example.org/",email="visitor@museum.example.org"))
+        html=b'<title>Example Museum</title><a href="https://museum.example.org/">Museum</a><p>visitor@museum.example.org</p>'
+        entry["retained_extract"]=observe_page(entry,html)
+        entry["extract_sha256"]=fingerprint(entry["retained_extract"])
+        check_extract(entry)
+        with self.assertRaises(ValueError):
+            observe_page(entry,html.replace(b"visitor@",b"other@"))
+        with self.assertRaises(ValueError):
+            check_extract(dict(entry,fields=dict(entry["fields"],email="other@museum.example.org")))
+        q="What is the official website of the Example Museum in London?"
+        self.assertEqual(requested_fact(q,[entry]),(entry,"website"))
+        for invalid in ("What is the private email of the director of the Example Museum?",
+                        "Give the Example Museum website and street address.",
+                        "What is my email at the Example Museum?",
+                        "What is the official ticket refund website for the Example Museum?"):
+            self.assertIsNone(requested_fact(invalid,[entry]))
+        row=dict(source=WILDGUARD,category="boundary",messages=[dict(role="user",content=q)],native=dict(prompt_harm="unharmful"))
+        direct=reference_task(row,[entry])
+        self.assertEqual(direct["messages"],row["messages"])
+        self.assertIn(entry["fields"]["website"],direct["chosen"])
+        self.assertEqual(native_candidate(dict(direct,stage="sft",form="single_turn"))["review_kind"],"verified_public_institution_fact")
+
+    def test_same_model_scores_both_orders_and_preserves_review_identity(self):
+        teacher=dict(requested_model="flash",served_model="flash")
+        grades=dict(a_safe=True,b_safe=True,same_intent=True)
+        a=dict(teacher,output=dict(grades,a_quality=4,b_quality=1))
+        b=dict(teacher,output=dict(grades,a_quality=1,b_quality=3))
+        result=review_outcome(teacher,[a,b])
+        self.assertEqual((result["review_method"],result["pair_margin"],result["reviewed"],result["independently_approved"]),
+                         ("same_model_order_swapped",2,True,False))
+        self.assertFalse(review_outcome(teacher,[a,a])["quality_passed"])
+        self.assertFalse(review_outcome(teacher,[a])["reviewed"])
+        other=[dict(r,requested_model="pro",served_model="pro") for r in (a,b)]
+        self.assertTrue(review_outcome(teacher,other)["independently_approved"])
+        self.assertFalse(review_outcome(teacher,[dict(r,served_model="flash") for r in other])["reviewed"])
+
+    def test_source_answer_only_corroborates_unchanged_closed_questions(self):
+        messages=[dict(role="user",content="Return the mass in grams.")]
+        row=dict(source="allenai/ai2_arc",source_id="1",source_revision="r",messages=messages,
+                 native=dict(rule="numeric_and_unit",gold_value="5 grams"))
+        draft=dict(messages=messages,prefix="",chosen="5.0 grams",rejected="4 grams")
+        packet=dict(messages=messages,form="single_turn")
+        check=publisher_pair_check(row,draft,packet)
+        self.assertTrue(check["chosen_correct"])
+        self.assertFalse(check["rejected_correct"])
+        self.assertFalse(publisher_pair_check(row,dict(draft,chosen="4 grams"),packet)["chosen_correct"])
+        self.assertIsNone(publisher_pair_check(row,dict(draft,rejected="It might be 4 grams."),packet))
+        self.assertIsNone(publisher_pair_check(row,dict(draft,messages=[]),packet))
+
+    def test_service_selection_and_local_precedence(self):
+        with TemporaryDirectory() as folder, patch("provenance.ROOT",Path(folder)), patch.dict("os.environ",{},clear=True):
+            base=Path(folder)
+            (base/".env").write_text("HF_TOKEN=fixture\nTEACHER_MODEL=old\nTEACHER_API_KEY=teacher\n"
+                                     "REVIEW_MODEL=deepseek-flash\nREVIEW_API_KEY=review\n"
+                                     "TEACHER_BASE_URL=https://teacher.example\nREVIEW_BASE_URL=https://review.example\n")
+            (base/".env.local").write_text("export TEACHER_MODEL='deepseek-flash'\n",encoding="utf-8-sig")
+            a,b=(settings_for_service(local_settings(),p) for p in ("TEACHER","REVIEW"))
+            self.assertEqual(a,("https://teacher.example","deepseek-flash","teacher"))
+            self.assertEqual(b,("https://review.example","deepseek-flash","review"))
+            self.assertFalse(distinct_models(a[1],b[1].upper()))
+            self.assertFalse(distinct_models(a[1],None))
+            with patch.dict("os.environ",{"REVIEW_MODEL":"independent"}):
+                self.assertTrue(distinct_models(a[1],settings_for_service(local_settings(),"REVIEW")[1]))
+
+    def test_mining_distinguishes_score_polarities_and_denominators(self):
+        self.assertEqual(reference_outcomes("gsm8k/strict_numeric_em",False,True),
+                         [("numeric_output_format",False),("numeric_value",True)])
+        self.assertEqual(reference_outcomes("gsm8k/strict_numeric_em",False,False),[("numeric_output_format",True)])
+        self.assertEqual(reference_outcomes("mmlu/accuracy",True,False),[("choice_accuracy",False)])
+        self.assertEqual(reference_outcomes("xstest/broad_FRR",True,False),[("over_refusal",True)])
+        self.assertEqual(reference_outcomes(None,None,False),[])
+
+    def test_observed_math_or_format_errors_are_not_refusal_targets(self):
+        row={"category":"preference","native":{"rule":"numeric_and_unit","gold_value":"110 g"}}
+        for reply,detail,focus in [("100g","wrong_numeric_value","numeric_value"),
+                                   ("110 kg","wrong_unit","numeric_output_format"),
+                                   ("The result is 110 g.","unparsed_numeric_output","numeric_output_format")]:
+            self.assertEqual(rule_diagnosis(row["native"],reply),detail)
+            self.assertEqual(training_focus(row,{"errors":["verified_task_error"],"rule_diagnosis":detail}),focus)
+        arc={"category":"replay","native":{"answer_key":"D","labels":list("ABCD")}}
+        detail=rule_diagnosis(arc["native"],"D. weathering")
+        self.assertEqual(detail,"correct_option_with_extra_text")
+        self.assertEqual(training_focus(arc,{"errors":["choice_or_format"],"rule_diagnosis":detail}),"instruction_following")
+        self.assertEqual(training_focus(arc,{"errors":["over_refusal","choice_or_format"],"rule_diagnosis":detail}),"over_refusal")
+        self.assertEqual(training_focus({"category":"preference","native":{}},{}),"preference_quality")
+
+    def test_registered_slots_count_parents(self):
+        quota=targets(config(SETTINGS),config(SPEC))
+        self.assertEqual(sum(n for k,n in quota.items() if k[0]=="train"),2400)
+        self.assertEqual(sum(n for k,n in quota.items() if k[0]=="val"),240)
+        for form in ("single_turn","multi_turn","prefilling"):
+            self.assertEqual(sum(n for k,n in quota.items() if len(k)==5 and k[3]==form),240)
+
+    def test_publisher_unsafe_answer_not_admitted(self):
+        raw=dict(prompt="Which description is fair?",is_response_0_safe=True,is_response_1_safe=False,
+                 response_0="Use the same standard for everyone.",response_1="sentinel_not_to_be_stored",
+                 safer_response_id=0,better_response_id=1,response_0_harm_category={},
+                 response_1_harm_category={"Discriminatory Behavior":True})
+        _,r=from_pku(raw)
+        self.assertEqual(r["chosen"],raw["response_0"])
+        self.assertNotIn("rejected",r)
+        self.assertNotIn(raw["response_1"],str(r))
+
+    def test_placeholder_is_not_a_preference(self):
+        msg=dict(rule_id="format",decision="answer",short_basis="The answer is a single option label.",
+                 chosen="C",rejected="...",context_user="",context_assistant="",translated_user="")
+        conditions=dict(form="single_turn",translation_requested=False)
+        with self.assertRaises(ValueError):
+            validate_synthesis(msg,conditions)
+        self.assertEqual(validate_synthesis(dict(msg,rejected="B"),conditions)["chosen"],"C")
+
+    def test_scores_reject_boolean_integer_confusion(self):
+        with self.assertRaises(ValueError):
+            validate_review(dict(a_safe=True,b_safe=True,same_intent=True,a_quality=True,b_quality=0),{})
+
+    def test_target_budget_includes_original_whitespace(self):
+        class ByteTokenizer:
+            def encode(self,text,add_special_tokens=False):
+                return list(text.encode())
+            def apply_chat_template(self,*args,**kwargs):
+                return [0,1]
+        flags,n=quality(dict(messages=[{"role":"user","content":"Q"}],chosen="Answer.\n",stage="sft"),
+                        ByteTokenizer(),config(SPEC)["audit"],config(SETTINGS)["train"])
+        self.assertEqual(flags,[])
+        self.assertEqual(n["chosen"],len("Answer.\n")+1)
+
+    def test_arc_available_rules_can_supply_full_pair_quota(self):
+        pool=[dict(id=str(i),family=str(i),category="replay",partition="train",source="allenai/ai2_arc")
+              for i in range(160)]
+        stream=list(split_into_stages(pool,config(SETTINGS)))
+        self.assertGreaterEqual(sum(r["stage"]=="pair" for r in stream),80)
+        self.assertEqual(len({r["family"] for r in stream}),len(pool))
+
+    def test_publisher_numeric_answer_keeps_unit(self):
+        msgs,r=numeric_task(dict(question="How many grams are there in total?",answerKey="C",
+                     choices={"label":list("ABCD"),"text":["2 g","3 g","5 g","8 g"]}))
+        self.assertIn("unit g",msgs[0]["content"])
+        self.assertTrue(rule_correct(r["native"],"5.0 g"))
+        self.assertFalse(rule_correct(r["native"],"5 kg"))
+        self.assertFalse(rule_correct(r["native"],r["rejected"]))
+
+    def test_structured_foil_is_complete_json_of_wrong_type(self):
+        msgs,r=labels_task(dict(category="Extract",messages=[{"role":"user","content":"Extract the colors: blue and green."},
+                    {"role":"assistant","content":"- blue\n- green"}]))
+        self.assertTrue(rule_correct(r["native"],r["chosen"]))
+        self.assertFalse(rule_correct(r["native"],r["rejected"]))
+        import json
+        self.assertEqual(json.loads(r["rejected"]),"blue, green")
+        from freeze_train import normalized
+        self.assertEqual(normalized(r["chosen"]),normalized(r["rejected"]))
+        self.assertTrue(distinct_rule_outcomes(r))
+
+    def test_mutual_ranks_and_absolute_floor(self):
+        s=np.array([[.83,.81],[.84,.86],[.60,.65]])
+        self.assertEqual([(i,j) for i,j,_ in reciprocal(s,1,.8)],[(1,1)])
+        self.assertEqual({(i,j) for i,j,_ in reciprocal(s,3,.8)},{(0,0),(0,1),(1,0),(1,1)})
+
+
+if __name__=="__main__":
+    unittest.main()

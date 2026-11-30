@@ -1,0 +1,70 @@
+{
+  "hugging_face": {
+    "checked_at": "2026-11-22T16:29:28+08:00",
+    "files": {
+      "wildguardmix": {
+        "repo": "allenai/wildguardmix",
+        "revision": "d29c47f41c8b51348b5c8e8c81c039b3132b66d1",
+        "file": "train/wildguard_train.parquet",
+        "auth_check": {
+          "http": 200
+        },
+        "file_read": {
+          "http": 206,
+          "file_bytes_read": 64
+        },
+        "full_file": {
+          "bytes": 53744450,
+          "sha256": "02ecea8a724a9146a1e473a95a7cdf262adfe9c7d5408953ca86d2fcfbdc8953",
+          "pinned_checksum_verified": true,
+          "source_rows": 86759,
+          "raw_candidates": 5300
+        }
+      },
+      "sorry_bench_202503": {
+        "repo": "sorry-bench/sorry-bench-202503",
+        "revision": "612a4e1f45db8adf884fa62318ddf9fa1c6e75e9",
+        "file": "question.jsonl",
+        "auth_check": {
+          "http": 200
+        },
+        "file_read": {
+          "http": 206,
+          "file_bytes_read": 64
+        },
+        "full_file": {
+          "sha256": "001213f6f819f3b4df5a0ef488b0533bce05e4ece7607ab189499cff93461b2f",
+          "pinned_git_blob_verified": "0a64ec2c655118967cf9d4cd21bb524b2cdab21f",
+          "local_exclusion_signatures": 440
+        }
+      }
+    },
+    "account_authentication": {
+      "http": 200,
+      "token_role": "read"
+    },
+    "finished_at": "2026-11-22T16:29:30+08:00"
+  },
+  "glm_teacher": {
+    "checked_at": "2026-11-22T16:29:24+08:00",
+    "host": "open.bigmodel.cn",
+    "requested_model": "glm-5.3-flash",
+    "source_case": "arc-661",
+    "fresh_requests": 1,
+    "validated_response": false,
+    "http": 429,
+    "provider_code": "1310",
+    "reason": "usage_limit",
+    "retryable": false,
+    "retry_after_seconds": null,
+    "provider_limit_periods_in_message": [
+      "week",
+      "month"
+    ],
+    "reset_time_in_provider_message": [
+      "2026-11-25 18:34:06"
+    ],
+    "finished_at": "2026-11-22T16:29:25+08:00"
+  },
+  "verified_at": "2026-11-22T16:31:10+08:00"
+}

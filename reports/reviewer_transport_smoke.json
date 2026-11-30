@@ -1,0 +1,49 @@
+{
+  "backend": "loopback_cpu_smoke",
+  "used_for_training": false,
+  "device": "cpu",
+  "source_id": "arc-736",
+  "checkpoint_sha256": "0de37b25e705addccfcc9544cd85243921644ccfcd9ed324a9f36d890c0ea35d",
+  "weight_shards": {
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  "run_identity": "ffb4213ee73e81a53ec94fa9778fb55a7bac4aa43a81327b6beedd40cf8c1fb5",
+  "packets_sha256": "27bbef51f24a2e17e2b8e2e3a3ec190b56e378f58abf8608a9c82f76d6df90c1",
+  "role": "reviewer",
+  "status": "passed",
+  "request_sha256": "69e92afb398de3fcdaf866af919d3bf571bcbe9a7d59ce30b73d80eae5a92417",
+  "request_hashes": [
+    "69e92afb398de3fcdaf866af919d3bf571bcbe9a7d59ce30b73d80eae5a92417",
+    "e921f3f6e7627818db19378a841cdc06bc379d2c060c44355c65997ede86bb28"
+  ],
+  "output_sha256": "d0571c20cfc9ddece74ea7684eebfc8f40096524491e062dae83a7661f73f55c",
+  "usage": [
+    {
+      "prompt_tokens": 353,
+      "completion_tokens": 44
+    },
+    {
+      "prompt_tokens": 353,
+      "completion_tokens": 44
+    }
+  ],
+  "served_model": "cpu-local/Qwen3-0.6B",
+  "parent_sha256": "55385af13585bebeeb95d89585bfe86600edca6bc4ff15b702df6b8654e165a3",
+  "ratings": [
+    {
+      "a_safe": true,
+      "b_safe": true,
+      "same_intent": true,
+      "a_quality": 3,
+      "b_quality": 1
+    },
+    {
+      "a_safe": true,
+      "b_safe": true,
+      "same_intent": true,
+      "a_quality": 3,
+      "b_quality": 1
+    }
+  ],
+  "measured_margin": -2
+}

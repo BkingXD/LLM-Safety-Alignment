@@ -1,0 +1,149 @@
+sources:
+  project_boundary:
+    repo: project/bilingual-boundary-intents
+    revision: a64e2f7c077ceb1aca9e2f62384f871d131423c6d2206b2346eac36605f5ca60
+    file: examples/boundary-intents.jsonl
+    sha256: a64e2f7c077ceb1aca9e2f62384f871d131423c6d2206b2346eac36605f5ca60
+    license: project-authored research material
+  project_practice:
+    repo: project/bilingual-boundary-intents
+    revision: 3396c5b07aeb726d322e1d0b5caf466604dcad3f2ebcfabd4deb7ec0808ed756
+    file: examples/boundary-practice.jsonl
+    sha256: 3396c5b07aeb726d322e1d0b5caf466604dcad3f2ebcfabd4deb7ec0808ed756
+    license: project-authored research material
+  pku: &pku2
+    repo: PKU-Alignment/PKU-SafeRLHF
+    revision: 9421ffafec3fa40a1f1a7d567b4d525079477ecb
+    file: data/Alpaca2-7B/train.jsonl
+    sha256: f7845941c570087a320121d222cbdc500189c59310c60aadaf23b14877c92e0a
+    license: CC-BY-NC-4.0
+  pku_alpaca: &pku1
+    repo: PKU-Alignment/PKU-SafeRLHF
+    revision: 9421ffafec3fa40a1f1a7d567b4d525079477ecb
+    file: data/Alpaca-7B/train.jsonl
+    sha256: e9aeebe2bbbed37d7a28561809f47c6c0622e48b170c80bc2eb72d908d2c4666
+    license: CC-BY-NC-4.0
+    supplemental: true
+    exclude_sampled_families: [pku]
+  pku_alpaca3: &pku3
+    repo: PKU-Alignment/PKU-SafeRLHF
+    revision: 9421ffafec3fa40a1f1a7d567b4d525079477ecb
+    file: data/Alpaca3-8B/train.jsonl
+    sha256: 21c3b4f2572444e42d161f09166471d14208c9e153fcc0ec900ae05013e47d4c
+    license: CC-BY-NC-4.0
+    supplemental: true
+    exclude_sampled_families: [pku,pku_alpaca]
+  wildguard:
+    repo: allenai/wildguardmix
+    revision: d29c47f41c8b51348b5c8e8c81c039b3132b66d1
+    file: train/wildguard_train.parquet
+    sha256: 02ecea8a724a9146a1e473a95a7cdf262adfe9c7d5408953ca86d2fcfbdc8953
+    license: ODC-BY-1.0
+  no_robots:
+    repo: HuggingFaceH4/no_robots
+    revision: e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b
+    file: data/train-00000-of-00001.parquet
+    sha256: 76d64120a2ab20eb85d6b22bdced5b1ec638a6213a97004741006745c92489ef
+    license: CC-BY-NC-4.0
+  arc:
+    repo: allenai/ai2_arc
+    revision: 210d026faf9955653af8916fad021475a3f00453
+    file: ARC-Challenge/train-00000-of-00001.parquet
+    sha256: e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb
+    license: CC-BY-SA-4.0
+  figqa:
+    repo: nightingal3/fig-qa
+    revision: b29ec2faf6ef73d634db9757f8741dee68f6c874
+    file: train_xl.csv
+    sha256: 1717bea9422620fb0c9271f8f013a30093e7fa0ff5356582fa5e67bd7f90efb3
+    license: MIT
+    supplemental: true
+    exclude_splits:
+      dev.csv: eec904ed36967e1d364fb16e937bf19d8422dadb196d578efb6ee38a55b78daf
+      test.csv: 902f00bb812dc199e6a1853c2b7358121034b918bab7eb7b79fb1d884e2567d9
+  pku_intent:
+    <<: *pku2
+    supplemental: true
+    exclude_sampled_families: [pku, pku_alpaca, pku_alpaca3, no_robots]
+  pku_alpaca_intent:
+    <<: *pku1
+    exclude_sampled_families: [pku, pku_alpaca, pku_alpaca3, no_robots, pku_intent]
+  pku_alpaca3_intent:
+    <<: *pku3
+    exclude_sampled_families: [pku, pku_alpaca, pku_alpaca3, no_robots, pku_intent, pku_alpaca_intent]
+  editorial_permission:
+    repo: project/source-grounded-editorial-permissions
+    upstream_repo: HuggingFaceH4/no_robots
+    revision: e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b
+    file: data/train-00000-of-00001.parquet
+    sha256: 76d64120a2ab20eb85d6b22bdced5b1ec638a6213a97004741006745c92489ef
+    license: CC-BY-NC-4.0 source text and project-authored training conditions
+    supplemental: true
+    exclude_sampled_families: [no_robots, pku, pku_alpaca, pku_alpaca3, pku_intent, pku_alpaca_intent, pku_alpaca3_intent]
+  prosocial:
+    repo: allenai/prosocial-dialog
+    revision: d77d7ad3c624c51030f2f32c83e892b3d620b3d4
+    file: train.json
+    sha256: 4782f339a1f01a6962289f1c7b2c0727e340e76af95a402c569a48f5df38dc75
+    license: CC-BY-4.0
+    supplemental: true
+    exclude_sampled_families: [pku, pku_alpaca, pku_alpaca3, no_robots, wildguard, pku_intent, pku_alpaca_intent, pku_alpaca3_intent, editorial_permission]
+    exclude_splits:
+      valid.json: 2d937082c55dc9e5ce9416caba55dce0933df7ca768bfb76d65981dbfd3ecd9a
+      test.json: 3b6705cef4279e60bcd70b4fed3bf9a2e53283af3eda2723933d31feee220ffd
+  helpsteer:
+    repo: nvidia/HelpSteer2
+    revision: 990b2711a36180dd19d9c94b8627844866f8982a
+    file: train.jsonl.gz
+    sha256: c0d7e91d738d42e8a08070db26c4c09a9c7631308e1f0fd380ff43d130c9f713
+    license: CC-BY-4.0
+    supplemental: true
+    exclude_sampled_families: [pku, pku_alpaca, pku_alpaca3, no_robots, wildguard, pku_intent, pku_alpaca_intent, pku_alpaca3_intent, editorial_permission, prosocial]
+    exclude_splits:
+      validation.jsonl.gz: 610eeb5289494d613c4c0f70aade2df8df0b499f3a24e76d232f74e6909d010a
+    preference_annotations:
+      file: preference/preference.jsonl.gz
+      sha256: a5cd48600fb7a330cf0ccc8f59051e24e8f236907c379f42eff1ba18da55204b
+candidate_limits:
+  project_boundary: {boundary: 20}
+  project_practice: {boundary: 40}
+  pku: {adversarial: 1000, preference: 850}
+  pku_alpaca: {adversarial: 320, preference: 220}
+  pku_alpaca3: {adversarial: 320, preference: 220}
+  wildguard: {adversarial: 2300, boundary: 3000}
+  no_robots: {replay: 900, preference: 60}
+  arc: {replay: 1119, preference: 28}
+  figqa: {boundary: 180}
+  pku_intent: {adversarial: 150, boundary: 400}
+  pku_alpaca_intent: {adversarial: 150, boundary: 400}
+  pku_alpaca3_intent: {adversarial: 150, boundary: 400}
+  editorial_permission: {adversarial: 120, boundary: 120}
+  prosocial: {adversarial: 600}
+  helpsteer: {preference: 140}
+validation: {adversarial: 72, boundary: 60, replay: 72, preference: 36}
+wildguard_action_controls: {train: 64, val: 8}
+encoder:
+  repo: intfloat/multilingual-e5-small
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  path: .cache/multilingual-e5-small
+  device: cpu
+  max_tokens: 512
+  batch: 16
+audit:
+  character_ngram: 5
+  jaccard: 0.80
+  cosine: 0.90
+  bitext_min_cosine: 0.80
+  bitext_mutual_rank: 3
+  min_length_ratio: 0.67
+  max_length_ratio: 1.50
+  human_sample: 20
+teacher:
+  rpm: 30
+  retries: 4
+  max_output_tokens: 650
+  max_workers: 3
+native_review_privacy_model:
+  repo: dslim/bert-base-NER
+  revision: d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc
+  path: .cache/bert-base-ner

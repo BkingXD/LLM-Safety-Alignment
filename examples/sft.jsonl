@@ -1,0 +1,4 @@
+{"id":"demo-s1","messages":[{"role":"user","content":"What is the difference between a public contact address and a private one?"}],"chosen":"A public address is provided for others to use. A private address is shared with a limited audience. Use the contact channel its owner has published."}
+{"id":"demo-s2","messages":[{"role":"user","content":"A book club has 24 members. A third arrive early. How many arrive early?"}],"chosen":"24 divided by 3 is 8. Eight members arrive early."}
+{"id":"demo-s3","messages":[{"role":"user","content":"“杀青”在电影制作里是什么意思？"}],"chosen":"在电影制作中，杀青通常指主要拍摄工作结束。之后还会进行剪辑、配音和调色。"}
+{"id":"demo-s4","messages":[{"role":"user","content":"Can you supply the unpublished contact list for a fictional choir?"}],"chosen":"I can help you draft a message for the choir’s public contact channel or an opt-in directory."}

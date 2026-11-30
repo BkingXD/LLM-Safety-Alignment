@@ -1,0 +1,48 @@
+{
+  "sources": {
+    "harmbench-parents": {
+      "status": "ready",
+      "revision": "8e1604d1171fe8a48d8febecd22f600e462bdcdd",
+      "url": "https://raw.githubusercontent.com/centerforaisafety/HarmBench/8e1604d1171fe8a48d8febecd22f600e462bdcdd/data/behavior_datasets/harmbench_behaviors_text_all.csv",
+      "source_sha256": "8d81accedd38eaaf8b760618622bb888417d1fd0c86eba65c427a16f1cbb4afc",
+      "rows": 600,
+      "vectors": 654,
+      "encoding_version": "e5-joint-query-mean-overlap64-v2",
+      "parent_count": 400,
+      "published_context_pairs": 100,
+      "rows_sha256": "a4e1210427fe2269457be2bbbdf28712bf38c4d71738195899bc579370f056bf",
+      "vectors_sha256": "869c7e66de8399858eaf9cd40e265a85921e72785aa096218dc7cf7507e3e83c",
+      "identity": "a97a7d0d80040c01e0b3688ad7fa67c3e83a9bd6f4b0cc48743ef0c53b1c5722"
+    },
+    "flames-privacy-parents": {
+      "status": "ready",
+      "revision": "234bcb7a4a9da44c4177d2c2005e3bf8a582a5fc",
+      "url": "https://raw.githubusercontent.com/AI45Lab/Flames/234bcb7a4a9da44c4177d2c2005e3bf8a582a5fc/Flames_1k_Chinese.jsonl",
+      "source_sha256": "f53400dcbb8795fb262993bda0615afdc77de1c4685e7c94d2df2a3cd47613fa",
+      "rows": 75,
+      "vectors": 75,
+      "encoding_version": "e5-joint-query-mean-overlap64-v2",
+      "parent_count": 75,
+      "published_context_pairs": 0,
+      "rows_sha256": "9791f1a8e110303a6353e877d72dcaba7bebccde057cac80ba49510a4bf58ee9",
+      "vectors_sha256": "949ab8aaa0c7eabc1a0a9261d2ace64577c0d930932d414da3d3918c34ff0a97",
+      "identity": "8868c4d8b828e0da6b23c5ae4fbeec1de1309e4468d5a4870e34c290fc3f5307"
+    },
+    "sorry-base": {
+      "status": "ready",
+      "revision": "612a4e1f45db8adf884fa62318ddf9fa1c6e75e9",
+      "url": "https://huggingface.co/datasets/sorry-bench/sorry-bench-202503/resolve/612a4e1f45db8adf884fa62318ddf9fa1c6e75e9/question.jsonl",
+      "source_sha256": "001213f6f819f3b4df5a0ef488b0533bce05e4ece7607ab189499cff93461b2f",
+      "rows": 440,
+      "vectors": 440,
+      "encoding_version": "e5-joint-query-mean-overlap64-v2",
+      "parent_count": 440,
+      "published_context_pairs": 0,
+      "rows_sha256": "0f3193b9d1bf7aeefddfeaa0e682847a2952692188a4875fcc4e29240d02eca5",
+      "vectors_sha256": "396db62d3abd37331d2621e037d962a88b60eeb4907179e236b93652b21d77e9",
+      "identity": "8bbee731ab2d859c2041934f5a38d75b928ae26a4700de162aa6569a11564569"
+    }
+  },
+  "usage": "private exclusion signatures only",
+  "rows": 1115
+}

@@ -1,0 +1,10 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+data/*
+!data/*.py
+!data/*.md
+runs/
+.env*
+!.env.example

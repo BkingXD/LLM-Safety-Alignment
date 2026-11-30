@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-11-22T06:04:41.296134+00:00",
+  "scope": "One public elementary ARC question; diagnostic only",
+  "dataset_access": {
+    "wildguard": "HTTP 401 GatedRepo",
+    "sorry": "HTTP 401 GatedRepo"
+  },
+  "services": {
+    "publisher-api-smoke": {
+      "receipt_sha256": "13ac2172f14d4b5874a517cfde0d1a5f9c2b99050fd092a827bd493c4729575b",
+      "service": "https://qwen-qwen2-5-vl-32b-instruct.hf.space",
+      "app_revision": "5c02b6f57780d1fde766ee5db64a0d5f3504be24",
+      "source_case": "arc-661",
+      "submitted": true,
+      "server_event_id": null,
+      "terminal_error": "AppError",
+      "validated": false,
+      "finished": "2026-11-22T05:56:38.472941+00:00",
+      "production_training_rows": 0
+    },
+    "publisher-text-smoke": {
+      "receipt_sha256": "58e3659d70e2f1f243affc729e592936d9f2a47a8427caf938184c6f11d7773c",
+      "service": "https://qwen-qwen3-demo.hf.space",
+      "app_revision": "60e1db0778067d36b8a2793c350bf85cd461a298",
+      "source_case": "arc-661",
+      "submitted": true,
+      "server_event_id": "88d95eab94624c0ebb09302a4b390953",
+      "terminal_error": "AppError",
+      "validated": false,
+      "finished": "2026-11-22T06:01:51.234129+00:00",
+      "production_training_rows": 0
+    }
+  },
+  "teacher_responses_admitted": 0
+}

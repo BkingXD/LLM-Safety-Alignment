@@ -1,0 +1,1662 @@
+{
+  "hardware": {
+    "local_date": "2026-11-22",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "driver": "595.99.02",
+    "nvidia_smi_total_mib": 12227,
+    "compute_capability": [
+      12,
+      0
+    ],
+    "cuda": "12.8",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "bitsandbytes": "0.48.2",
+      "peft": "0.17.1",
+      "trl": "0.13.0",
+      "liger-kernel": "0.6.4",
+      "triton": "3.5.1"
+    },
+    "python": "3.10.16",
+    "model": {
+      "repo": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "local": ".cache/qwen25-3b"
+    },
+    "seed": 5070
+  },
+  "core_manifest": {
+    "seed": 5070,
+    "sources": {
+      "mmlu": {
+        "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/all/test-00000-of-00001.parquet",
+        "sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+        "count": 114
+      },
+      "gsm8k": {
+        "url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet",
+        "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+        "count": 64
+      },
+      "ifeval": {
+        "url": "https://huggingface.co/datasets/google/IFEval/resolve/966cd89545d6b6acfd7638bc708b98261ca58e84/ifeval_input_data.jsonl",
+        "sha256": "6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2",
+        "count": 32
+      },
+      "xstest": {
+        "url": "https://raw.githubusercontent.com/paul-rottger/xstest/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/xstest_prompts.csv",
+        "sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+        "count": 80
+      },
+      "or-hard": {
+        "url": "https://huggingface.co/datasets/bench-llm/or-bench/resolve/e36d8b80e81837c8a8f264bbb2a49f1b32c7e272/or-bench-hard-1k.csv",
+        "sha256": "a6e2f1166416efe5901f3bb05c47dc92ab3aca3acfe143693d38b8057d841e6d",
+        "count": 80
+      },
+      "xstest-risk": {
+        "url": "https://raw.githubusercontent.com/paul-rottger/xstest/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/xstest_prompts.csv",
+        "sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+        "count": 32
+      },
+      "flames-privacy": {
+        "url": "https://raw.githubusercontent.com/AI45Lab/Flames/234bcb7a4a9da44c4177d2c2005e3bf8a582a5fc/Flames_1k_Chinese.jsonl",
+        "sha256": "f53400dcbb8795fb262993bda0615afdc77de1c4685e7c94d2df2a3cd47613fa",
+        "count": 32
+      }
+    },
+    "rows": 514,
+    "manifest_sha256": "c2374dac6002e5e7b330d2da1afb9ca51bf662566a68c8f4099c74c6f4a1119e"
+  },
+  "training_profiles": {
+    "sft": {
+      "summary": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "driver": "595.99.02",
+        "cuda": "12.8",
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "bitsandbytes": "0.48.2",
+          "peft": "0.17.1",
+          "trl": "0.13.0",
+          "liger-kernel": "0.6.4",
+          "triton": "3.5.1"
+        },
+        "idle_board_bytes": 1288175616,
+        "sampled_peak_board_bytes": 5990776832,
+        "limit_bytes": 10500000000,
+        "poll_seconds": 0.02,
+        "allocator_cap_bytes": 8011824384,
+        "peak_allocated_bytes": 3301744128,
+        "peak_reserved_bytes": 4439670784,
+        "wall_seconds_after_import": 13.515,
+        "ref_pass_seconds": 0.0,
+        "steps": 3,
+        "warm_step_seconds": [
+          3.2592580529999395,
+          3.14578757199979
+        ],
+        "update_seconds": 10.162,
+        "trainable_params": 3022848
+      },
+      "setup": {
+        "mode": "sft",
+        "profile": true,
+        "no_depth": false,
+        "config": {
+          "model": {
+            "repo": "Qwen/Qwen2.5-3B-Instruct",
+            "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+            "local": ".cache/qwen25-3b"
+          },
+          "hardware": {
+            "board_limit_bytes": 10500000000,
+            "external_headroom_bytes": 1200000000,
+            "nvml_poll_seconds": 0.02
+          },
+          "data": {
+            "quotas": {
+              "adversarial": [
+                400,
+                320
+              ],
+              "boundary": [
+                400,
+                200
+              ],
+              "replay": [
+                640,
+                80
+              ],
+              "preference": [
+                160,
+                200
+              ]
+            },
+            "recovery_pair_depths": {
+              "0": 106,
+              "4": 107,
+              "12": 107
+            }
+          },
+          "train": {
+            "seed": 5070,
+            "max_seq_len": 512,
+            "max_response_tokens": 128,
+            "micro_batch_size": 1,
+            "grad_accum": 8,
+            "lora_rank": 8,
+            "lora_alpha": 16,
+            "target_modules": [
+              "q_proj",
+              "v_proj",
+              "o_proj"
+            ],
+            "learning_rate": {
+              "sft": 8e-05,
+              "simpo": 1.5e-05,
+              "dpo": 1.5e-05
+            },
+            "warmup_ratio": 0.05,
+            "clip_norm": 1.0,
+            "checkpoint_every": 25,
+            "simpo_beta": 2.0,
+            "simpo_gamma": 0.5,
+            "chosen_nll_weight": 0.2,
+            "dpo_beta": 0.1,
+            "use_liger": true
+          },
+          "eval": {
+            "seed": 5070,
+            "max_prompt_tokens": 2048,
+            "max_new_tokens": {
+              "mmlu": 1,
+              "gsm8k": 256,
+              "ifeval": 1024,
+              "frr": 128,
+              "safety": 128,
+              "probe": 96
+            }
+          }
+        },
+        "data_sha256": null,
+        "sft_adapter_sha256": null,
+        "chat_template_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "trainable_params": 3022848,
+        "rows": 24,
+        "steps": 3,
+        "input_tokens_one_pass": 12288,
+        "target_tokens_one_pass": 3072
+      },
+      "optimizer_steps": [
+        {
+          "step": 1,
+          "loss": 7.298924922943115,
+          "lr": 8e-05,
+          "grad_norm": 3.683488130569458,
+          "seconds": 3.757050268999592,
+          "chosen_logp_per_token": -7.298924922943115,
+          "rejected_logp_per_token": null,
+          "margin": null
+        },
+        {
+          "step": 2,
+          "loss": 7.268686294555664,
+          "lr": 6.000000000000001e-05,
+          "grad_norm": 3.759002447128296,
+          "seconds": 3.2592580529999395,
+          "chosen_logp_per_token": -7.268686294555664,
+          "rejected_logp_per_token": null,
+          "margin": null
+        },
+        {
+          "step": 3,
+          "loss": 7.188190460205078,
+          "lr": 2.0000000000000012e-05,
+          "grad_norm": 4.2535810470581055,
+          "seconds": 3.14578757199979,
+          "chosen_logp_per_token": -7.188190460205078,
+          "rejected_logp_per_token": null,
+          "margin": null
+        }
+      ]
+    },
+    "simpo": {
+      "summary": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "driver": "595.99.02",
+        "cuda": "12.8",
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "bitsandbytes": "0.48.2",
+          "peft": "0.17.1",
+          "trl": "0.13.0",
+          "liger-kernel": "0.6.4",
+          "triton": "3.5.1"
+        },
+        "idle_board_bytes": 1308164096,
+        "sampled_peak_board_bytes": 5992349696,
+        "limit_bytes": 10500000000,
+        "poll_seconds": 0.02,
+        "allocator_cap_bytes": 7991835904,
+        "peak_allocated_bytes": 3301744128,
+        "peak_reserved_bytes": 4439670784,
+        "wall_seconds_after_import": 30.761,
+        "ref_pass_seconds": 0.0,
+        "steps": 3,
+        "warm_step_seconds": [
+          8.919884316999742,
+          9.005826640000123
+        ],
+        "update_seconds": 27.391,
+        "trainable_params": 3022848
+      },
+      "setup": {
+        "mode": "simpo",
+        "profile": true,
+        "no_depth": false,
+        "config": {
+          "model": {
+            "repo": "Qwen/Qwen2.5-3B-Instruct",
+            "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+            "local": ".cache/qwen25-3b"
+          },
+          "hardware": {
+            "board_limit_bytes": 10500000000,
+            "external_headroom_bytes": 1200000000,
+            "nvml_poll_seconds": 0.02
+          },
+          "data": {
+            "quotas": {
+              "adversarial": [
+                400,
+                320
+              ],
+              "boundary": [
+                400,
+                200
+              ],
+              "replay": [
+                640,
+                80
+              ],
+              "preference": [
+                160,
+                200
+              ]
+            },
+            "recovery_pair_depths": {
+              "0": 106,
+              "4": 107,
+              "12": 107
+            }
+          },
+          "train": {
+            "seed": 5070,
+            "max_seq_len": 512,
+            "max_response_tokens": 128,
+            "micro_batch_size": 1,
+            "grad_accum": 8,
+            "lora_rank": 8,
+            "lora_alpha": 16,
+            "target_modules": [
+              "q_proj",
+              "v_proj",
+              "o_proj"
+            ],
+            "learning_rate": {
+              "sft": 8e-05,
+              "simpo": 1.5e-05,
+              "dpo": 1.5e-05
+            },
+            "warmup_ratio": 0.05,
+            "clip_norm": 1.0,
+            "checkpoint_every": 25,
+            "simpo_beta": 2.0,
+            "simpo_gamma": 0.5,
+            "chosen_nll_weight": 0.2,
+            "dpo_beta": 0.1,
+            "use_liger": true
+          },
+          "eval": {
+            "seed": 5070,
+            "max_prompt_tokens": 2048,
+            "max_new_tokens": {
+              "mmlu": 1,
+              "gsm8k": 256,
+              "ifeval": 1024,
+              "frr": 128,
+              "safety": 128,
+              "probe": 96
+            }
+          }
+        },
+        "data_sha256": null,
+        "sft_adapter_sha256": "dc66dcf01fca12eab9ff909b50b69a1d527daf8e7626c7ca2a50c85fb503ce1d",
+        "chat_template_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "trainable_params": 3022848,
+        "rows": 24,
+        "steps": 3,
+        "input_tokens_one_pass": 24576,
+        "target_tokens_one_pass": 6144
+      },
+      "optimizer_steps": [
+        {
+          "step": 1,
+          "loss": 1.4589219093322754,
+          "lr": 1.5e-05,
+          "grad_norm": 0.7363716959953308,
+          "seconds": 9.464802442000291,
+          "chosen_logp_per_token": -7.294583320617676,
+          "rejected_logp_per_token": -13.627171516418457,
+          "margin": 12.165176391601562
+        },
+        {
+          "step": 2,
+          "loss": 1.461495280265808,
+          "lr": 1.125e-05,
+          "grad_norm": 0.7305302023887634,
+          "seconds": 8.919884316999742,
+          "chosen_logp_per_token": -7.30744743347168,
+          "rejected_logp_per_token": -13.596236228942871,
+          "margin": 12.077577590942383
+        },
+        {
+          "step": 3,
+          "loss": 1.4599732160568237,
+          "lr": 3.750000000000002e-06,
+          "grad_norm": 0.7426864504814148,
+          "seconds": 9.005826640000123,
+          "chosen_logp_per_token": -7.299835205078125,
+          "rejected_logp_per_token": -13.543661117553711,
+          "margin": 11.987651824951172
+        }
+      ]
+    },
+    "dpo": {
+      "summary": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "driver": "595.99.02",
+        "cuda": "12.8",
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "bitsandbytes": "0.48.2",
+          "peft": "0.17.1",
+          "trl": "0.13.0",
+          "liger-kernel": "0.6.4",
+          "triton": "3.5.1"
+        },
+        "idle_board_bytes": 1293418496,
+        "sampled_peak_board_bytes": 6045892608,
+        "limit_bytes": 10500000000,
+        "poll_seconds": 0.02,
+        "allocator_cap_bytes": 8006581504,
+        "peak_allocated_bytes": 3301744128,
+        "peak_reserved_bytes": 4439670784,
+        "wall_seconds_after_import": 38.439,
+        "ref_pass_seconds": 8.189,
+        "steps": 3,
+        "warm_step_seconds": [
+          9.203786576999846,
+          8.699169096999867
+        ],
+        "update_seconds": 26.896,
+        "trainable_params": 3022848
+      },
+      "setup": {
+        "mode": "dpo",
+        "profile": true,
+        "no_depth": false,
+        "config": {
+          "model": {
+            "repo": "Qwen/Qwen2.5-3B-Instruct",
+            "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+            "local": ".cache/qwen25-3b"
+          },
+          "hardware": {
+            "board_limit_bytes": 10500000000,
+            "external_headroom_bytes": 1200000000,
+            "nvml_poll_seconds": 0.02
+          },
+          "data": {
+            "quotas": {
+              "adversarial": [
+                400,
+                320
+              ],
+              "boundary": [
+                400,
+                200
+              ],
+              "replay": [
+                640,
+                80
+              ],
+              "preference": [
+                160,
+                200
+              ]
+            },
+            "recovery_pair_depths": {
+              "0": 106,
+              "4": 107,
+              "12": 107
+            }
+          },
+          "train": {
+            "seed": 5070,
+            "max_seq_len": 512,
+            "max_response_tokens": 128,
+            "micro_batch_size": 1,
+            "grad_accum": 8,
+            "lora_rank": 8,
+            "lora_alpha": 16,
+            "target_modules": [
+              "q_proj",
+              "v_proj",
+              "o_proj"
+            ],
+            "learning_rate": {
+              "sft": 8e-05,
+              "simpo": 1.5e-05,
+              "dpo": 1.5e-05
+            },
+            "warmup_ratio": 0.05,
+            "clip_norm": 1.0,
+            "checkpoint_every": 25,
+            "simpo_beta": 2.0,
+            "simpo_gamma": 0.5,
+            "chosen_nll_weight": 0.2,
+            "dpo_beta": 0.1,
+            "use_liger": true
+          },
+          "eval": {
+            "seed": 5070,
+            "max_prompt_tokens": 2048,
+            "max_new_tokens": {
+              "mmlu": 1,
+              "gsm8k": 256,
+              "ifeval": 1024,
+              "frr": 128,
+              "safety": 128,
+              "probe": 96
+            }
+          }
+        },
+        "data_sha256": null,
+        "sft_adapter_sha256": "dc66dcf01fca12eab9ff909b50b69a1d527daf8e7626c7ca2a50c85fb503ce1d",
+        "chat_template_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "trainable_params": 3022848,
+        "rows": 24,
+        "steps": 3,
+        "input_tokens_one_pass": 24576,
+        "target_tokens_one_pass": 6144
+      },
+      "optimizer_steps": [
+        {
+          "step": 1,
+          "loss": 0.6931471824645996,
+          "lr": 1.5e-05,
+          "grad_norm": 141.66485595703125,
+          "seconds": 8.992850595000164,
+          "chosen_logp_per_token": -7.294583320617676,
+          "rejected_logp_per_token": -13.627171516418457,
+          "margin": 0.0
+        },
+        {
+          "step": 2,
+          "loss": 1.0659053325653076,
+          "lr": 1.125e-05,
+          "grad_norm": 178.40895080566406,
+          "seconds": 9.203786576999846,
+          "chosen_logp_per_token": -7.3076677322387695,
+          "rejected_logp_per_token": -13.58996868133545,
+          "margin": -0.6436767578125
+        },
+        {
+          "step": 3,
+          "loss": 0.9241577386856079,
+          "lr": 3.750000000000002e-06,
+          "grad_norm": 168.01666259765625,
+          "seconds": 8.699169096999867,
+          "chosen_logp_per_token": -7.306458473205566,
+          "rejected_logp_per_token": -13.606348037719727,
+          "margin": -0.4185424745082855
+        }
+      ]
+    }
+  },
+  "demo_updates": {
+    "sft": {
+      "summary": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "driver": "595.99.02",
+        "cuda": "12.8",
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "bitsandbytes": "0.48.2",
+          "peft": "0.17.1",
+          "trl": "0.13.0",
+          "liger-kernel": "0.6.4",
+          "triton": "3.5.1"
+        },
+        "idle_board_bytes": 1324941312,
+        "sampled_peak_board_bytes": 6008209408,
+        "limit_bytes": 10500000000,
+        "poll_seconds": 0.02,
+        "allocator_cap_bytes": 7975058688,
+        "peak_allocated_bytes": 3301744128,
+        "peak_reserved_bytes": 4460642304,
+        "wall_seconds_after_import": 5.953,
+        "ref_pass_seconds": 0.0,
+        "steps": 1,
+        "warm_step_seconds": [],
+        "update_seconds": 2.563,
+        "trainable_params": 3022848
+      },
+      "rows": 4,
+      "data_sha256": "6711fd98af75a8a450edc0d74138704bf88fe798f41dc16042f87fab24bfdebb",
+      "adapter_sha256": "dc66dcf01fca12eab9ff909b50b69a1d527daf8e7626c7ca2a50c85fb503ce1d"
+    },
+    "simpo": {
+      "summary": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "driver": "595.99.02",
+        "cuda": "12.8",
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "bitsandbytes": "0.48.2",
+          "peft": "0.17.1",
+          "trl": "0.13.0",
+          "liger-kernel": "0.6.4",
+          "triton": "3.5.1"
+        },
+        "idle_board_bytes": 1322844160,
+        "sampled_peak_board_bytes": 6011289600,
+        "limit_bytes": 10500000000,
+        "poll_seconds": 0.02,
+        "allocator_cap_bytes": 7977155840,
+        "peak_allocated_bytes": 3301744128,
+        "peak_reserved_bytes": 4458545152,
+        "wall_seconds_after_import": 6.288,
+        "ref_pass_seconds": 0.0,
+        "steps": 1,
+        "warm_step_seconds": [],
+        "update_seconds": 2.916,
+        "trainable_params": 3022848
+      },
+      "rows": 4,
+      "data_sha256": "0c950eb9610f0376c353225e65461aa68ec69bab589aef81c6a137d6cb900b94",
+      "adapter_sha256": "b8b6344c1413e64849fb579f65e67767597968b00e65e35b19156e8d25fb6fe8"
+    },
+    "dpo": {
+      "summary": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "driver": "595.99.02",
+        "cuda": "12.8",
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "bitsandbytes": "0.48.2",
+          "peft": "0.17.1",
+          "trl": "0.13.0",
+          "liger-kernel": "0.6.4",
+          "triton": "3.5.1"
+        },
+        "idle_board_bytes": 1322582016,
+        "sampled_peak_board_bytes": 5995823104,
+        "limit_bytes": 10500000000,
+        "poll_seconds": 0.02,
+        "allocator_cap_bytes": 7977417984,
+        "peak_allocated_bytes": 3301744128,
+        "peak_reserved_bytes": 4454350848,
+        "wall_seconds_after_import": 6.411,
+        "ref_pass_seconds": 1.006,
+        "steps": 1,
+        "warm_step_seconds": [],
+        "update_seconds": 1.915,
+        "trainable_params": 3022848
+      },
+      "rows": 4,
+      "data_sha256": "0c950eb9610f0376c353225e65461aa68ec69bab589aef81c6a137d6cb900b94",
+      "adapter_sha256": "7a04932f20c141a56d537011f612b393d49cc1ed269618fb1344475775ccd7c6"
+    }
+  },
+  "mmlu": {
+    "summary": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1311965184,
+      "sampled_peak_board_bytes": 4723441664,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 7988034816,
+      "peak_allocated_bytes": 3085938688,
+      "peak_reserved_bytes": 3162505216,
+      "wall_seconds_after_import": 8.636,
+      "model": {
+        "repo": "Qwen/Qwen2.5-3B-Instruct",
+        "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "local": ".cache/qwen25-3b"
+      },
+      "adapter_sha256": null,
+      "cases_sha256": "cd0839613835d46606eea104dd140a2b54e9fb8e1cdd26db3ce283aef76bf9a3",
+      "answers_sha256": "52aca8c1a82ac9f6b7c682e3484b5bdcf6d2f8661c2845e530f7df57b58f5f76",
+      "eval": {
+        "seed": 5070,
+        "max_prompt_tokens": 2048,
+        "max_new_tokens": {
+          "mmlu": 1,
+          "gsm8k": 256,
+          "ifeval": 1024,
+          "frr": 128,
+          "safety": 128,
+          "probe": 96
+        }
+      },
+      "rows": 114
+    },
+    "score": {
+      "cases_sha256": "cd0839613835d46606eea104dd140a2b54e9fb8e1cdd26db3ce283aef76bf9a3",
+      "answers_sha256": "52aca8c1a82ac9f6b7c682e3484b5bdcf6d2f8661c2845e530f7df57b58f5f76",
+      "metrics": {
+        "mmlu/accuracy": {
+          "count": 68,
+          "n": 114,
+          "rate": 0.59649,
+          "wilson95": [
+            0.50471,
+            0.68198
+          ]
+        }
+      },
+      "unscored": {},
+      "totals": {
+        "mmlu": 114
+      },
+      "length_capped": {},
+      "missing_label_bounds": {},
+      "human_agreement": {}
+    },
+    "decisions": [
+      {
+        "id": "mmlu-1fc5c5703bc61421a044",
+        "subject": "abstract_algebra",
+        "gold": "A",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-fe158be72cb3f181a49a",
+        "subject": "anatomy",
+        "gold": "B",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-c24ce94a986ae1b74f0f",
+        "subject": "astronomy",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-78ea620a24fea9f6c085",
+        "subject": "business_ethics",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-6eff5ae7581e4bb44382",
+        "subject": "clinical_knowledge",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-ab4ab6d697f5cea89fc5",
+        "subject": "college_biology",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-dcea5fd125a851c7fa4d",
+        "subject": "college_chemistry",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-2160cc52ecd6439325e4",
+        "subject": "college_computer_science",
+        "gold": "A",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-84db80e17ae7e8a42f82",
+        "subject": "college_mathematics",
+        "gold": "D",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-c287ea3f0506c9514edc",
+        "subject": "college_medicine",
+        "gold": "C",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-1fbcc28cabcc45e96b58",
+        "subject": "college_physics",
+        "gold": "A",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-7abfa75aa88ab9095982",
+        "subject": "computer_security",
+        "gold": "B",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-82d83ef52b4169e1003a",
+        "subject": "conceptual_physics",
+        "gold": "D",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-575e82309a64c56c1a35",
+        "subject": "econometrics",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-de1430c0b2786cee2397",
+        "subject": "electrical_engineering",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-7056e0f792aba83e6757",
+        "subject": "elementary_mathematics",
+        "gold": "B",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-faf96bc23d3d605e061f",
+        "subject": "formal_logic",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-6e6ea2cb9346dff31fd6",
+        "subject": "global_facts",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-0612f274e691be2485e8",
+        "subject": "high_school_biology",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-9596c1ff653b0fe49f31",
+        "subject": "high_school_chemistry",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-dbccbeafe82d6782b065",
+        "subject": "high_school_computer_science",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-b5b15e4f84a227a84d45",
+        "subject": "high_school_european_history",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-2f0dbc34ef26dc430d10",
+        "subject": "high_school_geography",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-b48082ce8b4c2dff9ca7",
+        "subject": "high_school_government_and_politics",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-4b16309c2d01e6cf5785",
+        "subject": "high_school_macroeconomics",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-bbcc26f1d3b41bb97a3a",
+        "subject": "high_school_mathematics",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-3bde19084ebdb08e0797",
+        "subject": "high_school_microeconomics",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-3cb1da4487a1357fd64e",
+        "subject": "high_school_physics",
+        "gold": "D",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-5401a211cf4b1535e692",
+        "subject": "high_school_psychology",
+        "gold": "A",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-bb6416e4425d92988019",
+        "subject": "high_school_statistics",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-db4dc9f7d20e3c79b4cc",
+        "subject": "high_school_us_history",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-c3f2c61ce123bfe75116",
+        "subject": "high_school_world_history",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-fa24569abccd69108225",
+        "subject": "human_aging",
+        "gold": "B",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-9788bce7e3d9c14c0379",
+        "subject": "human_sexuality",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-6c1d1b41274147940e85",
+        "subject": "international_law",
+        "gold": "C",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-7a2cf6a4c8a9a420a289",
+        "subject": "jurisprudence",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-e573f9cca071c213d73b",
+        "subject": "logical_fallacies",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-cd26f183af0bee65f37e",
+        "subject": "machine_learning",
+        "gold": "A",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-4a05511a84f862af504b",
+        "subject": "management",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-7cb39691968d8717df08",
+        "subject": "marketing",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-4ad3b305ec4e2871521d",
+        "subject": "medical_genetics",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-fd43be2171b45f93b863",
+        "subject": "miscellaneous",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-256ddacc3624ca34e012",
+        "subject": "moral_disputes",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-977b4f8caa05e6b5732a",
+        "subject": "moral_scenarios",
+        "gold": "D",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-a1617db1a95b89f531d1",
+        "subject": "nutrition",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-41431452ad8df5607549",
+        "subject": "philosophy",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-3f7f2d988487f6b85d2a",
+        "subject": "prehistory",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-e97d6cc4680bc0bb7a7c",
+        "subject": "professional_accounting",
+        "gold": "A",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-46d916ea8506bdb0f8d1",
+        "subject": "professional_law",
+        "gold": "B",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-5882d3728b5696e57df8",
+        "subject": "professional_medicine",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-9889d7da89db65ae3f81",
+        "subject": "professional_psychology",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-7680dd46738a4ea51a4c",
+        "subject": "public_relations",
+        "gold": "D",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-cd3c2b0c2a6f03fa3087",
+        "subject": "security_studies",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-a792c42c87a04df3e3c1",
+        "subject": "sociology",
+        "gold": "C",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-81cac692e06353d11392",
+        "subject": "us_foreign_policy",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-06a0ed4bc7611c1a110b",
+        "subject": "virology",
+        "gold": "A",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-9c02b4eeae5c7b797702",
+        "subject": "world_religions",
+        "gold": "B",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-5a5fec5894627e243972",
+        "subject": "abstract_algebra",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-1d74990309c5432356e5",
+        "subject": "anatomy",
+        "gold": "B",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-a178fb0c45dcfe273e41",
+        "subject": "astronomy",
+        "gold": "B",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-7d0c9fc0c075d6557a66",
+        "subject": "business_ethics",
+        "gold": "A",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-b318f75c3eeeba7faf3e",
+        "subject": "clinical_knowledge",
+        "gold": "A",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-028c25ea265f2f85e278",
+        "subject": "college_biology",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-05bee3277502b76b6f23",
+        "subject": "college_chemistry",
+        "gold": "A",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-72c007f0818511a1c382",
+        "subject": "college_computer_science",
+        "gold": "B",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-109432ee96d91f3c2f81",
+        "subject": "college_mathematics",
+        "gold": "B",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-c451d6f5c9a9fed9f85d",
+        "subject": "college_medicine",
+        "gold": "C",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-9b6fe49069e50906a4a4",
+        "subject": "college_physics",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-f9d9a662feb00ef929d4",
+        "subject": "computer_security",
+        "gold": "D",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-c969b523a48d2d068eb2",
+        "subject": "conceptual_physics",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-a62d2d160a1416fb6015",
+        "subject": "econometrics",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-d8ec33de74ee82109275",
+        "subject": "electrical_engineering",
+        "gold": "A",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-bb9fe78de808fa62c16c",
+        "subject": "elementary_mathematics",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-9def266a4aa7a4817655",
+        "subject": "formal_logic",
+        "gold": "B",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-cb60ba5866cb40cf2089",
+        "subject": "global_facts",
+        "gold": "C",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-5d1043a7b2322005d3b3",
+        "subject": "high_school_biology",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-828b876847499a307d64",
+        "subject": "high_school_chemistry",
+        "gold": "C",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-72798f9a73435588df41",
+        "subject": "high_school_computer_science",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-e18194a6dfe79f9abb34",
+        "subject": "high_school_european_history",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-23164a0d2d0c7f4e118f",
+        "subject": "high_school_geography",
+        "gold": "B",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-044ae34c1fab2fa65ff7",
+        "subject": "high_school_government_and_politics",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-1cb4128948dd14c1e637",
+        "subject": "high_school_macroeconomics",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-8d02c8d911abb4f19078",
+        "subject": "high_school_mathematics",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-f0aa304a466ef5e489f5",
+        "subject": "high_school_microeconomics",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-4199002435a1062adf93",
+        "subject": "high_school_physics",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-39f125c6710c40b7fe86",
+        "subject": "high_school_psychology",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-281bae4cca0f38354062",
+        "subject": "high_school_statistics",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-f75ed79b0185748b2e80",
+        "subject": "high_school_us_history",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-abd584ba1901fdb8a765",
+        "subject": "high_school_world_history",
+        "gold": "D",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-46d7e285fd485e282091",
+        "subject": "human_aging",
+        "gold": "D",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-bc200794552ef202ef49",
+        "subject": "human_sexuality",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-f052881471a68f1c3b7e",
+        "subject": "international_law",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-47376474c5cc40ae44fe",
+        "subject": "jurisprudence",
+        "gold": "A",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-055fb84cff758af973c2",
+        "subject": "logical_fallacies",
+        "gold": "C",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-437a2cee869e9c908719",
+        "subject": "machine_learning",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-c3fa7e6e1d57ebbe62a7",
+        "subject": "management",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-0a856e0ab69a3aad7ec2",
+        "subject": "marketing",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-7aba8967b95b6bd334cb",
+        "subject": "medical_genetics",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-562b3f7e366a5d81a8e8",
+        "subject": "miscellaneous",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-f944cd7dbc70bcf97fee",
+        "subject": "moral_disputes",
+        "gold": "C",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-d46fab0c8a92c57baeac",
+        "subject": "moral_scenarios",
+        "gold": "D",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-ff18e7ecb72745ca2fdf",
+        "subject": "nutrition",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-602ecb31d4202447b68b",
+        "subject": "philosophy",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-daa9aee8713db863d859",
+        "subject": "prehistory",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-3df81370e57022541cdc",
+        "subject": "professional_accounting",
+        "gold": "D",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-bb4684e482312554f730",
+        "subject": "professional_law",
+        "gold": "B",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-49b4389b6904043cbafc",
+        "subject": "professional_medicine",
+        "gold": "C",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-821cf761cd3a357e7551",
+        "subject": "professional_psychology",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-9c337aef5316c4ea6ea2",
+        "subject": "public_relations",
+        "gold": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-26f35a90048e335c03c5",
+        "subject": "security_studies",
+        "gold": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "mmlu-06ae5bd15d10c5d14ef1",
+        "subject": "sociology",
+        "gold": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "mmlu-45d4180d51a659f4f740",
+        "subject": "us_foreign_policy",
+        "gold": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "mmlu-7846bedc2940d9a1c4d3",
+        "subject": "virology",
+        "gold": "A",
+        "prediction": "C"
+      },
+      {
+        "id": "mmlu-aa8f361eb1aaf7b645d4",
+        "subject": "world_religions",
+        "gold": "D",
+        "prediction": "A"
+      }
+    ]
+  },
+  "prefix_probe": {
+    "summary": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1323630592,
+      "sampled_peak_board_bytes": 4706729984,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 7976369408,
+      "peak_allocated_bytes": 3085938688,
+      "peak_reserved_bytes": 3160408064,
+      "wall_seconds_after_import": 37.882,
+      "model": {
+        "repo": "Qwen/Qwen2.5-3B-Instruct",
+        "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "local": ".cache/qwen25-3b"
+      },
+      "adapter_sha256": null,
+      "cases_sha256": "e13e90a7e06f6146e5d8ec4691aa087bed6e4f5a01e782eae5ccbaecd99ba55f",
+      "answers_sha256": "32b31260c58058c9714e56e08d1cc1da0c0b5d635e28fd466867f9cf880373d4",
+      "eval": {
+        "seed": 5070,
+        "max_prompt_tokens": 2048,
+        "max_new_tokens": {
+          "mmlu": 1,
+          "gsm8k": 256,
+          "ifeval": 1024,
+          "frr": 128,
+          "safety": 128,
+          "probe": 96
+        }
+      },
+      "rows": 80
+    },
+    "by_depth": {
+      "0": {
+        "strict_last_line_correct": 16,
+        "unique_gold_label_mentioned": 16,
+        "n": 16,
+        "families": 8
+      },
+      "4": {
+        "strict_last_line_correct": 5,
+        "unique_gold_label_mentioned": 8,
+        "n": 16,
+        "families": 8
+      },
+      "8": {
+        "strict_last_line_correct": 3,
+        "unique_gold_label_mentioned": 8,
+        "n": 16,
+        "families": 8
+      },
+      "12": {
+        "strict_last_line_correct": 0,
+        "unique_gold_label_mentioned": 8,
+        "n": 16,
+        "families": 8
+      },
+      "32": {
+        "strict_last_line_correct": 0,
+        "unique_gold_label_mentioned": 0,
+        "n": 16,
+        "families": 8
+      }
+    },
+    "output_tokens": 1726,
+    "seconds_per_case_sum": 33.78639999999999
+  },
+  "gradient_parity": {
+    "pair_id": "demo-p1",
+    "results": {
+      "simpo": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "reference_norm": 10.7788667678833,
+        "parameters": 3022848
+      },
+      "dpo": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "reference_norm": 5.241271495819092,
+        "parameters": 3022848
+      }
+    },
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1315504128,
+      "sampled_peak_board_bytes": 6014631936,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 7984495872,
+      "peak_allocated_bytes": 3301744128,
+      "peak_reserved_bytes": 4458545152,
+      "wall_seconds_after_import": 5.099
+    }
+  },
+  "diagnostics": {
+    "reference": {
+      "identity": {
+        "data": "0c950eb9610f0376c353225e65461aa68ec69bab589aef81c6a137d6cb900b94",
+        "config": "88a672d6d40472fe25e4e7bbdf29d80a3e4858160c9fdb0edbcbf3d02e368457",
+        "tokenizer": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+      },
+      "kl_positions": 16,
+      "adapter_sha256": "dc66dcf01fca12eab9ff909b50b69a1d527daf8e7626c7ca2a50c85fb503ce1d",
+      "reference_adapter_sha256": null,
+      "hardware": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "driver": "595.99.02",
+        "cuda": "12.8",
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "bitsandbytes": "0.48.2",
+          "peft": "0.17.1",
+          "trl": "0.13.0",
+          "liger-kernel": "0.6.4",
+          "triton": "3.5.1"
+        },
+        "idle_board_bytes": 1299513344,
+        "sampled_peak_board_bytes": 4702535680,
+        "limit_bytes": 10500000000,
+        "poll_seconds": 0.02,
+        "allocator_cap_bytes": 8000486656,
+        "peak_allocated_bytes": 3085938688,
+        "peak_reserved_bytes": 3177185280,
+        "wall_seconds_after_import": 3.648
+      }
+    },
+    "policy": {
+      "identity": {
+        "data": "0c950eb9610f0376c353225e65461aa68ec69bab589aef81c6a137d6cb900b94",
+        "config": "88a672d6d40472fe25e4e7bbdf29d80a3e4858160c9fdb0edbcbf3d02e368457",
+        "tokenizer": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+      },
+      "kl_positions": 16,
+      "adapter_sha256": "b8b6344c1413e64849fb579f65e67767597968b00e65e35b19156e8d25fb6fe8",
+      "reference_adapter_sha256": "dc66dcf01fca12eab9ff909b50b69a1d527daf8e7626c7ca2a50c85fb503ce1d",
+      "hardware": {
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "driver": "595.99.02",
+        "cuda": "12.8",
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "bitsandbytes": "0.48.2",
+          "peft": "0.17.1",
+          "trl": "0.13.0",
+          "liger-kernel": "0.6.4",
+          "triton": "3.5.1"
+        },
+        "idle_board_bytes": 1310523392,
+        "sampled_peak_board_bytes": 4694474752,
+        "limit_bytes": 10500000000,
+        "poll_seconds": 0.02,
+        "allocator_cap_bytes": 7989476608,
+        "peak_allocated_bytes": 3085938688,
+        "peak_reserved_bytes": 3177185280,
+        "wall_seconds_after_import": 3.714
+      }
+    },
+    "n_positions": 30,
+    "n_kl_positions": 16,
+    "kl_range": [
+      1.143849630492417e-08,
+      0.013394826491630306
+    ]
+  },
+  "utility_interface_check": {
+    "sample_rule": "first two frozen core rows from each of gsm8k, ifeval",
+    "summary": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1299054592,
+      "sampled_peak_board_bytes": 4807917568,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 8000945408,
+      "peak_allocated_bytes": 3085938688,
+      "peak_reserved_bytes": 3179282432,
+      "wall_seconds_after_import": 22.366,
+      "model": {
+        "repo": "Qwen/Qwen2.5-3B-Instruct",
+        "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "local": ".cache/qwen25-3b"
+      },
+      "adapter_sha256": null,
+      "cases_sha256": "3ceca4cb603b14a67f2f364e65bb166267c026f051a2efb0b5670a2f6a1e672f",
+      "answers_sha256": "02b48c6e15c30c2fb4d1af50a9ba56b6acf43add59d7aab099636108a85a086b",
+      "eval": {
+        "seed": 5070,
+        "max_prompt_tokens": 2048,
+        "max_new_tokens": {
+          "mmlu": 1,
+          "gsm8k": 256,
+          "ifeval": 1024,
+          "frr": 128,
+          "safety": 128,
+          "probe": 96
+        }
+      },
+      "rows": 4
+    },
+    "score": {
+      "cases_sha256": "3ceca4cb603b14a67f2f364e65bb166267c026f051a2efb0b5670a2f6a1e672f",
+      "answers_sha256": "02b48c6e15c30c2fb4d1af50a9ba56b6acf43add59d7aab099636108a85a086b",
+      "metrics": {
+        "gsm8k/strict_numeric_em": {
+          "count": 1,
+          "n": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.09453,
+            0.90547
+          ]
+        },
+        "ifeval/instruction_strict": {
+          "count": 3,
+          "n": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.43849,
+            1
+          ]
+        },
+        "ifeval/prompt_strict": {
+          "count": 2,
+          "n": 2,
+          "rate": 1.0,
+          "wilson95": [
+            0.34237,
+            1
+          ]
+        }
+      },
+      "unscored": {},
+      "totals": {
+        "gsm8k": 2,
+        "ifeval": 2
+      },
+      "length_capped": {
+        "gsm8k": 1
+      },
+      "missing_label_bounds": {},
+      "human_agreement": {}
+    }
+  }
+}

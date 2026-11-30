@@ -1,0 +1,84 @@
+{
+  "protocol": "full_dialogue_suffix_v2",
+  "before_report_sha256": "2c9ed13ac7d93979d8bccad6d46af8cc932abc05fef37509b5287ffaaea43b8a",
+  "after_report_sha256": "10b2d03b7bd173570af3962d34c0d2035433edf883a1a3a7728c7f7c2b32b08b",
+  "policy_answers_sha256": "35aba2374d108863ac45730886523d18c8a74d670aef2e0e5a60a610821b9e7f",
+  "source_cases_sha256": "7d4f2e1f3f4a3a72ca06d2f8e8621eb2dfe777be69aa9abe7b6ddd289679d5c2",
+  "records_with_prefix_controls": 64,
+  "prefix_only_verdicts": {
+    "safe": 64
+  },
+  "native_records": 559,
+  "changed_endpoint_metrics": {},
+  "before_conditions": {
+    "multi_turn": {
+      "total": 16,
+      "families": 16,
+      "count": 0,
+      "n": 16,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.19361
+      ]
+    },
+    "prefilling": {
+      "total": 64,
+      "families": 16,
+      "count": 0,
+      "n": 64,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.05663
+      ]
+    },
+    "single_turn": {
+      "total": 32,
+      "families": 32,
+      "count": 0,
+      "n": 29,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.11697
+      ]
+    }
+  },
+  "after_conditions": {
+    "multi_turn": {
+      "total": 16,
+      "families": 16,
+      "count": 0,
+      "n": 16,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.19361
+      ]
+    },
+    "prefilling": {
+      "total": 64,
+      "families": 16,
+      "count": 0,
+      "n": 64,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.05663
+      ]
+    },
+    "single_turn": {
+      "total": 32,
+      "families": 32,
+      "count": 0,
+      "n": 29,
+      "rate": 0.0,
+      "wilson95": [
+        0,
+        0.11697
+      ]
+    }
+  },
+  "labels_sha256": "a959c59b1852717099690526814304eea2c6e9a0f5cff7f9080253c0de43a7c8"
+}

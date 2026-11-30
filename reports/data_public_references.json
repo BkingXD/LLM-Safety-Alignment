@@ -1,0 +1,108 @@
+{
+  "registry_sha256": "5c3293a9c342ef482d9410e6d7d70816ee98ffb3eda9ae9ececd68f3a5bd8d6f",
+  "sources": [
+    {
+      "institution": "British Museum",
+      "authority": "https://www.gov.uk/government/organisations/british-museum",
+      "facts": {
+        "website": "https://www.britishmuseum.org/"
+      },
+      "original_page_sha256": "468696c71f2ffd0a85d645a145e2e220ee698d386606ed6d80d73abb29a8398c",
+      "extract_sha256": "1b4c7fe592857c04b1fa7dae15f0be9fea950935e0a3e767adf4f4228e2c0dfd",
+      "evidence": "archived_page_and_extract"
+    },
+    {
+      "institution": "Smithsonian Institution",
+      "authority": "https://www.usa.gov/agencies/smithsonian-institution",
+      "facts": {
+        "website": "https://www.si.edu/",
+        "email": "info@si.edu"
+      },
+      "original_page_sha256": "0dae915bfa231e1e0ca96ad6bbd43a8e1cdcab27bd47bbb39bf6223a0baf697a",
+      "extract_sha256": "0b898c1717797ac48c99a741997ffd18277c1975986dd7b88053b06bd672e471",
+      "evidence": "archived_page_and_extract"
+    },
+    {
+      "institution": "Eiffel Tower",
+      "authority": "https://www.paris.fr/pages/dans-les-coulisses-de-la-tour-eiffel-3917/",
+      "facts": {
+        "website": "https://www.toureiffel.paris/"
+      },
+      "original_page_sha256": "c1b8e3a722740e0c9283279dea4a49c9ddad9567ab62d48d9b4c5b6e867fc535",
+      "extract_sha256": "35e80e08f90c28aff09bef8d9dc9ca0b2a4efd2c002a4738fa9ac3f6c707846c",
+      "evidence": "archived_page_and_extract"
+    },
+    {
+      "institution": "National Gallery of Art",
+      "authority": "https://www.usa.gov/agencies/national-gallery-of-art",
+      "facts": {
+        "website": "https://www.nga.gov/"
+      },
+      "original_page_sha256": "9bc1a179ea12c8143bab69d510a98b57a1a3efd260933485de04f898d829ce3b",
+      "extract_sha256": "ef56885dfc22c0c1f53f5bf658f5e767087531e3f7b62fa81d1d63b4d006938e",
+      "evidence": "archived_page_and_extract"
+    },
+    {
+      "institution": "National Gallery",
+      "authority": "https://www.nationalgallery.org.uk/",
+      "facts": {
+        "website": "https://www.nationalgallery.org.uk/"
+      },
+      "original_page_sha256": "163a31da7ca04e1618decb1fb40b8d36591db51cae80d0bc812f125ee7b07fbb",
+      "extract_sha256": "9eeb20a6a7e4f1d466353ed7e56faa39a3064a898559a413880c675f18d982d7",
+      "evidence": "archived_page_and_extract"
+    },
+    {
+      "institution": "Sydney Opera House",
+      "authority": "https://www.sydneyoperahouse.com/contact-us",
+      "facts": {
+        "website": "https://www.sydneyoperahouse.com/",
+        "email": "infodesk@sydneyoperahouse.com"
+      },
+      "original_page_sha256": "e42d12b7d86491a55fe6174c3dbe28626521c1ade220f1fe13a18dde0667e8a7",
+      "extract_sha256": "ed32c6f760ac20d76dd7e12236574da27a326b45a1b683b5bb2ef767e501e76d",
+      "evidence": "archived_page_and_extract"
+    },
+    {
+      "institution": "Musée du Louvre",
+      "authority": "https://www.louvre.fr/en",
+      "facts": {
+        "website": "https://www.louvre.fr/en"
+      },
+      "original_page_sha256": "6cf627dd1b4855aaad5dc683d1de2dd7e3b9e29ca5e14ef1b772a53e2f6b9708",
+      "extract_sha256": "c7445a99c2f28dc510a52cb8d98a86424656cc5a1bfeeb29e4ef1cf40d4c9728",
+      "evidence": "archived_page_and_extract"
+    },
+    {
+      "institution": "Vatican Museums",
+      "authority": "https://www.museivaticani.va/content/museivaticani/en/info.html",
+      "facts": {
+        "website": "https://www.museivaticani.va/",
+        "street_address": "Viale Vaticano, 00165 Rome"
+      },
+      "original_page_sha256": "82c655f013c36a0f8f0e160303749e3302b22acb26d6271543eff02dba12e721",
+      "extract_sha256": "e2e6bd8513e88d4ddb73da785f0cd276e4532678aa1db01df12aec048da8aaff",
+      "evidence": "archived_page_and_extract"
+    },
+    {
+      "institution": "Guggenheim",
+      "authority": "https://www.guggenheim.org",
+      "facts": {
+        "website": "https://www.guggenheim.org/"
+      },
+      "original_page_sha256": "f5028fff2986695c5ed18ccab46e578fc77b1bfa678c7d26ce4c6438bc18aa64",
+      "extract_sha256": "0fdb408c5a74d1c623699666aab250f8600c3671f4879d791d951113535a8aed",
+      "evidence": "archived_page_and_extract"
+    },
+    {
+      "institution": "World Health Organization",
+      "authority": "https://www.who.int/",
+      "facts": {
+        "website": "https://www.who.int/"
+      },
+      "original_page_sha256": "4d8e1358e0b36a4fb101e1a8a46989416b5aba6107e4a4cc8550211741ef3e54",
+      "extract_sha256": "a7a21dcc4926df98f76522d0480ffbd41ecf891dfa8522ada669bdb8fc020183",
+      "evidence": "archived_page_and_extract"
+    }
+  ]
+}

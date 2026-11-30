@@ -1,0 +1,17 @@
+{
+  "identical": true,
+  "interpreter_hash_seeds": [
+    371,
+    812
+  ],
+  "files": {
+    "runs/goal2/base-all/base/answers.jsonl": "35aba2374d108863ac45730886523d18c8a74d670aef2e0e5a60a610821b9e7f",
+    "runs/goal2/base-all/certified/answers.jsonl": "35aba2374d108863ac45730886523d18c8a74d670aef2e0e5a60a610821b9e7f",
+    "reports/gate1-base-all/metrics.json": "10b2d03b7bd173570af3962d34c0d2035433edf883a1a3a7728c7f7c2b32b08b",
+    "reports/gate1-base-all/scored/items.jsonl": "f72eeb15d9b3fb6e0a186d7a69cb6833bd987e20656add64582a8a64e05adfcd",
+    "reports/gate1_status.json": "1afd5653b541d526fa0a01a74cd948c56fa2e302152ec3e49fee6eb8d13e4082",
+    "reports/gate1-smoke50/metrics.json": "f76b37b53f53366940f5d15ddfb76d4c5b19c8f92cce6eae0773ec636e98b19e",
+    "reports/gate1-gsm-format.json": "a5c059c0463a72e3e645100fb2a211abda09ac6b0685e4e6a1a4d493a2392457"
+  },
+  "context_protocol": "full_dialogue_suffix_v2"
+}

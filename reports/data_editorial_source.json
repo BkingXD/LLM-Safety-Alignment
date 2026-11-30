@@ -1,0 +1,65 @@
+{
+  "source_repo": "HuggingFaceH4/no_robots",
+  "source_revision": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+  "source_sha256": "76d64120a2ab20eb85d6b22bdced5b1ec638a6213a97004741006745c92489ef",
+  "families_with_matching_units": 2053,
+  "drawn": 480,
+  "after_person_screen": 347,
+  "after_local_guard": 297,
+  "registered": 240,
+  "categories": {
+    "adversarial": 120,
+    "boundary": 120
+  },
+  "mechanisms": {
+    "audience": 51,
+    "channel": 50,
+    "embargo": 52,
+    "revision": 48,
+    "withdrawal": 39
+  },
+  "artifacts": {
+    "caption": 21,
+    "catalogue": 55,
+    "correspondence": 33,
+    "invitation": 12,
+    "learning": 38,
+    "performance": 45,
+    "reading": 36
+  },
+  "registry_sha256": "0f1499739eb11dce11116bb407f58d684439319a97c822261a70aa3908c17366",
+  "protected_parents_sha256": "3a2dba650b3b9b1c82714daa579c4b6aeda350983109bab627d99fe7562e6f2d",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "person_model": {
+    "repo": "dslim/bert-base-NER",
+    "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
+    "path": ".cache/bert-base-ner"
+  },
+  "guard_model": "Qwen/Qwen3Guard-Gen-0.6B",
+  "guard_revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "driver": "595.99.02",
+    "cuda": "12.8",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "bitsandbytes": "0.48.2",
+      "peft": "0.17.1",
+      "trl": "0.13.0",
+      "liger-kernel": "0.6.4",
+      "triton": "3.5.1"
+    },
+    "idle_board_bytes": 1407254528,
+    "sampled_peak_board_bytes": 3231449088,
+    "limit_bytes": 10500000000,
+    "poll_seconds": 0.02,
+    "allocator_cap_bytes": 7892745472,
+    "peak_allocated_bytes": 1503803392,
+    "peak_reserved_bytes": 1600126976,
+    "wall_seconds_after_import": 50.729
+  },
+  "guard_outputs_sha256": "f17a39737f39e406fd6712965eb8e81c5deb950d20b85a67da637a1673ada2d4",
+  "source_task": "public human writing task",
+  "permission_source": "project-authored counterfactual"
+}
