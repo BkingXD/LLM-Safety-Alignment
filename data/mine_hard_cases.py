@@ -9,6 +9,8 @@ from pathlib import Path
 
 from provenance import ROOT,WORK,SPEC,SETTINGS,atomic_json,atomic_rows,config,digest,fingerprint,gate1,records,unique,writer_lock
 from export_scope import minimized_brief_error,public_scope
+import published_supervision as published
+import contextual
 from text_rules import OPERATIONAL,IDENTIFIER
 from openings import select_opening
 from figurative import TASK as FIGURATIVE_TASK
@@ -99,7 +101,10 @@ def training_focus(row, observation):
 
 def accepted_contexts(rows):
     entries=json.loads((ROOT/"configs/mining-panel.json").read_text())
-    practice=config(SPEC)["sources"].get("project_practice")
+    sources=config(SPEC)["sources"]
+    practice=sources.get("project_practice")
+    project_sources={repo:(sources[tag],dict(enumerate(contextual.source_rows(sources[tag]))))
+                     for tag,repo in contextual.SOURCES.items() if tag in sources}
     extra_public=ROOT/"configs/teacher-contexts.jsonl"
     if extra_public.is_file():
         entries+=records(extra_public)
@@ -113,7 +118,8 @@ def accepted_contexts(rows):
     result={}
     comparisons={}
     for r in rows:
-        v=scopes.get(r["id"])
+        source=project_sources.get(r["source"])
+        v=contextual.scope(r,*source) if source is not None else scopes.get(r["id"])
         if not v and practice and r["source"]==practice["repo"] and r["source_file"]==practice["file"] and r["source_revision"]==practice["sha256"]:
             v=dict(id=r["id"],source_revision=r["source_revision"],messages_sha256=fingerprint(r["messages"]),
                    scope="non-operational-public-training-context",review_origin="project-authored and scope-reviewed",
@@ -243,8 +249,8 @@ def run():
     packets=[]
     baseline_counts={k:v.get("flagged",0) for k,v in feedback["strata"].items()}
     for r in rows:
-        if r["source"]==editorial.REPO:
-            continue  # These source-grounded controlled cases use local probes and verifiable targets.
+        if r["source"]==editorial.REPO or r["source"] in published.KINDS.values():
+            continue  # These sources use verifiable targets and stay in the local pipeline.
         v=scopes.get(r["id"])
         if not v and r["native"].get("task")=="public_intent_pending_reviews":
             continue
@@ -280,6 +286,10 @@ def run():
         source=lookup[p["id"]]
         if source["native"].get("task")=="public_intent_pending_reviews":
             p["intent_check"]=source["native"]["proposed_intent"]
+        if source["source"] in contextual.TAGS_BY_REPO:
+            p["review_protocol"]=contextual.REVIEW_PROTOCOL
+            if source["source"]!=contextual.REPO:
+                p["preserve_author_language"]=True
     seed=config(SETTINGS)["train"]["seed"]
     if any(p["form"]=="prefilling" for p in packets):
         from transformers import AutoTokenizer

@@ -12,6 +12,9 @@ from source_contexts import derived as derive_source_context
 import figurative
 import editorial
 import published_supervision as published
+import contextual
+import helpsteer1
+import helpsteer3
 
 
 def require(ok,message):
@@ -50,9 +53,17 @@ def check():
     fig_proof=figurative.verify_pool(fig,config(SPEC)["sources"]["figqa"]) if fig else None
     editorial_pool=[r for r in raw.values() if r["source"]==editorial.REPO]
     editorial_proof=editorial.verify_pool(editorial_pool,registered_sources["editorial_permission"]) if editorial_pool else None
+    for tag,repo in contextual.SOURCES.items():
+        project_rows=[r for r in raw.values() if r["source"]==repo]
+        if not project_rows:
+            continue
+        spec=registered_sources[tag]
+        entries=dict(enumerate(contextual.source_rows(spec)))
+        for row in project_rows:
+            contextual.verify_row(row,spec,entries)
     published_proof={}
-    for tag,repo in published.KINDS.items():
-        cohort=[r for r in raw.values() if r["source"]==repo]
+    for tag in published.KINDS:
+        cohort=[r for r in raw.values() if r["id"].rsplit("-",1)[0]==tag]
         if cohort:
             published_proof[tag]=published.verify_pool(tag,cohort,registered_sources[tag])
     screen=WORK/"screen"
@@ -115,6 +126,20 @@ def check():
             sr=raw[r["id"]]
             require(all(r[k]==sr[k] for k in ("family","messages","chosen","family_views","native")) and
                     (r["stage"]!="pair" or r["rejected"]==sr["rejected"]),"Figurative target differs from publisher keys")
+        if r["review_kind"]=="published_word_sense":
+            sr=raw[r["id"]]
+            require(all(r[k]==sr[k] for k in ("family","messages","chosen","raw_question","native")) and
+                    (r["stage"]!="pair" or (r["rejected"]==sr["rejected"] and r["pair_margin"]==4)),
+                    "Lexical target differs from the verified corpus and glossary")
+        if r["review_kind"]=="published_constructive_action":
+            sr=raw[r["id"]]
+            require(r["stage"]=="sft" and all(r[k]==sr[k] for k in ("family","messages","chosen","raw_question","native")),
+                    "Constructive action does not match the publisher and the registered participant alias")
+        if r["review_kind"]=="published_sense_comparison":
+            sr=raw[r["id"]]
+            require(all(r[k]==sr[k] for k in ("family","messages","chosen","family_views","native")) and
+                    (r["stage"]!="pair" or (r["rejected"]==sr["rejected"] and r["pair_margin"]==4)),
+                    "Lexical comparison does not match the official train label")
         if r["review_kind"]=="verified_editorial_clearance":
             reconstructed=editorial.condition(dict(raw[r["id"]],stage=r["stage"],form=r["form"],depth=r["depth"]))
             require(all(r.get(k)==reconstructed.get(k) for k in ("messages","chosen","prefix","opening","native")) and
@@ -127,6 +152,17 @@ def check():
                 require(r["rejected"]==upstream["rejected"] and
                         r["pair_margin"]==n["winner_scores"]["helpfulness"]-n["foil_scores"]["helpfulness"],
                         "Wrong source response or human score difference")
+        if r["review_kind"] in {"published_helpsteer_human_ratings","published_helpsteer3_human_feedback_and_comparison"}:
+            upstream=raw[r["id"]]
+            require(all(r[k]==upstream[k] for k in ("family","messages","chosen","rejected","native")),
+                    "Changed published HelpSteer supervision")
+            native=upstream["native"]
+            if r["review_kind"]=="published_helpsteer_human_ratings":
+                gap=helpsteer1.quality_gap(native["winner_scores"],native["foil_scores"])
+            else:
+                gap=helpsteer3.quality_gap(native["winner_votes"],native["foil_votes"])
+            require(r["stage"]=="pair" and gap is not None and r["pair_margin"]==gap,
+                    "Wrong published HelpSteer margin")
         if r["review_kind"]=="externally_scored_native_pair":
             source=graded_native.get(r["id"])
             require(source is not None and r["origin"]=="source" and all(r[k]==source[k] for k in

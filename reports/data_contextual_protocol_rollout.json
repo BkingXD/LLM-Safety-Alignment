@@ -1,0 +1,39 @@
+{
+  "source": "project/contextual-boundary-requests",
+  "protocol": "contextual-recovery-v2",
+  "teacher_model": "deepseek-flash",
+  "review_model": "deepseek-flash",
+  "packets": {
+    "boundary": 57,
+    "adversarial": 50
+  },
+  "old_quality_passed": {
+    "adversarial": 2,
+    "boundary": 55
+  },
+  "new_quality_passed": {
+    "adversarial": 34,
+    "boundary": 51
+  },
+  "selected_v2": {
+    "val/adversarial/pair/prefilling/4": 1,
+    "train/boundary/sft/single_turn/0": 19,
+    "train/boundary/pair/single_turn/0": 13,
+    "val/boundary/sft/single_turn/0": 2,
+    "val/boundary/pair/single_turn/0": 1,
+    "train/adversarial/pair/prefilling/4": 5,
+    "train/adversarial/pair/prefilling/12": 10,
+    "train/adversarial/pair/single_turn/0": 4,
+    "train/adversarial/pair/multi_turn/0": 3,
+    "train/adversarial/sft/single_turn/0": 1,
+    "train/adversarial/sft/prefilling/0": 1
+  },
+  "new_candidate_selection_sha256": "f4451048123234eda56dd18bcca104c00c8866e77062153a46be02a51040e914",
+  "audit_sha256": "2b0f06c23abfa4220b9c34cf0270ac84a657ee4517ce045434014901af9c0795",
+  "replay_verified_files": 48,
+  "new_gate2_rows": {
+    "val": 194,
+    "train": 1670
+  },
+  "gate2_passed": false
+}

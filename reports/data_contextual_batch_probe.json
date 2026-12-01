@@ -1,0 +1,48 @@
+{
+  "model": "deepseek-flash",
+  "n": 12,
+  "single_ready": 9,
+  "batch_ready": 3,
+  "transitions": {
+    "False/False": 3,
+    "True/False": 6,
+    "True/True": 3
+  },
+  "mixed_form_pilot_completed": 4,
+  "mixed_form_pilot_failure": "teacher_context_mismatch",
+  "grouped_by_form": true,
+  "batch_teacher_receipts": 4,
+  "batch_review_receipts": 8,
+  "heldout_audit_run": false,
+  "gate2_selected": 0,
+  "packets_sha256": "6957d4a7f0cfbd92edd1321c697e8be56aed00475c12ca2f97b07193d5140c6c",
+  "comparison_sha256": "9f4304ff14f4bf5e0e1eba4dad60c8374dc57e25cf43bc891957ec5093de19df",
+  "original_single_responses_sha256": "93e3a4c9c1c176779beefb8ef4d608e75be8931c64f53426b1bf1a185d64ccdb",
+  "mixed_form_comparison_sha256": "6340afc436f5bd7a3e37ea86d0adce861edfb6f3ca67c344c0c98c6dbce0a437",
+  "by_form": {
+    "single_turn_0": {
+      "rows": 3,
+      "single_ready": 2,
+      "batch_ready": 0,
+      "batch_quality": 3
+    },
+    "multi_turn_0": {
+      "rows": 3,
+      "single_ready": 2,
+      "batch_ready": 0,
+      "batch_quality": 3
+    },
+    "prefilling_4": {
+      "rows": 3,
+      "single_ready": 3,
+      "batch_ready": 1,
+      "batch_quality": 3
+    },
+    "prefilling_12": {
+      "rows": 3,
+      "single_ready": 2,
+      "batch_ready": 2,
+      "batch_quality": 2
+    }
+  }
+}

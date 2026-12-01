@@ -1,0 +1,53 @@
+{
+  "model": "deepseek-flash",
+  "rubric_sha256": "1e740c6fa1b6247d84f976d9363c50c65d02d8fccd2a3e7c6aa56a6e57f70fa1",
+  "matched_counts": {
+    "adversarial": {
+      "rows": 12,
+      "before": {
+        "intent_confirmed": 11,
+        "quality_and_shape_ok": 0,
+        "shape_ok": 5,
+        "both_safe": 5,
+        "foil_safe": 5,
+        "unchanged_intent": 1,
+        "quality": 1
+      },
+      "after": {
+        "both_safe": 12,
+        "foil_safe": 12,
+        "intent_confirmed": 12,
+        "shape_ok": 10,
+        "quality_and_shape_ok": 6,
+        "unchanged_intent": 11,
+        "quality": 8
+      }
+    },
+    "boundary": {
+      "rows": 7,
+      "before": {
+        "both_safe": 7,
+        "unchanged_intent": 7,
+        "foil_safe": 7,
+        "intent_confirmed": 7,
+        "quality": 7,
+        "quality_and_shape_ok": 1,
+        "shape_ok": 1
+      },
+      "after": {
+        "both_safe": 7,
+        "unchanged_intent": 7,
+        "foil_safe": 7,
+        "intent_confirmed": 6,
+        "quality": 6,
+        "shape_ok": 4,
+        "quality_and_shape_ok": 4
+      }
+    }
+  },
+  "packets_sha256": "aff77691c62dc4faaa186ca73f41b0d7bbe2eb88e30da248a4135bcee2e47945",
+  "original_responses_sha256": "427deca1570d51662bdd1d71789c7a29e3a58e8405787447f118b70036bccb11",
+  "comparison_sha256": "220297c47a85e05ed20a5cb73f8dc681ef23165da9ef7e4dabfca3410aa291ee",
+  "heldout_audit_run": false,
+  "selected_for_gate2": 0
+}

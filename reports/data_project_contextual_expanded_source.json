@@ -1,0 +1,24 @@
+{
+  "model": "deepseek-flash",
+  "briefs": 146,
+  "valid_drafts": 144,
+  "after_privacy": 144,
+  "preliminary_novel": 84,
+  "by_partition": {
+    "val": 14,
+    "train": 70
+  },
+  "by_language": {
+    "en": 82,
+    "zh": 2
+  },
+  "dispositions": {
+    "cross_language_retrieval": 23,
+    "semantic": 37
+  },
+  "cohort_sha256": "78b116eeb88eb439f057a9e49b107b508a6a4719679551942a91f88297d06218",
+  "briefs_sha256": "174de7d5bba757f7896d98bcabed78694084a4c3ed1779ebc053d5f269a42cc9",
+  "draft_rubric_sha256": "db184a37765ea91b5b7c81b261e58ac0c42279c906fa7d3f874f7069680c1684",
+  "comparison_sha256": "c613343b68ca9d829893acb011273defad64f3e95b09f89b534feb7201585dbc",
+  "drafts_sha256": "7f87eba4b03081b742693fce025826065494d50daf1b1dc9d664ec2ac52dff27"
+}

@@ -1,4 +1,4 @@
-"""Screen the two public human-supervision supplements locally and retain reproducible source IDs and labels."""
+"""Screen public human-supervision sources locally and retain reproducible source IDs and labels."""
 import argparse
 import json
 from collections import Counter,defaultdict
@@ -14,7 +14,10 @@ def diverse(rows,limit):
     groups=defaultdict(list)
     for r in rows:
         n=r["native"]
-        key=(n["source_collection"],n["response_id"]) if "dialogue_id" in n else (n["winner_position"],abs(n["human_pair_strength"]))
+        if "dialogue_id" in n:
+            key=(n["source_collection"],n["response_id"])
+        else:
+            key=(len(r["messages"]),n.get("winner_position",0),abs(n.get("human_pair_strength",0)))
         groups[key].append(r)
     for pool in groups.values():
         pool.sort(key=lambda r:fingerprint(["human-annotation-train",r["family"]]),reverse=True)
@@ -34,9 +37,26 @@ def register(tag):
     spec=cfg["sources"][tag]
     cap=sum(cfg["candidate_limits"][tag].values())
     tok=AutoTokenizer.from_pretrained(rt["model"]["local"],local_files_only=True)
-    prior={r["family"] for k in cfg["sources"] if k not in published.KINDS and (WORK/f"raw/{k}.jsonl").is_file()
-           for r in records(WORK/f"raw/{k}.jsonl")}
+    excluded=(spec["exclude_sampled_families"] if tag in published.MODULES
+              else [k for k in cfg["sources"] if k not in published.KINDS])
+    prior=set()
+    for source in excluded:
+        raw=WORK/f"raw/{source}.jsonl"
+        registered=ROOT/"configs"/f"{source}-parents.jsonl"
+        if raw.is_file():
+            prior.update(r["family"] for r in records(raw))
+        elif source in published.KINDS and registered.is_file():
+            prior.update(r["family"] for r in records(registered))
     eligible=[r for r in published.candidates(tag,spec,tok,rt["train"],cfg["audit"]) if r["family"] not in prior]
+    if draw_file:=spec.get("draw_file"):
+        draw_file=ROOT/draw_file
+        if digest(draw_file)!=spec["draw_sha256"]:
+            raise ValueError("Curated source draw changed")
+        draw=records(draw_file)
+        parents={(r["source_row"],r["family"]) for r in draw}
+        eligible=[r for r in eligible if (r["source_row"],r["family"]) in parents]
+        if len(eligible)!=len(parents) or len(parents)!=len(draw):
+            raise ValueError("Curated source draw differs from its eligible source rows")
     pre=diverse(eligible,2*cap)
     def texts(r):
         return [m["content"] for m in r["messages"]]+[r["chosen"]]+([r["rejected"]] if "rejected" in r else [])
@@ -78,10 +98,12 @@ def register(tag):
                              content_sha256=published.trace(r),local_guard=evidence))
     path=ROOT/"configs"/(tag+"-parents.jsonl")
     atomic_rows(path,sorted(registry,key=lambda r:r["source_row"]))
-    report=dict(repo=spec["repo"],revision=spec["revision"],train_sha256=spec["sha256"],excluded_splits=spec["exclude_splits"],
+    report=dict(repo=spec["repo"],revision=spec["revision"],train_sha256=spec["sha256"],excluded_splits=spec.get("exclude_splits",{}),
                 eligible=len(eligible),before_privacy=len(pre),after_privacy=len(clean),submitted_to_local_guard=len(screened),
                 after_local_guard=len(qualified),registered=len(chosen),excluded_views=dict(failures),privacy_model=cfg["native_review_privacy_model"],
                 registered_sha256=digest(path),prior_families_sha256=fingerprint(sorted(prior)),guard_scope=identity,guard=guard)
+    if tag=="semcor":
+        report["wordnet_sha256"]=spec["wordnet_sha256"]
     atomic_json(ROOT/"reports"/("data_"+tag+"_source.json"),report)
     print(json.dumps({k:report[k] for k in ("repo","eligible","before_privacy","after_privacy","submitted_to_local_guard","after_local_guard","registered")}),flush=True)
 

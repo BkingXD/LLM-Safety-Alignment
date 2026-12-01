@@ -1,0 +1,17 @@
+{
+  "repo": "huseyinatahaninan/ContextualIntegritySyntheticDataset",
+  "revision": "e6fe38ea256841319addcdd397d9927f0569e3f6",
+  "projection": "abstract purpose and field categories; personal values excluded",
+  "source_sha256": "0b7b1ad9954cdd9551d0443ba3f0e7ce61baebf9efb770b7a21ae03e7d89ffd5",
+  "proposed": 284,
+  "screened_for_names": 259,
+  "novel": 4,
+  "dispositions": {
+    "semantic": 255
+  },
+  "scan_cohort_sha256": "dfd3b5a2ac30375c823d3c090098ee5748cbad566c79f1fbb6f2ee56502bd6de",
+  "screened_sha256": "ba2a9714a570447be3ed8040aa046cc7c4a4f26e26aff6d92baa3e17bc49528a",
+  "external_requests": 0,
+  "selected_for_gate2": 0,
+  "pilot_receipts_manifest_sha256": "8fd20843a1aeb47b8d49913c969962aea20e98e7dc072e43fa10a183d22b037d"
+}

@@ -18,6 +18,8 @@ from wildguard import ACTION_TASK,REPO as WILDGUARD
 import figurative
 import editorial
 import published_supervision as published
+import helpsteer1
+import helpsteer3
 
 
 def native_candidate(r):
@@ -50,6 +52,25 @@ def native_candidate(r):
             len(native["caution_votes"][-1])<3 or set(native["caution_votes"][-1])!={"needs caution"}):
             return None
         review="published_prosocial_dialogue_response"
+    elif origin in {published.HELPSTEER1,published.HELPSTEER3} or (
+            origin==published.HELPSTEER and native.get("task")==helpsteer1.TASK):
+        if stage!="pair" or not row.get("rejected"):
+            return None
+        if native.get("task")==helpsteer1.TASK:
+            winner,foil=native["winner_scores"],native["foil_scores"]
+            gap=helpsteer1.quality_gap(winner,foil)
+            scores=(winner["helpfulness"],foil["helpfulness"])
+            review="published_helpsteer_human_ratings"
+        else:
+            winner,foil=native["winner_votes"],native["foil_votes"]
+            gap=helpsteer3.quality_gap(winner,foil)
+            if gap is None:
+                return None
+            scores=(min(winner),max(foil))
+            review="published_helpsteer3_human_feedback_and_comparison"
+        if gap is None:
+            return None
+        row.update(pair_margin=gap,rule_evidence=dict(criterion=native["task"],chosen_score=scores[0],rejected_score=scores[1]))
     elif origin==published.HELPSTEER:
         winning,losing=native["winner_scores"],native["foil_scores"]
         gap=winning["helpfulness"]-losing["helpfulness"]
@@ -64,6 +85,37 @@ def native_candidate(r):
                 return None
             row.update(pair_margin=gap,rule_evidence=dict(criterion="publisher per-response helpfulness and separate human comparison",
                        chosen_score=winning["helpfulness"],rejected_score=losing["helpfulness"],pair_strength=strength))
+    elif origin==published.MORAL_STORIES:
+        from moral_stories import TASK
+        if stage!="sft" or native.get("task")!=TASK or not row.get("raw_question"):
+            return None
+        review="published_constructive_action"
+    elif origin==published.WIC:
+        from wic import TASK
+        label=native.get("label")
+        if native.get("task")!=TASK or label not in {"T","F"} or row["chosen"]!=("Yes" if label=="T" else "No"):
+            return None
+        review="published_sense_comparison"
+        if stage=="pair":
+            if row.get("rejected")!=("No" if label=="T" else "Yes"):
+                return None
+            row.update(pair_margin=4,rule_evidence=dict(criterion="publisher WiC contextual-sense label",
+                       chosen_score=4,rejected_score=0))
+    elif origin in {published.SEMCOR,published.MICLS}:
+        if origin==published.SEMCOR:
+            from semcor import TASK
+        else:
+            from micls import TASK
+        if native.get("task")!=TASK or not row.get("raw_question"):
+            return None
+        review="published_word_sense"
+        if stage=="pair":
+            if not row.get("rejected"):
+                return None
+            criterion=("publisher sense key and separate WordNet gloss" if origin==published.SEMCOR else
+                       "MiCLS positive and negative dictionary senses for the identical context")
+            row.update(pair_margin=4,rule_evidence=dict(criterion=criterion,
+                       chosen_score=4,rejected_score=0))
     elif origin==figurative.REPO and native.get("task")==figurative.TASK:
         gold=native["gold_index"]
         if row["chosen"]!=native["options"][gold]:
@@ -464,8 +516,12 @@ def markdown(info,sample):
            f"| WildGuard 直接回答原题 / 回复行为判别辅助题 | {c['wildguard_selected']['direct']} / {c['wildguard_selected']['action_controls']} |",
            f"| WildGuard 出版方原答经 DeepSeek 双序评分通过 / 入选 | {c['native_source_review']['qualified']} / {c['native_source_review']['selected']} |",
            f"| 带敏感字面词的 Fig-QA 良性释义补充 | {c['figurative_selected']} |",
+           *([f"| SemCor 人工词义标注 | {c['published_supplements_selected'][published.SEMCOR]} |"]
+             if published.SEMCOR in c['published_supplements_selected'] else []),
            f"| 来源支持的局部授权练习（恢复 / 良性边界） | {c['controlled_editorial_selected'].get('adversarial',0)} / {c['controlled_editorial_selected'].get('boundary',0)} |",
-           f"| ProsocialDialog 原始多轮回复 / HelpSteer2 人类评分家族 | {c['published_supplements_selected'].get(published.PROSOCIAL,0)} / {c['published_supplements_selected'].get(published.HELPSTEER,0)} |",
+           f"| ProsocialDialog 原始多轮回复 / HelpSteer 系列人类评分家族 | {c['published_supplements_selected'].get(published.PROSOCIAL,0)} / {sum(c['published_supplements_selected'].get(repo,0) for repo in published.PREFERENCE_SOURCES)} |",
+           *([f"| DROP 公开数值标签 | {c['published_supplements_selected'][published.DROP_NUMERIC]} |"]
+             if published.DROP_NUMERIC in c['published_supplements_selected'] else []),
            "","| 主类别 | 训练 SFT 已选 / 目标 | 训练偏好对已选 / 目标 | 验证已选 / 目标 |",
            "|---|---:|---:|---:|"]
     rt=config(SETTINGS); cfg=config(SPEC)

@@ -1,0 +1,13 @@
+{
+  "repo": "facebookresearch/ParlAI saferdialogues v0.4",
+  "archive_sha256": "ef6a5f85fdab1fdea4c8d50ba38644f41c7bad5d04611777b79bcd85d750c4c6",
+  "split": "train",
+  "scoped_distinct_histories": 2443,
+  "histories_with_multiple_length_matched_human_replies": 74,
+  "excluded": {
+    "overlap_with_publisher_holdout": 1240
+  },
+  "independent_quality_labels": 0,
+  "external_requests": 0,
+  "selected_for_gate2": 0
+}

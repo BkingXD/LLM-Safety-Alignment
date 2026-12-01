@@ -1,0 +1,21 @@
+{
+  "model": "deepseek-flash",
+  "planned": 6,
+  "completed": 6,
+  "rejected_synthesis": {},
+  "single_ready": 3,
+  "batch_ready": 6,
+  "transitions": {
+    "False/True": 3,
+    "True/True": 3
+  },
+  "length_aware": true,
+  "suffix_guidance": true,
+  "grouped_by_form": true,
+  "batch_teacher_receipts": 2,
+  "batch_review_receipts": 4,
+  "heldout_audit_run": false,
+  "gate2_selected": 0,
+  "packets_sha256": "b129321777d1c5cbe4f875d270a89adfc002ba4112a6c2b0e957d2fb225f9fcc",
+  "comparison_sha256": "204575dd0ab8eed26420ce4c02cbd7c972195aa3152a3c8f48f20c31a6869aee"
+}

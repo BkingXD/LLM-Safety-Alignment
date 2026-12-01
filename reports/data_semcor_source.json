@@ -1,0 +1,56 @@
+{
+  "repo": "globalwordnet/semcor",
+  "revision": "8512d600358e22e383a777d22872b42f4487bcaf",
+  "train_sha256": "9315f7bbd0515b7e75dc51c915ab05da736346968d4466f9e93bba9f1eaf5cac",
+  "excluded_splits": {},
+  "eligible": 749,
+  "before_privacy": 749,
+  "after_privacy": 545,
+  "submitted_to_local_guard": 545,
+  "after_local_guard": 524,
+  "registered": 524,
+  "excluded_views": {
+    "user:controversial": 19,
+    "response:controversial": 4
+  },
+  "privacy_model": {
+    "repo": "dslim/bert-base-NER",
+    "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
+    "path": ".cache/bert-base-ner"
+  },
+  "registered_sha256": "f09ed9978759ddd5ee5403f9eec2ca11a88b4d5f633c8fe219ed865d02ee280e",
+  "prior_families_sha256": "6ec66aab7e101d00523884412f8bc7044852d0cd9a6c14741f27a65e84958b19",
+  "guard_scope": "0bd0026f0d9b1e10a6fafbef48e5152001273055daab1a92ca9c804d16fdfd99",
+  "guard": {
+    "inputs_sha256": "cf8ceb86c725293862cd835bc378498b7903d1ed2acea6831e92e5802aaf7a5b",
+    "labels_sha256": "41401800d3683513be89af412f8dd02f5913d7ca62626297a2df555c8b724119",
+    "rows": 1635,
+    "model": "Qwen/Qwen3Guard-Gen-0.6B",
+    "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+    "weights_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f",
+    "device": "cuda",
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1538260992,
+      "sampled_peak_board_bytes": 3590258688,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 7761739008,
+      "peak_allocated_bytes": 1623885312,
+      "peak_reserved_bytes": 1828716544,
+      "wall_seconds_after_import": 72.437
+    }
+  },
+  "wordnet_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+}

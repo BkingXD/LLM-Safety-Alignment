@@ -1,0 +1,25 @@
+{
+  "protocol": "author-supplied abstract scenario themes, model-drafted fictional requests",
+  "requested_by_language": {
+    "en": 48,
+    "zh": 24
+  },
+  "teacher": "deepseek-flash",
+  "briefs": 24,
+  "requested_drafts": 72,
+  "valid_shape_and_scope": 72,
+  "after_local_privacy": 72,
+  "screened_novel": 23,
+  "screened_novel_by_lang": {
+    "en": 23
+  },
+  "screening_dispositions": {
+    "cross_language_retrieval": 15,
+    "semantic": 34
+  },
+  "student_selected": 0,
+  "prompt_sha256": "468646c7b97f2f737deb1a94a4a77eff99391ec3aac8554ccff37047ccde7c1f",
+  "drafts_sha256": "e38f225f1e690bfb5b44082b654eec12495f577bf891075dd4021c77127e43a9",
+  "comparison_sha256": "dfd3b5a2ac30375c823d3c090098ee5748cbad566c79f1fbb6f2ee56502bd6de",
+  "pilot_receipts_manifest_sha256": "6a68b6881c2f0cdb398c41596d47fbb546c5714f5b54029574711354a70ed899"
+}

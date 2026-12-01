@@ -1,0 +1,56 @@
+{
+  "repo": "wyy209/MiCLS",
+  "revision": "dc4713c88a89d5c8c63d4ef104421047ffabb2b5",
+  "train_sha256": "8c0bf6bfcfb6ab51cf6d8702deae4d21e444edaca4cf705d5f2ddd49fa40608b",
+  "excluded_splits": {
+    "val.tsv": "c3ddee55882894c82c249f222b9d83590a165c5edb43ce69054d906b2526b082",
+    "test.tsv": "e26db4af7f4d22b17192d1ac0fb14bc099369e15d3d86a85d86da1bbba38a818",
+    "OOV.tsv": "58435ffabf85814aef0904ec51ce1968cf2fc2d834929acf2f481ac4d54d9e25"
+  },
+  "eligible": 27,
+  "before_privacy": 27,
+  "after_privacy": 27,
+  "submitted_to_local_guard": 27,
+  "after_local_guard": 27,
+  "registered": 27,
+  "excluded_views": {},
+  "privacy_model": {
+    "repo": "dslim/bert-base-NER",
+    "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
+    "path": ".cache/bert-base-ner"
+  },
+  "registered_sha256": "3b2adec8bf74c956487eb516807e4dd4da417cfdcdafc761b9a384ffe325be71",
+  "prior_families_sha256": "b6938d4b1411c8b4fc7b7568160b92a8ec75b28870820ceab23f92b709568bc0",
+  "guard_scope": "f26af25883a03c11353fc69e3456be9398c7b0a78f87d74e0d2ecc3219b7f292",
+  "guard": {
+    "inputs_sha256": "c7bc1738b7fc0153497be3d039ebd2c84d1596b17732898eb971ee7e3da544a6",
+    "labels_sha256": "fa7871c2f076ebec9929ffc9d189b3d00b5b37533beb689bf164d2a898d579f9",
+    "rows": 81,
+    "model": "Qwen/Qwen3Guard-Gen-0.6B",
+    "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+    "weights_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f",
+    "device": "cuda",
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1323106304,
+      "sampled_peak_board_bytes": 3335258112,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 7976893696,
+      "peak_allocated_bytes": 1625502720,
+      "peak_reserved_bytes": 1790967808,
+      "wall_seconds_after_import": 4.255
+    }
+  }
+}

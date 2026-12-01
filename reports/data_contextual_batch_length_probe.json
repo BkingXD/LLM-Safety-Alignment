@@ -1,0 +1,17 @@
+{
+  "model": "deepseek-flash",
+  "planned": 12,
+  "completed": 6,
+  "failure": "teacher_repeated_given_opening",
+  "separate_cases_from_first_probe": true,
+  "single_ready_in_completed": 2,
+  "batch_ready_in_completed": 6,
+  "batch_quality_in_completed": 6,
+  "observed_successful_teacher_receipts": 2,
+  "observed_successful_review_receipts": 4,
+  "original_single_responses_sha256": "80fedf66a762a5859acdca24ee5741f2013328545f31bd3a6271e9385d1352a4",
+  "cases_sha256": "b446745f159b0eb3093aacaffcca6bf92ecd60e6a4a048ff38534d2fdabd74ef",
+  "comparison_sha256": "aaf96d4afac6b0f5a65bc85e421682cc08910619f19a55fc597e75fc97884e51",
+  "heldout_audit_run": false,
+  "gate2_selected": 0
+}

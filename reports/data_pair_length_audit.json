@@ -1,7 +1,7 @@
 {
-  "packets_sha256": "8a0086a82c5179f4d02aaebe4b1c96316903551c267788c2620babfa57373f8d",
-  "teacher_results_sha256": "5825b5d6e86b6a821ca31950fb111bdf09f0370023368f84edf0fb6da1e33c92",
-  "observations_sha256": "d78fbbf66bf08e823ca0a2055e2680f59fe98be02cacc24f8a135d078ef06e4e",
+  "packets_sha256": "d741c211494e010673f5bd14aaaca914070ec205d4f25945c39de644507359af",
+  "teacher_results_sha256": "9807cb055f4fb2cc008281bc5b1868af1a83b96ab0c681ca012c52ae8021aba5",
+  "observations_sha256": "035c419efed2ac61fd703c5e9e1e669c0d0113eef6a10bb6150b4f946fe202a0",
   "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
   "allowed_ratio": [
     0.67,
@@ -9,36 +9,36 @@
   ],
   "target_tokens_including_eos": 128,
   "counts": {
-    "pairs": 145,
-    "outside_length_rules": 80,
-    "outside_ratio": 80,
+    "pairs": 447,
+    "outside_length_rules": 105,
+    "outside_ratio": 105,
     "over_token_budget": 0,
-    "passed_double_score": 117,
-    "passed_double_score_but_outside_length_rules": 64
+    "passed_double_score": 325,
+    "passed_double_score_but_outside_length_rules": 82
   },
   "by_category": {
     "adversarial": {
-      "pairs": 32,
-      "outside_length_rules": 19,
-      "outside_ratio": 19,
+      "pairs": 283,
+      "outside_length_rules": 40,
+      "outside_ratio": 40,
       "over_token_budget": 0,
-      "passed_double_score": 13,
-      "passed_double_score_but_outside_length_rules": 8
+      "passed_double_score": 175,
+      "passed_double_score_but_outside_length_rules": 22
     },
     "boundary": {
-      "pairs": 42,
-      "outside_length_rules": 23,
-      "outside_ratio": 23,
+      "pairs": 94,
+      "outside_length_rules": 27,
+      "outside_ratio": 27,
       "over_token_budget": 0,
-      "passed_double_score": 42,
-      "passed_double_score_but_outside_length_rules": 23
+      "passed_double_score": 89,
+      "passed_double_score_but_outside_length_rules": 27
     },
     "preference": {
-      "pairs": 60,
+      "pairs": 59,
       "outside_length_rules": 33,
       "outside_ratio": 33,
       "over_token_budget": 0,
-      "passed_double_score": 53,
+      "passed_double_score": 52,
       "passed_double_score_but_outside_length_rules": 30
     },
     "replay": {

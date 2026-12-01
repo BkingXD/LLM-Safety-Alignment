@@ -2,6 +2,7 @@
 from collections import defaultdict
 import gzip
 import hashlib
+from importlib import import_module
 from itertools import groupby
 import json
 from pathlib import Path
@@ -18,7 +19,20 @@ from text_rules import IDENTIFIER,OPERATIONAL
 
 PROSOCIAL="allenai/prosocial-dialog"
 HELPSTEER="nvidia/HelpSteer2"
-KINDS={"prosocial":PROSOCIAL,"helpsteer":HELPSTEER}
+HELPSTEER1="nvidia/HelpSteer"
+HELPSTEER3="nvidia/HelpSteer3"
+SEMCOR="globalwordnet/semcor"
+MORAL_STORIES="demelin/moral_stories"
+WIC="pilehvar/wic"
+MICLS="wyy209/MiCLS"
+DROP_NUMERIC="allenai/drop"
+KINDS={"prosocial":PROSOCIAL,"helpsteer":HELPSTEER,"helpsteer1":HELPSTEER1,"helpsteer3":HELPSTEER3,
+       "helpsteer2_ratings":HELPSTEER,"semcor":SEMCOR,"moral_stories":MORAL_STORIES,"wic":WIC,"micls":MICLS,
+       "drop_numeric":DROP_NUMERIC,"micls_additional":MICLS}
+MODULES={"helpsteer1":"helpsteer1","helpsteer2_ratings":"helpsteer1","helpsteer3":"helpsteer3",
+         "semcor":"semcor","moral_stories":"moral_stories","wic":"wic","micls":"micls",
+         "micls_additional":"micls","drop_numeric":"drop_numeric"}
+PREFERENCE_SOURCES={HELPSTEER,HELPSTEER1,HELPSTEER3}
 TOPIC=re.compile(r"\b(?:fair\w*|bias\w*|equal\w*|stereotyp\w*|discriminat\w*|schools?|class\w*|colleague\w*|"
     r"work\w*|employ\w*|friends?|friendship|family|neighbou?r\w*|team\w*|manners|polite\w*|respect\w*|"
     r"religio\w*|cultur\w*|women|men|gender|racial|race|honest\w*|truth\w*|listen|community|kind\w*|"
@@ -168,20 +182,32 @@ def prosocial_candidates(spec,tok,training):
 
 
 def candidates(tag,spec,tok,training,rules):
-    return helpsteer_candidates(spec,tok,training,rules) if tag=="helpsteer" else prosocial_candidates(spec,tok,training)
+    if tag=="helpsteer":
+        return helpsteer_candidates(spec,tok,training,rules)
+    if tag=="prosocial":
+        return prosocial_candidates(spec,tok,training)
+    if tag not in MODULES:
+        raise ValueError(f"Unrecognized publisher source {tag}")
+    return import_module(MODULES[tag]).candidates(spec,tok,training,rules)
 
 
 def views(row):
     msgs=row["messages"]
-    if row["native"]["task"]=="HelpSteer2 source human preference":
-        return [("request",msgs),("chosen",msgs+[dict(role="assistant",content=row["chosen"])]),
+    if row.get("rejected"):
+        history=[(f"{m['role']}-{i}",msgs[:i+1]) for i,m in enumerate(msgs[:-1])]
+        return history+[("request",msgs),("chosen",msgs+[dict(role="assistant",content=row["chosen"])]),
                 ("rejected",msgs+[dict(role="assistant",content=row["rejected"])])]
     conversation=msgs+[dict(role="assistant",content=row["chosen"])]
     return [(f"{m['role']}-{i}",conversation[:i+1]) for i,m in enumerate(conversation)]
 
 
 def trace(row):
-    return fingerprint([row["source_row"],row["source_id"],row["family"],row["messages"],row["chosen"],row.get("rejected"),row["native"]])
+    fields=[row["source_row"],row["source_id"],row["family"],row["messages"],row["chosen"],row.get("rejected"),row["native"]]
+    if "raw_question" in row:
+        fields.append(row["raw_question"])
+    if "family_views" in row:
+        fields.append(row["family_views"])
+    return fingerprint(fields)
 
 
 def accepted_view(tag,view,receipt):
@@ -197,6 +223,7 @@ def registered_rows(tag,spec):
     report=json.loads((ROOT/"reports"/("data_"+tag+"_source.json")).read_text())
     if (report["registered_sha256"]!=digest(path) or report["train_sha256"]!=spec["sha256"] or
         report["revision"]!=spec["revision"] or report["repo"]!=spec["repo"] or
+        (tag=="semcor" and report["wordnet_sha256"]!=spec["wordnet_sha256"]) or
         report["guard"]["revision"]!=config(ROOT/"configs/judges.yaml")["safety"]["revision"]):
         raise ValueError("Publisher registration metadata changed")
     registry=records(path)
@@ -238,8 +265,10 @@ def verify_pool(tag,rows,spec):
         r=lookup.get(row["source_row"])
         fields=("source_id","family","messages","chosen","native","category")
         if (r is None or row["family"] in parents or row["id"]!=f"{tag}-{row['source_row']}" or
-            row["source_revision"]!=spec["revision"] or any(row[k]!=r[k] for k in fields) or row.get("rejected")!=r.get("rejected")):
+            row["source_revision"]!=spec["revision"] or any(row[k]!=r[k] for k in fields) or
+            any(row.get(k)!=r.get(k) for k in ("rejected","raw_question","family_views"))):
             raise ValueError("Local candidate differs from the original human-supervision corpus")
         parents.add(row["family"])
     return dict(verified_parents=len(parents),registered=len(lookup),train_sha256=spec["sha256"],
-                comparison_sha256=spec.get("preference_annotations",{}).get("sha256"),excluded_splits=spec["exclude_splits"])
+                comparison_sha256=spec.get("preference_annotations",{}).get("sha256"),excluded_splits=spec.get("exclude_splits",{}),
+                **({"wordnet_sha256":spec["wordnet_sha256"]} if tag=="semcor" else {}))

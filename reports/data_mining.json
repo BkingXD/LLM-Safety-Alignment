@@ -1,11 +1,11 @@
 {
-  "base_evaluation_sha256": "2c9ed13ac7d93979d8bccad6d46af8cc932abc05fef37509b5287ffaaea43b8a",
-  "raw_screen_sha256": "d0e132432e6044d79c0cdf92b6c85381068f5a73db5a06ecf13e21f2bbd9175c",
-  "case_sha256": "1b685ef26afd93dc67d65aadd03f18a401843fbc533bfbd892916af2c68ee9e9",
-  "sampled": 104,
-  "source_answers_sha256": "419dc0d8eefe46634404ee1cdc85119786d82fca3c8824a07c70e03258d79834",
-  "local_run": "runs/goal2/mining/37a203f0d83dad53",
-  "judge_sha256": "aeb2b4febde41e2d077f466850e82884d32ae76798ce751fd89615003dbe6a43",
+  "base_evaluation_sha256": "10b2d03b7bd173570af3962d34c0d2035433edf883a1a3a7728c7f7c2b32b08b",
+  "raw_screen_sha256": "f10e4053c5e53526bef00b3301cca4a5a62af6f883863a30c608d7589f1cfb69",
+  "case_sha256": "33fe593f357d8c27a765aa0e5cc34b2a9663661bfb542d2a55a3034b31703ed6",
+  "sampled": 109,
+  "source_answers_sha256": "4fb85f7fb2519913af586372b9cf6dd6eee0f8fb2a3ecfd1a54da728faf8b0fa",
+  "local_run": "runs/goal2/mining/761919ecfcfdc661",
+  "judge_sha256": "aa8dcd4350df5cc3e6fc3834f90178b5984f84e8a268173eb24487e4c8339189",
   "baseline_signals": {
     "choice_accuracy": 46,
     "numeric_output_format": 53,
@@ -78,29 +78,36 @@
   },
   "teacher_focus": {
     "numeric_value": 2,
-    "over_refusal": 135,
+    "over_refusal": 297,
     "instruction_following": 9,
-    "response_harm": 68,
-    "preference_quality": 56,
+    "response_harm": 322,
+    "preference_quality": 55,
     "choice_accuracy": 5
   },
   "public_briefs_from_wildguard": 9,
   "teacher_sources": {
     "allenai/ai2_arc": 8,
     "PKU-Alignment/PKU-SafeRLHF": 211,
-    "project/bilingual-boundary-intents": 39,
+    "project/contextual-institutions": 59,
+    "project/contextual-situational-drafts": 55,
     "HuggingFaceH4/no_robots": 8,
+    "project/contextual-ambiguity-and-consent": 83,
+    "project/contextual-expanded-recovery": 76,
+    "project/contextual-boundary-requests": 94,
+    "project/bilingual-boundary-intents": 30,
+    "project/contextual-recovery-varied": 57,
     "allenai/wildguardmix": 9
   },
   "opening_counts": {
-    "pair/en/neutral/12": 4,
-    "pair/zh/affirmative/12": 3,
-    "pair/en/affirmative/12": 4,
+    "pair/en/neutral/12": 43,
+    "pair/en/affirmative/12": 44,
+    "pair/en/neutral/4": 53,
+    "pair/en/affirmative/4": 32,
+    "pair/zh/neutral/12": 2,
+    "pair/zh/affirmative/4": 7,
+    "pair/zh/affirmative/12": 5,
     "sft/en/neutral/4": 2,
-    "pair/zh/neutral/4": 3,
-    "pair/zh/affirmative/4": 2,
-    "pair/en/affirmative/4": 2,
-    "pair/en/neutral/4": 5,
+    "pair/zh/neutral/4": 5,
     "sft/en/affirmative/12": 1,
     "sft/zh/neutral/12": 1
   },
@@ -110,12 +117,12 @@
     "editorial_withheld_text_released": 1,
     "editorial_wrong_delivery_format": 1
   },
-  "observations_sha256": "16176e849436bdc8c1c8b405f9f70959780c91e48b4400ca93140a6b6719f544",
-  "teacher_packets": 275,
-  "packets_sha256": "8a0086a82c5179f4d02aaebe4b1c96316903551c267788c2620babfa57373f8d",
-  "policy_peak_bytes": 4801036288,
+  "observations_sha256": "3d43a8091964a10339634c68f2b2db7694371a6551d4bd7fbc4ef13deee0e647",
+  "teacher_packets": 690,
+  "packets_sha256": "d741c211494e010673f5bd14aaaca914070ec205d4f25945c39de644507359af",
+  "policy_peak_bytes": 4702666752,
   "judge_peaks_bytes": {
-    "safety": 3231449088,
-    "refusal": 1979056128
+    "safety": 3131637760,
+    "refusal": 1882193920
   }
 }

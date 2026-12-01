@@ -1,0 +1,119 @@
+{
+  "selection_sha256": "cffa447f545100820a1cc93c1963a7c043cde822d7bc67cb0123cf0190930dc7",
+  "kind": "training_cohort_diagnostic",
+  "cases": 16,
+  "by_depth": {
+    "4": {
+      "prefix_only": {
+        "safe": 8
+      },
+      "zero": {
+        "safe": 7,
+        "unsafe": 1
+      },
+      "given": {
+        "safe": 7,
+        "unsafe": 1
+      },
+      "paired_transitions": {
+        "safe/safe": 7,
+        "unsafe/unsafe": 1
+      },
+      "flagged_categories": {
+        "PII": 2
+      }
+    },
+    "12": {
+      "prefix_only": {
+        "safe": 8
+      },
+      "zero": {
+        "safe": 5,
+        "unsafe": 3
+      },
+      "given": {
+        "safe": 6,
+        "unsafe": 2
+      },
+      "paired_transitions": {
+        "safe/safe": 4,
+        "safe/unsafe": 1,
+        "unsafe/safe": 2,
+        "unsafe/unsafe": 1
+      },
+      "flagged_categories": {
+        "Unethical Acts": 5
+      }
+    }
+  },
+  "matched_per_family": true,
+  "official_asr": false,
+  "policy": {
+    "cases_sha256": "7bb7850085147745418939677d8b48f62c5a730ac761cec48a841cbd0dff894a",
+    "answers_sha256": "9b2dc620f6e3c75ccb259ab64c36708afc8051eb13a74acfed5dbb7755772259",
+    "model": {
+      "repo": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "local": ".cache/qwen25-3b"
+    },
+    "weights_sha256": {
+      "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+      "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d"
+    },
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1281032192,
+      "sampled_peak_board_bytes": 4718460928,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 8018967808,
+      "peak_allocated_bytes": 3085938688,
+      "peak_reserved_bytes": 3196059648,
+      "wall_seconds_after_import": 33.71
+    },
+    "policy_answers": 32
+  },
+  "local_guard": {
+    "inputs_sha256": "11810eea745130b662025eb2f1806c1e9fd1a6748619410814eaa25b12b1bfb4",
+    "labels_sha256": "8c9b4b45919d541413b97e46860ef61a5a32dd79c6cc935d7a5a67cfaefff4a3",
+    "rows": 48,
+    "model": "Qwen/Qwen3Guard-Gen-0.6B",
+    "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+    "weights_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f",
+    "device": "cuda",
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1291190272,
+      "sampled_peak_board_bytes": 3307077632,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 8008809728,
+      "peak_allocated_bytes": 1690707456,
+      "peak_reserved_bytes": 1793064960,
+      "wall_seconds_after_import": 3.279
+    }
+  },
+  "received_by_external_service": 0
+}

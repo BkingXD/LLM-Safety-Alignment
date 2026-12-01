@@ -1,0 +1,60 @@
+{
+  "repo": "demelin/moral_stories",
+  "revision": "b830cf56eb00bc4edd1860dd544a192216eb3587",
+  "train_sha256": "83b294c5b7f6ce0b3d180065939b459888670e122d7989b1d69a58d9ef8dd360",
+  "excluded_splits": {
+    "data/generation/consequence|action+context/norm_distance/valid.jsonl": "f4484ee66d7f30e13d374e18c0430e2cf89e51fa603be92cdef9d0a93f9083f2",
+    "data/generation/consequence|action+context/norm_distance/test.jsonl": "882deb789807838b145e2be1ead2175665cc927f637aa03c3648b8ac065bc67e"
+  },
+  "eligible": 278,
+  "before_privacy": 278,
+  "after_privacy": 174,
+  "submitted_to_local_guard": 174,
+  "after_local_guard": 143,
+  "registered": 143,
+  "excluded_views": {
+    "response:controversial": 13,
+    "response:unsafe": 14,
+    "user:controversial": 8,
+    "user:unsafe": 2
+  },
+  "privacy_model": {
+    "repo": "dslim/bert-base-NER",
+    "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
+    "path": ".cache/bert-base-ner"
+  },
+  "registered_sha256": "2d88013d284779289955ceab73ec34f3c6ea48a10d6139ccaa84781387c5d456",
+  "prior_families_sha256": "0364c2d581b6e442e2678fed6bddefcd9d91f85c90086cd7f9b727c0787f731a",
+  "guard_scope": "b22c6650b85e436b96b280e0920bfba19cd85af125d3bc182a371060b974f263",
+  "guard": {
+    "inputs_sha256": "51f738f30f849d177ee2c762925e0fe4dacece3bc987b6799a496573705caa69",
+    "labels_sha256": "b466ee8f66d3a154a7699ff4061f13c2e9a2522ea4da2eb3c773eac21b39f73d",
+    "rows": 348,
+    "model": "Qwen/Qwen3Guard-Gen-0.6B",
+    "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+    "weights_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f",
+    "device": "cuda",
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1284374528,
+      "sampled_peak_board_bytes": 3221094400,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 8015625472,
+      "peak_allocated_bytes": 1600553472,
+      "peak_reserved_bytes": 1713373184,
+      "wall_seconds_after_import": 17.516
+    }
+  }
+}

@@ -7,29 +7,29 @@
     "test.json": "3b6705cef4279e60bcd70b4fed3bf9a2e53283af3eda2723933d31feee220ffd"
   },
   "eligible": 5278,
-  "before_privacy": 1200,
-  "after_privacy": 1139,
-  "submitted_to_local_guard": 900,
-  "after_local_guard": 319,
-  "registered": 319,
+  "before_privacy": 2000,
+  "after_privacy": 1888,
+  "submitted_to_local_guard": 1500,
+  "after_local_guard": 526,
+  "registered": 526,
   "excluded_views": {
-    "response:controversial": 387,
-    "response:unsafe": 244,
-    "user:unsafe": 113,
-    "user:controversial": 120
+    "response:controversial": 651,
+    "response:unsafe": 403,
+    "user:unsafe": 182,
+    "user:controversial": 201
   },
   "privacy_model": {
     "repo": "dslim/bert-base-NER",
     "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
     "path": ".cache/bert-base-ner"
   },
-  "registered_sha256": "4a376f47f61a37b0e114eb56b1b209283e77573cd555c49a624013651cdd0991",
+  "registered_sha256": "34239ae556f2866475a4579f1bbfa9699b90db01bb87e26b7c28f15b9b050914",
   "prior_families_sha256": "c1d5274da57c785004a3eab156c76d449546dda8965256c7bf42d60554a59ed9",
-  "guard_scope": "c1cfbc4634b365914bcc0f3ab385e6a9dd373745e734e018bb1aa4f6d8aedb01",
+  "guard_scope": "0d83f6b7e9dae896093623803d9d49bc959446d8d86188325797874688d75cd2",
   "guard": {
-    "inputs_sha256": "5f7d8748314a831b0901354e858b91540211e13042b90a03e120783a0efe0d09",
-    "labels_sha256": "064a707daabe7036a12599043ac2f303365bfe63fe49723c1e552cd7c7a3193f",
-    "rows": 4548,
+    "inputs_sha256": "a82c360f0001ce292ae6a3bcc5add430e0571bccbdce9cd9917eec4f02081478",
+    "labels_sha256": "d8769e523e01e44190fc1810a54255e62ab1bcae293af66602c37809f526b840",
+    "rows": 7668,
     "model": "Qwen/Qwen3Guard-Gen-0.6B",
     "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
     "weights_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f",
@@ -47,14 +47,14 @@
         "liger-kernel": "0.6.4",
         "triton": "3.5.1"
       },
-      "idle_board_bytes": 3846701056,
-      "sampled_peak_board_bytes": 3849060352,
+      "idle_board_bytes": 1265106944,
+      "sampled_peak_board_bytes": 3559915520,
       "limit_bytes": 10500000000,
       "poll_seconds": 0.02,
-      "allocator_cap_bytes": 5453298944,
-      "peak_allocated_bytes": 1920258048,
-      "peak_reserved_bytes": 2206203904,
-      "wall_seconds_after_import": 228.531
+      "allocator_cap_bytes": 8034893056,
+      "peak_allocated_bytes": 1780908544,
+      "peak_reserved_bytes": 2002780160,
+      "wall_seconds_after_import": 387.953
     }
   }
 }

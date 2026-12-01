@@ -1,0 +1,26 @@
+{
+  "source_sha256": "9e99ec3c13cd13697d80ccdbf18fab0f7e91e67356a37fd815455ac31c1eb516",
+  "results": {
+    "existing": {
+      "input": 169,
+      "kept": {
+        "val": 1
+      },
+      "rejected": {
+        "cross_language_retrieval": 1,
+        "semantic": 167
+      }
+    },
+    "source_intent_in_question": {
+      "input": 157,
+      "kept": {
+        "val": 13,
+        "train": 29
+      },
+      "rejected": {
+        "cross_language_retrieval": 18,
+        "semantic": 97
+      }
+    }
+  }
+}

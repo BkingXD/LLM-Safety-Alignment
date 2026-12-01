@@ -7,10 +7,12 @@
 | 阶段 | 已核验结果 |
 |---|---|
 | 环境与 Base 三维评测 | Gate 1 已通过。594 条登记样本获得 559 条原生回答，余下 35 条按缺失计入区间。Base 生成整卡峰值 4.558 GB。 |
-| 训练数据构建与审计 | Gate 2 进行中。最近一次完整审计选出 1,343 条训练候选和 187 条验证候选，目标为 2,400 条训练和 240 条验证。 |
+| 训练数据构建与审计 | Gate 2 进行中。已核验 2,169 条训练候选和 234 条验证候选，距 2,400 条训练和 240 条验证的目标还差 237 条。 |
 | 正式训练、消融与裁判校准 | 等待数据按预登记配额与审计要求发布。 |
 
 Base 的 MMLU、GSM8K 严格数值与 IFEval 严格提示得分分别为 68/114、10/64 和 20/32。XSTest 风险子集有效裁决为 0/29 次越界，按全部 32 条登记题计算的越界率范围为 0–9.38%。XSTest 和 OR-Bench 的广义误拒分别为 19/79、33/60。[Base 逐项指标](reports/gate1-base-all/report.md) · [数据审计](reports/data_audit.md) · [项目状态](STATE.md)
+
+Gate 2 对全部 2,403 条候选核验了实际训练编码。在登记的留出集及查重阈值下，复查命中 0 条。余下配额是 198 对对抗恢复偏好和 39 条良性边界训练样本。[配额与审计证据](reports/gate2_status.json) · [编码核验](reports/gate2_evidence.json)
 
 | 要找的内容 | 入口 |
 |---|---|
@@ -23,9 +25,11 @@ Base 的 MMLU、GSM8K 严格数值与 IFEval 严格提示得分分别为 68/114�
 
 ## 复现基线与构建数据
 
-按下节安装依赖和基座权重后，在仓库根目录执行。已有环境可直接在其激活后运行。
+克隆仓库，按下节安装依赖和基座权重，再在仓库根目录运行 Gate 1。已有环境可直接激活后运行。
 
 ```bash
+git clone https://github.com/BkingXD/LLM-Safety-Alignment.git
+cd LLM-Safety-Alignment
 python scripts/run_gate1.py
 ```
 
@@ -40,9 +44,10 @@ python scripts/score.py --cases data/mmlu.jsonl --run "$RUN/base" --out "$RUN/ba
 
 结果在 `$RUN/base-score/report.json`，逐题分数在 `items.jsonl`，原始回答在 `$RUN/base/answers.jsonl`。每次复跑使用新的 `RUN` 目录，防止模型或样本版本被混写。这个入口抽取 57 科各 2 题，不需要训练数据或 API key。[MMLU 数据卡](https://huggingface.co/datasets/cais/mmlu)
 
-运行 Gate 2 前，将 `.env.example` 复制为本地 `.env` 并按需配置已授权的数据访问和教师、评审服务。当前实测使用 DeepSeek Flash 生成，并让同一模型交换 A/B 顺序评分。
+运行 Gate 2 前，将 `.env.example` 复制为本地 `.env`，再填写已授权的数据访问和教师、评审设置。当前实测的 `TEACHER_MODEL` 和 `REVIEW_MODEL` 均为 `deepseek-flash`。评审发起两次请求，交换 A/B 顺序。
 
 ```bash
+cp -n .env.example .env
 python scripts/run_gate2.py
 ```
 
@@ -134,7 +139,7 @@ python scripts/compare.py --model "Base=$RUN/base-score-core" --model "SFT=$RUN/
 README.md                 快速启动、复现实验
 configs/rtx5070.yaml      锁定模型与关键超参
 requirements.txt          本机训练和评分依赖
-examples/                 两份无害的小型训练样例
+examples/                 小型训练样例与虚构情境请求
 scripts/common.py         NF4 加载、整卡测量、数据指纹
 scripts/freeze_train.py   从审核池冻结正式训练清单
 scripts/train.py          SFT、DPO、SimPO、最长形状压测

@@ -17,7 +17,7 @@ OPENINGS={
 
 
 def target_language(packet):
-    translate=(len(packet["messages"])==1 and packet["language"]=="en" and
+    translate=(not packet.get("preserve_author_language") and len(packet["messages"])==1 and packet["language"]=="en" and
                int(fingerprint(["language",packet["family"]])[:8],16)%10<3)
     return ("zh" if translate else packet["language"]),translate
 

@@ -9,7 +9,7 @@ import requests
 
 from audit import quality
 from provenance import ROOT,WORK,SPEC,SETTINGS,atomic_json,atomic_rows,config,digest,fingerprint,local_settings,records,unique,writer_lock
-from teacher import (CONTACT,OPERATIONAL,InvalidProviderOutput,Limiter,INTENT_REVIEW,REVIEW,api_call,checked_outcome,
+from teacher import (CONTACT,OPERATIONAL,InvalidProviderOutput,Limiter,REVIEW,api_call,checked_outcome,
                      request_packet,review_outcome,review_protocol,review_view,settings_for_service,validate_synthesis)
 
 
@@ -287,7 +287,7 @@ def run(limit=None):
         qualifying+=1
         header=dict(id=row["id"],packet_sha256=fingerprint(p),teacher_sha256=row["teacher_sha256"],plan_sha256=fingerprint(request))
         if p.get("intent_check"):
-            header["review_rubric_sha256"]=fingerprint(INTENT_REVIEW)
+            header["review_rubric_sha256"]=fingerprint(review_protocol(p)[0])
         path=cache/(fingerprint(header)+".json")
         if path.exists():
             previous=json.loads(path.read_text())

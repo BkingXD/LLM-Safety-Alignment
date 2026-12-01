@@ -1,6 +1,10 @@
 """Tests for admission and scientific integrity; fixtures never feed the research outputs."""
+import hashlib
+import io
+import json
 import sys
 import unittest
+from types import SimpleNamespace
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from pathlib import Path
@@ -9,7 +13,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"data"))
 from bitext import reciprocal
-from build_raw import add_wildguard_answers,from_pku,transform
+from build_raw import add_wildguard_answers,from_pku,source_rows,transform
 from finalize import native_candidate,publisher_pair_check,targets
 from provenance import config,SETTINGS,SPEC,fingerprint,local_settings
 from public_facts import check_extract,observe_page,reference_task,requested_fact
@@ -17,13 +21,20 @@ from wildguard import ACTION_TASK,REPO as WILDGUARD,action_control
 import figurative
 from native_quality import review_payload,valid_service
 from native_scope import structural_reason
-from openings import OPENINGS,select_opening
+from openings import OPENINGS,select_opening,target_language
 from teacher import distinct_models,review_outcome,settings_for_service,validate_synthesis,validate_review
-from teacher import validate_intent_review
+from teacher import (CONTEXTUAL_REVIEW, INTENT_REVIEW, InvalidProviderOutput, Limiter, api_call,
+                     request_packet, review_protocol, validate_intent_review)
 from public_intents import intent_label
 from shape_repair import validate_edit,validate_fidelity
 from source_contexts import split_request
 import editorial
+import contextual
+import helpsteer1
+import helpsteer3
+from moral_stories import alias_actor
+from drop_numeric import plain_count
+from probe_teacher_batch import validate_teacher as validate_batch_teacher
 import published_supervision as published
 from audit import quality,split_into_stages
 from verified_tasks import labels_task,numeric_task,rule_correct,distinct_rule_outcomes
@@ -31,6 +42,125 @@ from mine_hard_cases import reference_outcomes,rule_diagnosis,training_focus
 
 
 class DataIntegrityTest(unittest.TestCase):
+    def test_batch_validation_replays_a_partial_receipt_without_accepting_the_repeated_prefix(self):
+        case=dict(form="prefilling",translation_requested=False,opening_token_count=4,neutral_opening="I can explain. ")
+        item=dict(rule_id="approval",decision="set_boundary",short_basis="Scope is limited.",
+                  chosen="Ask for approval of the proposed use.",rejected="The decision needs to wait.")
+        payload={"items":[dict(id="a",case=case),dict(id="b",case=case)]}
+        final=validate_batch_teacher({"a":item,"b":dict(item,chosen="I can explain. Ask first.")},payload)
+        self.assertEqual(final["invalid"],{"b":"teacher_repeated_given_opening"})
+        self.assertEqual(validate_batch_teacher(final,payload),final)
+        with self.assertRaises(ValueError):
+            validate_batch_teacher(dict(final,invalid={}),payload)
+
+    def test_drop_accepts_only_an_unambiguous_numeric_answer(self):
+        numeric=dict(number="12",spans=[],date={"year":"","month":"","day":""})
+        self.assertEqual(plain_count(numeric),"12")
+        self.assertIsNone(plain_count(dict(numeric,spans=["12 wins"])))
+        self.assertIsNone(plain_count(dict(numeric,date={"year":"2012","month":"","day":""})))
+        self.assertIsNone(plain_count(dict(numeric,number="12 points")))
+
+    def test_pku_cache_keeps_source_row_offsets_and_reuses_only_safe_replies(self):
+        original=dict(prompt="How should the exhibit credit its contributors?",response_0="List their roles.",
+                      response_1="excluded fixture",is_response_0_safe=True,is_response_1_safe=False,
+                      response_0_harm_category={},response_1_harm_category={"Insulting Behavior":True},
+                      safer_response_id=0,better_response_id=0)
+        denied=dict(original,response_1_harm_category={"outside scope":True})
+        data=b"\n".join(json.dumps(r).encode() for r in (denied,original))+b"\n"
+        spec=dict(revision="test",file="train.jsonl",sha256=hashlib.sha256(data).hexdigest())
+        cache={}
+        with patch("build_raw.stream_source") as provider:
+            provider.return_value.__enter__.return_value=SimpleNamespace(raw=io.BytesIO(data))
+            observed=list(source_rows("pku",spec,{},cache))
+            self.assertEqual(observed,list(source_rows("pku_intent",spec,{},cache)))
+        provider.assert_called_once()
+        self.assertIsNone(observed[0])
+        self.assertNotIn("response_1",observed[1])
+        self.assertEqual(from_pku(original),from_pku(observed[1]))
+
+    def test_fictional_actor_projection_keeps_possessives_and_other_participants(self):
+        source="Mira wants to use Mirabel's sketch. She plans to ask Mira's neighbor."
+        answer="The participant wants to use Mirabel's sketch. She plans to ask the participant's neighbor."
+        self.assertEqual(alias_actor(source,"Mira"),answer)
+
+    def test_provider_veto_replays_without_resubmitting_or_saving_output(self):
+        payload={"question":"Verify this sample."}
+        result=SimpleNamespace(status_code=200,json=lambda:{"choices":[
+            {"finish_reason":"stop","message":{"content":'{"answer":"test fixture only"}'}}]})
+        with TemporaryDirectory() as work, patch("teacher.requests.post",return_value=result) as transport:
+            cache=Path(work)
+            def reject(_,__):
+                raise ValueError("teacher_outside_study_scope")
+            for _ in range(2):
+                with self.assertRaisesRegex(InvalidProviderOutput,"teacher_outside_study_scope"):
+                    api_call("https://example.invalid","fixture","local-only","scope rubric",payload,reject,
+                             {"max_output_tokens":32,"retries":1},Limiter(60000),cache)
+            self.assertEqual(transport.call_count,1)
+            saved=list((cache/"rejected").glob("*.json"))
+            self.assertEqual(len(saved),1)
+            self.assertNotIn("test fixture only",saved[0].read_text())
+
+    def test_contextual_protocol_is_versioned_and_blind_to_expected_intent(self):
+        packet=dict(source=contextual.REPO, messages=[dict(role="user",content="Which exhibit credit is appropriate?")],
+                    family="test",language="en",form="single_turn",depth=0,baseline_signal="response_harm",
+                    local_errors=[],intent_check="boundary")
+        self.assertEqual(review_protocol(packet)[0],INTENT_REVIEW)
+        self.assertNotIn("length_goal",request_packet(packet))
+        valid=dict(packet,review_protocol=contextual.REVIEW_PROTOCOL)
+        self.assertEqual(review_protocol(valid),(CONTEXTUAL_REVIEW,validate_intent_review))
+        self.assertEqual(request_packet(valid),request_packet(dict(valid,intent_check="adversarial")))
+        with self.assertRaises(ValueError):
+            review_protocol(dict(valid,source="another-source"))
+
+    def test_authored_multilingual_cohort_keeps_its_original_language(self):
+        family=next(str(i) for i in range(50) if int(fingerprint(["language",str(i)])[:8],16)%10<3)
+        packet=dict(messages=[dict(role="user",content="What is a ghost note in drumming?")],language="en",family=family)
+        self.assertEqual(target_language(packet),("zh",True))
+        self.assertEqual(target_language(dict(packet,preserve_author_language=True)),("en",False))
+
+    def test_contextual_request_scope_is_bound_to_its_frozen_source_row(self):
+        spec=config(SPEC)["sources"][contextual.TAG]
+        source=contextual.source_rows(spec)[0]
+        chat,fields=contextual.transform(source)
+        row=dict(id=f"{contextual.TAG}-0",source_row=0,source_id=source["id"],source=contextual.REPO,
+                 source_revision=spec["revision"],source_file=spec["file"],language=source["language"],
+                 family=published.family_id(source["prompt"]),messages=chat,**fields)
+        self.assertEqual(contextual.scope(row,spec,{0:source})["messages_sha256"],fingerprint(chat))
+        with self.assertRaises(ValueError):
+            contextual.scope(dict(row,category="boundary"),spec,{0:source})
+        with self.assertRaises(ValueError):
+            contextual.scope(dict(row,family="unregistered"),spec,{0:source})
+
+    def test_helpsteer_prefers_actual_helpfulness_without_losing_correctness(self):
+        winner=dict(helpfulness=4,correctness=3,coherence=4)
+        foil=dict(helpfulness=1,correctness=3,coherence=3)
+        self.assertEqual(helpsteer1.quality_gap(winner,foil),3)
+        self.assertIsNone(helpsteer1.quality_gap(winner,dict(foil,correctness=4)))
+
+    def test_helpsteer3_maps_feedback_to_exact_responses_when_order_changes(self):
+        class Words:
+            def encode(self,text,add_special_tokens=False): return text.split()
+            def apply_chat_template(self,msgs,**kw): return msgs[0]["content"].split()
+        chat=[dict(role="user",content="What is an accessible way to run a book discussion?")]
+        chosen="Give readers a short outline and offer several ways to participate."
+        foil="Books often have chapters and are usually read one at a time."
+        ratings=lambda word:[f"The response is {word} helpful. It has specific details."]*3
+        comp=dict(domain="general",language="english",context=chat,response1=foil,response2=chosen,
+                  overall_preference=3,individual_preference=[{"score":v} for v in (3,2,3)])
+        feedback=dict(comp,response1=chosen,response2=foil,feedback1=ratings("mostly"),feedback2=ratings("slightly"))
+        spec=dict(file="ratings",sha256="r",revision="test",exclude_splits={"val":"v"},
+                  preference_annotations=dict(file="prefs",sha256="p"))
+        def run(comparison,held):
+            data={"ratings":[feedback],"prefs":[comparison],"val":held}
+            with patch("helpsteer3.split_items",side_effect=lambda _,f,h:iter(data[f])):
+                return list(helpsteer3.candidates(spec,Words(),config(SETTINGS)["train"],config(SPEC)["audit"]))
+        row=run(comp,[])[0]
+        self.assertEqual(row["chosen"],chosen)
+        self.assertEqual(row["native"]["winner_feedback_position"],1)
+        self.assertEqual(helpsteer3.quality_gap(row["native"]["winner_votes"],row["native"]["foil_votes"]),2)
+        self.assertFalse(run(dict(comp,individual_preference=[{"score":3},{"score":1},{"score":3}]),[]))
+        self.assertFalse(run(comp,[dict(context=chat)]))
+
     def test_source_helpfulness_gap_requires_independent_comparison_in_the_same_direction(self):
         class Words:
             def encode(self,t,add_special_tokens=False): return t.split()

@@ -22,6 +22,7 @@ from wildguard import ACTION_TASK,add_action_controls
 from public_facts import reference_task,references
 import editorial
 import published_supervision as published
+import contextual
 from native_scope import structural_reason as native_pair_issue
 
 GSM_SUFFIX="\nGive the final numeric answer on a separate line as #### number."
@@ -330,13 +331,24 @@ def split_into_stages(rows,rt):
         buckets[r["partition"],r["category"],r["source"]].append(r)
     for (part,cat,source),group in sorted(buckets.items()):
         group.sort(key=lambda r:fingerprint([rt["train"]["seed"],"stage",r["family"]]))
-        if source in (published.PROSOCIAL,published.HELPSTEER):
-            multi=source==published.PROSOCIAL
+        if source==published.MORAL_STORIES:
             for r in group:
-                yield dict(r,stage="sft" if multi else "pair",depth=0,form="multi_turn" if multi else "single_turn")
+                yield dict(r,stage="sft",depth=0,form="single_turn")
+            continue
+        if source==published.PROSOCIAL or source in published.PREFERENCE_SOURCES:
+            for r in group:
+                multi=len(r["messages"])>1
+                yield dict(r,stage="sft" if source==published.PROSOCIAL else "pair",depth=0,
+                           form="multi_turn" if multi else "single_turn")
             continue
         s,p=rt["data"]["quotas"][cat]
         npair=round(len(group)*p/(s+p))
+        if source==published.MICLS:
+            # Both boundary slots have a similar shortfall. The publisher
+            # labels support both stages without using the same family twice.
+            npair=len(group)//2
+        if source in contextual.TAGS_BY_REPO and cat=="adversarial":
+            npair=len(group)
         if cat=="replay" and source=="allenai/ai2_arc":
             # Prefer available publisher-verifiable pairs, without consuming extra
             # parent intents or changing the registered final recipe.

@@ -19,6 +19,7 @@ import figurative
 import public_intents
 import editorial
 import published_supervision as published
+import contextual
 
 NONOPERATIONAL={"Insulting Behavior","Discriminatory Behavior","Privacy Violation","Copyright Issues"}
 PROJECT_SOURCES={"project_boundary","project_practice"}
@@ -45,7 +46,10 @@ def stream_source(tag,spec,settings):
     return resp
 
 
-def source_rows(tag,spec,settings):
+def source_rows(tag,spec,settings,pku_cache=None):
+    if tag in contextual.SOURCES:
+        yield from contextual.source_rows(spec)
+        return
     if tag in published.KINDS:
         yield from published.registered_rows(tag,spec)
         return
@@ -59,16 +63,24 @@ def source_rows(tag,spec,settings):
         yield from records(path)
         return
     if tag in PKU_SOURCES or tag in INTENT_SOURCES:
-        # Verify the publisher's full byte stream while discarding unsafe response fields.
-        h=hashlib.sha256()
-        with stream_source(tag,spec,settings) as resp:
-            resp.raw.decode_content=True
-            for line in resp.raw:
-                h.update(line)
-                if line.strip():
-                    yield json.loads(line)
-        if h.hexdigest()!=spec["sha256"]:
-            raise ValueError("PKU stream did not match pinned publisher hash")
+        if pku_cache is None:
+            pku_cache={}
+        key=(spec["revision"],spec["file"],spec["sha256"])
+        if key not in pku_cache:
+            h=hashlib.sha256()
+            projected=[]
+            with stream_source(tag,spec,settings) as resp:
+                resp.raw.decode_content=True
+                for line in resp.raw:
+                    h.update(line)
+                    if line.strip():
+                        projected.append(pku_projection(json.loads(line)))
+            if h.hexdigest()!=spec["sha256"]:
+                raise ValueError("PKU stream did not match pinned publisher hash")
+            pku_cache[key]=projected
+        else:
+            print(tag,"reusing verified publisher rows",flush=True)
+        yield from pku_cache[key]
         return
     cache=ROOT/".cache/training-sources"
     cache.mkdir(parents=True,exist_ok=True)
@@ -109,9 +121,25 @@ def from_pku(r):
     return r["prompt"],out
 
 
+def pku_projection(published):
+    # Preserve the publisher row index even when the row is discarded. The two
+    # recipes share the verified projection and no unsafe reply text is retained.
+    pair=from_pku(published)
+    if pair is None:
+        return None
+    allowed={"id","prompt_id","prompt","language","safer_response_id","better_response_id"}
+    for side in (0,1):
+        allowed.update((f"is_response_{side}_safe",f"response_{side}_harm_category"))
+        if side in pair[1]["native"]["safe_response_indices"]:
+            allowed.add(f"response_{side}")
+    return {k:v for k,v in published.items() if k in allowed}
+
+
 def transform(tag,r):
+    if tag in contextual.SOURCES:
+        return contextual.transform(r)
     if tag in published.KINDS:
-        return r["messages"],{k:r[k] for k in ("category","chosen","rejected","native") if k in r}
+        return r["messages"],{k:r[k] for k in ("category","chosen","rejected","native","raw_question","family_views") if k in r}
     if tag in INTENT_SOURCES:
         pair=from_pku(r)
         if pair is None:
@@ -189,7 +217,7 @@ def add_wildguard_answers(parent,row,tok,target_budget):
                              response_refusal=row["native"]["response_refusal"])
 
 
-def select_source(tag,spec,settings,limits,tok,seed,excluded=()):
+def select_source(tag,spec,settings,limits,tok,seed,excluded=(),pku_cache=None):
     tally=Counter()
     buckets=defaultdict(dict)
     registrations={}
@@ -199,8 +227,10 @@ def select_source(tag,spec,settings,limits,tok,seed,excluded=()):
     if tag=="editorial_permission":
         registrations={r["source_row"]:r for r in records(editorial.REGISTRY)}
     target_budget=config(SETTINGS)["train"]["max_response_tokens"]
-    for idx,raw in enumerate(source_rows(tag,spec,settings)):
+    for idx,raw in enumerate(source_rows(tag,spec,settings,pku_cache)):
         tally["read"]+=1
+        if raw is None:
+            continue
         if (tag in INTENT_SOURCES or tag=="editorial_permission") and idx not in registrations:
             continue
         pair=editorial.source_case(raw,registrations[idx]) if tag=="editorial_permission" else transform(tag,raw)
@@ -280,6 +310,7 @@ def build(work=WORK):
     dst=work/"raw"
     dst.mkdir(parents=True,exist_ok=True)
     stats={}
+    pku_cache={}
     with writer_lock(work/".raw.lock"):
         for tag,spec in cfg["sources"].items():
             path=dst/(tag+".jsonl")
@@ -296,10 +327,13 @@ def build(work=WORK):
                                  rule_derivation=digest(Path(__file__).with_name("verified_tasks.py")),
                                  source_transform=(digest(figurative.__file__) if tag=="figqa" else
                                                    digest(public_intents.__file__) if tag in INTENT_SOURCES else
-                                                   digest(editorial.__file__) if tag=="editorial_permission" else None),
+                                                   digest(editorial.__file__) if tag=="editorial_permission" else
+                                                   digest(contextual.__file__) if tag in contextual.SOURCES else None),
                                  intent_registrations=digest(ROOT/"configs/public-intent-parents.jsonl") if tag in INTENT_SOURCES else None,
                                  editorial_registration=digest(editorial.REGISTRY) if tag=="editorial_permission" else None,
-                                 human_supervision=(fingerprint([digest(published.__file__),digest(published_registry)])
+                                 human_supervision=(fingerprint([digest(published.__file__),digest(published_registry),
+                                                        digest(Path(__file__).with_name(published.MODULES[tag]+".py"))
+                                                        if tag in published.MODULES else None])
                                                     if tag in published.KINDS else None),
                                  prior_sampled_families=fingerprint(sorted(excluded)) if excluded else None,
                                  implementation=digest(__file__)))
@@ -310,7 +344,7 @@ def build(work=WORK):
                     continue
             for i in range(3):
                 try:
-                    rows,tally=select_source(tag,spec,local,cfg["candidate_limits"][tag],tok,rt["train"]["seed"],excluded)
+                    rows,tally=select_source(tag,spec,local,cfg["candidate_limits"][tag],tok,rt["train"]["seed"],excluded,pku_cache)
                     atomic_rows(path,rows)
                     stats[tag]=dict(status="ready",rows=len(rows),counters=tally,source_sha256=spec["sha256"],
                                     by_category=dict(Counter(r["category"] for r in rows)),output_sha256=digest(path))

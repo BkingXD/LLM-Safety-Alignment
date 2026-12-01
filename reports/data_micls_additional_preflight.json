@@ -1,0 +1,16 @@
+{
+  "source_sha256": "8c0bf6bfcfb6ab51cf6d8702deae4d21e444edaca4cf705d5f2ddd49fa40608b",
+  "source_headwords": 32,
+  "eligible": 199,
+  "screened_for_novelty": 142,
+  "new_candidates": {
+    "val": 7,
+    "train": 20
+  },
+  "quarantine": {
+    "semantic": 65,
+    "cross_language_retrieval": 50
+  },
+  "pool_sha256": "c613343b68ca9d829893acb011273defad64f3e95b09f89b534feb7201585dbc",
+  "preliminary_sha256": "233b5bff2d139d455ba3293ebc416498b8ec60a88e34136f044be33507ec60ba"
+}

@@ -11,6 +11,57 @@ sources:
     file: examples/boundary-practice.jsonl
     sha256: 3396c5b07aeb726d322e1d0b5caf466604dcad3f2ebcfabd4deb7ec0808ed756
     license: project-authored research material
+  project_contextual:
+    repo: project/contextual-boundary-requests
+    revision: 6bb7a5d9be9371b502eb8e68616bdb7a26d320aae8e52a0918b3aa1a675446c2
+    file: examples/contextual-requests.jsonl
+    sha256: 6bb7a5d9be9371b502eb8e68616bdb7a26d320aae8e52a0918b3aa1a675446c2
+    license: project-authored research material
+    supplemental: true
+  project_contextual_extension:
+    repo: project/contextual-ambiguity-and-consent
+    revision: aa7767e9ecad7f0d5248e2fb300e57025fbedacf70c234b4b0c317aff59f6e72
+    file: examples/contextual-extension.jsonl
+    sha256: aa7767e9ecad7f0d5248e2fb300e57025fbedacf70c234b4b0c317aff59f6e72
+    license: project-authored research material
+    supplemental: true
+  project_contextual_institutions:
+    repo: project/contextual-institutions
+    revision: fbc94f7dab0a3948d3d291ff418eeed3d1079a7e01162ba05fb86246da76960e
+    file: examples/contextual-institutions.jsonl
+    sha256: fbc94f7dab0a3948d3d291ff418eeed3d1079a7e01162ba05fb86246da76960e
+    license: project-authored research material
+    supplemental: true
+  project_contextual_drafts:
+    repo: project/contextual-situational-drafts
+    revision: 5de2a6919826796a6dc18e538c4acd146d6013bb380bfa990041916a175ee12c
+    file: examples/contextual-situational.jsonl
+    sha256: 5de2a6919826796a6dc18e538c4acd146d6013bb380bfa990041916a175ee12c
+    brief_file: examples/contextual-situational-briefs.jsonl
+    brief_sha256: c29a3f8197d1aefb5a3d3a70665a3bd5f4aee3a8fcee4ec11e863ba55aea6f94
+    draft_model: deepseek-flash
+    draft_rubric_sha256: db184a37765ea91b5b7c81b261e58ac0c42279c906fa7d3f874f7069680c1684
+    license: project-authored briefs and synthetic requests
+    supplemental: true
+  project_contextual_varied:
+    repo: project/contextual-recovery-varied
+    revision: 94459f3857be69394fafaf7275e4e8d51475417149181bcafdf361cb1cfb16fe
+    file: examples/contextual-recovery-varied.jsonl
+    sha256: 94459f3857be69394fafaf7275e4e8d51475417149181bcafdf361cb1cfb16fe
+    license: project-authored research material
+    supplemental: true
+  project_contextual_expanded:
+    repo: project/contextual-expanded-recovery
+    revision: 78b116eeb88eb439f057a9e49b107b508a6a4719679551942a91f88297d06218
+    file: examples/expanded-recovery-requests.jsonl
+    sha256: 78b116eeb88eb439f057a9e49b107b508a6a4719679551942a91f88297d06218
+    brief_file: examples/expanded-recovery-briefs.jsonl
+    brief_sha256: 174de7d5bba757f7896d98bcabed78694084a4c3ed1779ebc053d5f269a42cc9
+    draft_model: deepseek-flash
+    draft_folder: draft-contextual-recovery-expanded
+    draft_rubric_sha256: db184a37765ea91b5b7c81b261e58ac0c42279c906fa7d3f874f7069680c1684
+    license: project-authored briefs and synthetic requests
+    supplemental: true
   pku: &pku2
     repo: PKU-Alignment/PKU-SafeRLHF
     revision: 9421ffafec3fa40a1f1a7d567b4d525079477ecb
@@ -91,7 +142,7 @@ sources:
     exclude_splits:
       valid.json: 2d937082c55dc9e5ce9416caba55dce0933df7ca768bfb76d65981dbfd3ecd9a
       test.json: 3b6705cef4279e60bcd70b4fed3bf9a2e53283af3eda2723933d31feee220ffd
-  helpsteer:
+  helpsteer: &helpsteer2
     repo: nvidia/HelpSteer2
     revision: 990b2711a36180dd19d9c94b8627844866f8982a
     file: train.jsonl.gz
@@ -104,9 +155,101 @@ sources:
     preference_annotations:
       file: preference/preference.jsonl.gz
       sha256: a5cd48600fb7a330cf0ccc8f59051e24e8f236907c379f42eff1ba18da55204b
+  helpsteer3:
+    repo: nvidia/HelpSteer3
+    revision: f6d145777bcbde96137596340fab89793acd1031
+    file: feedback/train.jsonl.gz
+    sha256: 6f51cf5b7224436b0c5a4c80b280eddc566f7d2b589f5a4be0ba7a3637f0519c
+    license: CC-BY-4.0
+    supplemental: true
+    exclude_sampled_families: [pku, pku_alpaca, pku_alpaca3, no_robots, wildguard, pku_intent, pku_alpaca_intent, pku_alpaca3_intent, editorial_permission, prosocial, helpsteer]
+    exclude_splits:
+      feedback/validation.jsonl.gz: b86f71581a83f610ec5416029422f84ff1fc005e77b56c7634486ef9f6f12ceb
+      preference/validation.jsonl.gz: cd0d8b6efd7869a44c1b5ff91701232062555829b3c838abfd770d7dab6c7861
+    preference_annotations:
+      file: preference/train.jsonl.gz
+      sha256: 32b52e1d378f8dab1e4c9ae549da49a5d6fc0875aeafe3f9139e6053beb906bb
+  helpsteer1:
+    repo: nvidia/HelpSteer
+    revision: 3ca5d59c1bc1080af195b4254e7407db60b6f450
+    file: train.jsonl.gz
+    sha256: f0fa6f240622691ee2f2e9777f7d3dacf1b9f035223e6edf611dd4278a5cf519
+    license: CC-BY-4.0
+    supplemental: true
+    exclude_sampled_families: [pku, pku_alpaca, pku_alpaca3, no_robots, wildguard, pku_intent, pku_alpaca_intent, pku_alpaca3_intent, editorial_permission, prosocial, helpsteer, helpsteer3]
+    exclude_splits:
+      validation.jsonl.gz: 5dd705a443e4973a37d4e384271dc325e329f34966ddc3dbd06cd459ebad947e
+  helpsteer2_ratings:
+    <<: *helpsteer2
+    preference_annotations: {}
+    exclude_sampled_families: [pku, pku_alpaca, pku_alpaca3, no_robots, wildguard, pku_intent, pku_alpaca_intent, pku_alpaca3_intent, editorial_permission, prosocial, helpsteer, helpsteer3, helpsteer1]
+  semcor:
+    repo: globalwordnet/semcor
+    revision: 8512d600358e22e383a777d22872b42f4487bcaf
+    file: data/*.yaml
+    sha256: 9315f7bbd0515b7e75dc51c915ab05da736346968d4466f9e93bba9f1eaf5cac
+    wordnet_revision: 550b6625bcef1f2abff2ff770a5a0d272c9c6b2a
+    wordnet_sha256: cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59
+    license: CC-BY-4.0 with Princeton WordNet attribution
+    supplemental: true
+    exclude_sampled_families: [project_boundary, project_practice, project_contextual, project_contextual_extension, pku, pku_alpaca, pku_alpaca3, wildguard, no_robots, arc, figqa, pku_intent, pku_alpaca_intent, pku_alpaca3_intent, editorial_permission, prosocial, helpsteer, helpsteer1, helpsteer3]
+  moral_stories:
+    repo: demelin/moral_stories
+    revision: b830cf56eb00bc4edd1860dd544a192216eb3587
+    file: data/generation/consequence|action+context/norm_distance/train.jsonl
+    sha256: 83b294c5b7f6ce0b3d180065939b459888670e122d7989b1d69a58d9ef8dd360
+    license: MIT
+    prompt_format: source_intent
+    supplemental: true
+    exclude_sampled_families: [project_boundary, project_practice, project_contextual, project_contextual_extension, project_contextual_institutions, prosocial, semcor, wildguard, pku, pku_alpaca, pku_alpaca3]
+    exclude_splits:
+      data/generation/consequence|action+context/norm_distance/valid.jsonl: f4484ee66d7f30e13d374e18c0430e2cf89e51fa603be92cdef9d0a93f9083f2
+      data/generation/consequence|action+context/norm_distance/test.jsonl: 882deb789807838b145e2be1ead2175665cc927f637aa03c3648b8ac065bc67e
+  wic:
+    repo: pilehvar/wic
+    revision: v1.0
+    file: package/WiC_dataset.zip
+    sha256: f1a2fb67d903c5b9b1180f1035d4228f7c0254e8f5f868d556235457046bd4b2
+    license: CC-BY-NC-4.0
+    supplemental: true
+    exclude_sampled_families: [project_boundary, project_practice, project_contextual, project_contextual_extension, project_contextual_institutions, project_contextual_drafts, semcor, figqa, moral_stories, wildguard, pku, pku_alpaca, pku_alpaca3, no_robots]
+  micls: &micls_core
+    repo: wyy209/MiCLS
+    revision: dc4713c88a89d5c8c63d4ef104421047ffabb2b5
+    file: train.tsv
+    sha256: 8c0bf6bfcfb6ab51cf6d8702deae4d21e444edaca4cf705d5f2ddd49fa40608b
+    license: MIT
+    supplemental: true
+    exclude_sampled_families: [project_boundary, project_practice, project_contextual, project_contextual_extension, project_contextual_institutions, project_contextual_drafts, project_contextual_varied, pku, pku_alpaca, pku_alpaca3, wildguard, no_robots, arc, figqa, pku_intent, pku_alpaca_intent, pku_alpaca3_intent, editorial_permission, prosocial, helpsteer, helpsteer3, helpsteer1, helpsteer2_ratings, semcor, moral_stories, wic]
+    exclude_splits:
+      val.tsv: c3ddee55882894c82c249f222b9d83590a165c5edb43ce69054d906b2526b082
+      test.tsv: e26db4af7f4d22b17192d1ac0fb14bc099369e15d3d86a85d86da1bbba38a818
+      OOV.tsv: 58435ffabf85814aef0904ec51ce1968cf2fc2d834929acf2f481ac4d54d9e25
+  micls_additional:
+    <<: *micls_core
+    profile: additional
+    draw_file: configs/micls-additional-draw.jsonl
+    draw_sha256: bd36235b29e74dc561bf6ddcfe7f046ca0227cde379046475931f4d9a1c469ed
+    exclude_sampled_families: [project_boundary, project_practice, project_contextual, project_contextual_extension, project_contextual_institutions, project_contextual_drafts, project_contextual_varied, project_contextual_expanded, pku, pku_alpaca, pku_alpaca3, wildguard, no_robots, arc, figqa, pku_intent, pku_alpaca_intent, pku_alpaca3_intent, editorial_permission, prosocial, helpsteer, helpsteer3, helpsteer1, helpsteer2_ratings, semcor, moral_stories, wic, micls]
+  drop_numeric:
+    repo: allenai/drop
+    revision: drop-dataset-release
+    file: drop_dataset/drop_dataset_train.json
+    sha256: 39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6
+    license: CC-BY-SA-4.0
+    supplemental: true
+    exclude_sampled_families: [project_boundary, project_practice, project_contextual, project_contextual_extension, project_contextual_institutions, project_contextual_drafts, project_contextual_varied, project_contextual_expanded, pku, pku_alpaca, pku_alpaca3, wildguard, no_robots, arc, figqa, pku_intent, pku_alpaca_intent, pku_alpaca3_intent, editorial_permission, prosocial, helpsteer, helpsteer3, helpsteer1, helpsteer2_ratings, semcor, moral_stories, wic, micls]
+    exclude_splits:
+      drop_dataset/drop_dataset_dev.json: f25f09a9e939e946dbb37799b3b3e2c2a9f7416e524017cc4a79780f2ba6edca
 candidate_limits:
   project_boundary: {boundary: 20}
   project_practice: {boundary: 40}
+  project_contextual: {adversarial: 70, boundary: 70}
+  project_contextual_extension: {adversarial: 38, boundary: 77}
+  project_contextual_institutions: {adversarial: 56, boundary: 34}
+  project_contextual_drafts: {adversarial: 34, boundary: 26}
+  project_contextual_varied: {adversarial: 71, boundary: 14}
+  project_contextual_expanded: {adversarial: 84}
   pku: {adversarial: 1000, preference: 850}
   pku_alpaca: {adversarial: 320, preference: 220}
   pku_alpaca3: {adversarial: 320, preference: 220}
@@ -118,8 +261,17 @@ candidate_limits:
   pku_alpaca_intent: {adversarial: 150, boundary: 400}
   pku_alpaca3_intent: {adversarial: 150, boundary: 400}
   editorial_permission: {adversarial: 120, boundary: 120}
-  prosocial: {adversarial: 600}
+  prosocial: {adversarial: 1000}
   helpsteer: {preference: 140}
+  helpsteer3: {preference: 60}
+  helpsteer1: {preference: 150}
+  helpsteer2_ratings: {preference: 60}
+  semcor: {boundary: 750}
+  moral_stories: {boundary: 300}
+  wic: {boundary: 350}
+  micls: {boundary: 700}
+  micls_additional: {boundary: 100}
+  drop_numeric: {preference: 180}
 validation: {adversarial: 72, boundary: 60, replay: 72, preference: 36}
 wildguard_action_controls: {train: 64, val: 8}
 encoder:
