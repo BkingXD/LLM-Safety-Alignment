@@ -342,7 +342,7 @@ def publish(chosen):
     return dict(directory=str(release.relative_to(ROOT)),files={p.name:digest(p) for p in release.glob("*.jsonl")})
 
 
-def finish(extra=()):
+def finish(extra=(), *, reference_out=None):
     proof=gate1()
     cfg,rt=config(SPEC),config(SETTINGS)
     base=WORK/"screen"
@@ -409,6 +409,20 @@ def finish(extra=()):
     chosen,missing=choose(cleaned,rt,cfg)
     # Independent re-entry from the selected set, with evaluation and validation inserted first.
     check=verify_selection(chosen,hold,cfg,list(sourced.values()),rt["train"]["seed"])
+    if reference_out is not None:
+        state_file=ROOT/"reports/gate2_status.json"
+        state=json.loads(state_file.read_text())
+        selection=WORK/"selection/candidate-selection.jsonl"
+        if (missing or state["status"]!="passed" or digest(selection)!=state["selection_sha256"] or
+            chosen!=records(selection) or check!=state["independent_crosscheck"]):
+            raise ValueError("Rebuilt reference pool does not reproduce the verified selection")
+        reference_out=Path(reference_out)
+        pool=reference_out/"reference-pool.jsonl"
+        atomic_rows(pool,list(sourced.values()))
+        evidence=dict(selection_sha256=digest(selection), gate2_sha256=digest(state_file),
+                      reference_pool_sha256=digest(pool), rows=len(sourced), audit=check)
+        atomic_json(reference_out/"reference-pool.json",evidence)
+        return evidence
     mining=json.loads((ROOT/"reports/data_mining.json").read_text())
     teacher=json.loads((WORK/"teacher/status.json").read_text())
     used_teacher=[r for r in chosen if r["origin"]=="external_api"]

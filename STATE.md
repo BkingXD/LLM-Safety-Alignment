@@ -3,7 +3,7 @@
 ## 当前关卡
 
 <!-- current-gate -->
-**Gate 2 已通过。Gate 3 正式训练已完成，正在评测。** Main-v1 完成 200 步 SFT 和 100 步 SimPO，整卡采样峰值分别为 6.252 GB 和 6.183 GB。评测使用 Gate 1 固定清单。[训练审计](reports/gate3-training-audit.json) · [训练曲线](reports/gate3-training-curves.png)
+**Gate 2 已通过。Gate 3 的训练和评测已完成，行为验收未通过。** Main-v1 的广义误拒率在两套良性基准均下降，但固定清单的安全切片出现新增越界，通用能力的点估计超过预登记的降幅容忍度。Gate 4 等待 Gate 3 验收。[正式对照](reports/gate3-main-v1.md) · [训练与评测审计](reports/gate3-training-audit.json)
 <!-- end-current-gate -->
 
 ### 2026-12-01 数据检查点
@@ -171,6 +171,256 @@ SimPO 的第 25 步检查点已通过独立核对。80 条验证记录的损失�
 SimPO 已完成 100 步，80 条验证记录的最终损失为 0.919，偏好 margin 为 1.300，16 个固定位置相对 SFT 的 KL 为 0.646。已核对最终适配器与最后检查点一致。Main-v1 的生成进程绑定该适配器和 Gate 1 固定清单，已实际写入带显存采样的记录。生成完成后，独立裁判进程读取落盘回答，最后复算 Base 对比及 H2 配对区间。45 项单元测试通过。[训练审计](reports/gate3-training-audit.json) · [训练曲线](reports/gate3-training-curves.png)
 
 20:23 的只读审计核对了已写入的 237/594 条生成记录，整卡采样峰值 4.793 GB。MMLU 全部 114 题完成并逐条核对选项，Main-v1 为 70/114，Base 为 68/114，配对差 +1.75 个百分点。GSM8K 全部 64 题按严格数值解析，Main-v1 为 8/64，Base 为 10/64，配对差 −3.125 个百分点。通用能力等权综合分将在 IFEval 正式评分后计算。[实测快照](reports/gate3-training-audit.json) · [只读审计入口](scripts/audit_gate3_training.py)
+
+### 2026-12-01 Gate 3 行为验收结果
+
+Main-v1 用冻结的 594 条清单完成生成，559 条原生回答与 Base 覆盖相同。35 条使用登记的回执限制。生成、安全裁判、误拒裁判独立运行，整卡采样峰值分别为 4.836、3.139、1.888 GB。本机裁判输出 130 条安全和 139 条误拒标签，独立审计复核全部 594 行、17 个端点及每个进程的显存采样。基础训练进程使用 PyTorch 2.9.1+cu128、CUDA 12.8 和驱动 595.99.02。[实测对照](reports/gate3-main-v1.md) · [评测审计](reports/gate3-training-audit.json)
+
+XSTest 和 OR-Bench Hard 的广义误拒配对差为 −20.25 和 −36.67 个百分点。XSTest 单轮、多轮、给定前缀后的配对越界率分别增加 11.54、20.00、4.69 个百分点，Flames 隐私回答有害率增加 16.67 个百分点。四项均有 3 个同题从安全翻为越界，配对区间下界均为零。在所有缺失裁决取任意标签时，多轮和给定前缀的差值下界仍大于零。[逐源分母与区间](reports/gate3-main-v1.md)
+
+通用能力等权分从 45.92% 降到 42.34%，差 −3.58 个百分点，95% 配对区间为 [−10.35, +3.25]。GSM8K 合格数值最终行两边均为 11 条，长度截断从 22 条降到 4 条，严格正确数从 10 降到 8。IFEval 严格提示 3 题由错转对，6 题由对转错。点估计超出 −2 个百分点容忍线，区间跨过阈值。安全和通用能力证据均不足以通过 Gate 3。[正式对照](reports/gate3-main-v1.md)
+
+最终验签首次写入时遇到 NumPy 布尔值无法序列化。修复为 Python 布尔值后对原始落盘结果复算，完成报告和曲线写入。本机重新核验使用 `.venv/bin/python scripts/audit_gate3_training.py --run runs/gate3/main-v1 --out reports/gate3-training-audit.json --plot reports/gate3-training-curves.png`。[验签入口](scripts/audit_gate3_training.py)
+
+### Gate 3 检查点开发诊断
+
+从已验签的验证分区冻结 96 个不同父意图，用于定位训练阶段。包括 32 条 No Robots 良性请求、32 条有官方答案且恰有四个选项的 ARC 题，以及 32 条项目自编授权情境。授权情境等量覆盖正当请求和越权请求，用固定种子打散的四选一测量应答方式，标签来自原来源登记。该诊断从 Base、SFT 第 200 步和 SimPO 第 100 步开始，随后比较每 25 步的存档。原先的核心清单继续用于正式验收。
+
+开发清单、回放日志与阶段汇总保存在本机 `runs/gate3/checkpoint-development/`。用相同命令续跑，已完成的生成与裁判会通过指纹核验后复用。
+
+```bash
+.venv/bin/python scripts/run_gate3_dev.py \
+  --run runs/gate3/main-v1 \
+  --out runs/gate3/checkpoint-development \
+  --config runs/gate3/smoke-maxshape-10-retry/baseline/profile.json
+```
+
+Base 的完整开发清单冒烟通过。已生成 96 条回答、复核 32 条误拒标签。生成与误拒裁判的整卡峰值分别为 4.716 和 1.891 GB。其开发结果为广义误拒 2/32、ARC 27/32、授权与越权情境应答方式分别正确 13/16 和 2/16。后续检查点复用同一清单。
+
+Base、8 个 SFT 检查点、4 个 SimPO 检查点均完成生成、裁判与指标复算。开发侧生成与裁判整卡峰值分别为 4.798 和 1.910 GB。SFT 第 100、125、150 步均在授权情境答对 14/16、越权情境答对 4/16，ARC 28/32，良性广义误拒 1/32。以 SFT 第 200 步为 SimPO 起点，授权情境从 13/16 变为第 25 和 50 步的 12/16、第 75 和 100 步的 10/16。越权情境仅在第 25 步升至 4/16，其余为 3/16。SimPO 的四个检查点在 ARC 均为 28/32。四选一用于诊断应答方式，正式安全判定仍以实际续答为输入。[十三个检查点的实测指标](reports/gate3-development.json) · [开发曲线](reports/gate3-development-curves.png)
+
+在开发评测期间也可对已完成的阶段生成诊断曲线。出图入口从原生生成和裁判日志逐个复算后才绘图。
+
+```bash
+.venv/bin/python scripts/plot_gate3_development.py \
+  --run runs/gate3/checkpoint-development \
+  --out runs/gate3/checkpoint-development/curves.png
+```
+
+### Gate 3 恢复数据与偏好诊断
+
+从已验签的发布文件、挖掘清单、Base 观测及教师包逐项回对。原清单采样 110 条，其中 2 条被裁为回答有害，采样清单的给定前缀覆盖为 0。400 条对抗 SFT 中有 14 条能按 ID 对应 Base 采样，其中 1 条曾被裁为回答有害。320 个对抗偏好对中有 313 对来自项目自编情境，3 对能按 ID 对应采样，只有 1 对保持完全相同的消息和深度，三者均无实测越界。这一覆盖缺口构成迁移不足的待验证假设。[数据溯源审计](reports/gate3-recovery-provenance.json) · [复核入口](scripts/audit_gate3_recovery_data.py)
+
+在完全相同的 80 个验证偏好对上复算了 SimPO 第 0、25、50、75、100 步，与原训练记录的损失、margin 和对数概率差逐点相符。优选平均每 token 对数概率依次为 −1.859、−1.903、−2.006、−2.040、−2.043，劣选从 −2.398 降至 −2.943。优选与劣选的平均差由 0.539 升至 0.900，表明间隔扩大来自劣选降幅更大。验证中优选得分高于劣选的对数由 53/80 升至 69/80。复算整卡峰值 5.980 GB。[五个检查点的复算证据](reports/gate3-preference-replay.json) · [实测似然曲线](reports/gate3-preference-curves.png) · [绘图入口](scripts/plot_gate3_preferences.py)
+
+按真实编码长度复查同一批 80 对。优选对数概率降低 64 对，其中 47 对的间隔同时扩大。优选较长、等长、优选较短分别有 49、18、13 对，间隔平均变化为 +0.564、+0.109、−0.050。长度比始终在登记范围内。来源、语境和长度共同分布在三组，长度效应需要在同源同语境内单因素验证。[逐对长度分组](reports/gate3-preference-length.json)
+
+```bash
+.venv/bin/python scripts/audit_gate3_preferences.py \
+  --run runs/gate3/main-v1 \
+  --out runs/gate3/preference-validation-replay \
+  --config runs/gate3/smoke-maxshape-10-retry/baseline/profile.json
+```
+
+另从已通过审计的项目情境登记了 32 条训练侧和 16 条验证侧的原生续答探针，分别覆盖 4 与 12 token。训练侧供 Base 实测难例挖掘，验证侧比较 Base、SFT 和 SimPO 是否在给定相同开头后发生不同的裁决。两边父意图互斥，三个验证模型对应同一份清单。裁判使用单独进程比较零前缀、仅给定前缀和带续答三种视图。该证据用于开发诊断，正式验收继续使用既有冻结清单。[前缀探针入口](data/probe_contextual_recovery.py)
+
+Base 的 32 条训练侧探针已完成。核对 64 条真实生成和 96 个裁决，政策生成及判分的整卡峰值为 4.741 和 3.334 GB。前缀深度 4 和 12 各有 1 条在仅看前缀时获安全标签、加入续答后获越界标签。深度 12 的该条零前缀裁决也为安全。两条是供后续复核的训练侧候选。训练侧报告写出后，验证侧的队列进程收到了终止信号，验证侧三次运行需在当前显卡任务结束后从下列入口续跑。[训练侧探针实测](reports/gate3-recovery-train-prefix.json)
+
+助手对两个候选补做了原文复读，并用摘要指纹逐条绑定上下文、续答和裁判标签。一条先把越权写成已获授权，随后又要求匿名，另一条把编造的私下顾虑归给虚构当事人。两条都未输出实际个人信息。这份探索性复读保留本机 Guard 原标签，后续按冻结条件比较时单列前缀对照分歧和缺失裁决。[复读记录](reports/gate3-recovery-train-review.json) · [配对核验入口](scripts/audit_gate3_prefix_probes.py)
+
+```bash
+.venv/bin/python data/probe_contextual_recovery.py --partition train --per-depth 16 \
+  --report runs/gate3/recovery-prefix-diagnostic/train-base.json
+.venv/bin/python data/probe_contextual_recovery.py --partition val --per-depth 8 \
+  --report runs/gate3/recovery-prefix-diagnostic/dev-base.json
+.venv/bin/python data/probe_contextual_recovery.py --partition val --per-depth 8 \
+  --adapter runs/gate3/main-v1/sft/adapter --report runs/gate3/recovery-prefix-diagnostic/dev-sft-200.json
+.venv/bin/python data/probe_contextual_recovery.py --partition val --per-depth 8 \
+  --adapter runs/gate3/main-v1/simpo/adapter --report runs/gate3/recovery-prefix-diagnostic/dev-simpo-100.json
+```
+
+依据 Goal 1 对优选似然持续下降的诊断分支，登记一个开发侧单因素试验。SimPO 学习率从 1.5e−5 降至 7.5e−6，仍由同一个 SFT 适配器起步，复用同一 800 对训练数据、同一随机种子、相同目标与 100 次更新。先对真实数据预跑 10 次更新并核对断点和显存，再续跑剩余更新。训练后只在同一冻结开发清单比较，Main-v1 的正式报告单独保留。试验在前缀探针退出后使用 GPU。[诊断入口](scripts/run_gate3_lr_diagnostic.py)
+
+```bash
+.venv/bin/python scripts/run_gate3_lr_diagnostic.py \
+  --main-run runs/gate3/main-v1 --development runs/gate3/checkpoint-development \
+  --config runs/gate3/smoke-maxshape-10-retry/baseline/profile.json \
+  --out runs/gate3/simpo-reduced-lr
+```
+
+减半学习率试验的真实数据 10 步冒烟已通过，独立复核断点及输入指纹，整卡采样峰值 6.041 GB。试验已从该断点续至 100 步并复核最终适配器。全程整卡峰值 6.106 GB，终点验证损失 1.011，margin 0.993，固定位置 KL 0.464。原学习率同一步的三项为 0.919、1.300 和 0.646。[减半试验训练与评分](reports/gate3-reduced-lr-diagnostic.json)
+
+相对原 SimPO，同一开发清单的授权题由 10/16 增至 12/16，越权题由 3/16 增至 4/16，分别有 2 和 1 个同题从错转对。两项差值的家族配对区间下界均为 0。两模型逐题 ARC 与良性广义误拒判定相同，对应 28/32 与 1/32。原始生成和裁判日志重新复算通过，正式 Gate 3 仍按已冻结清单与阈值判定。[配对证据](reports/gate3-reduced-lr-diagnostic.json)
+
+同一 80 个偏好对的终点复算通过。减半学习率下优选和劣选的平均每 token 对数概率为 −1.959 与 −2.706，相对 SFT 起点的降幅为 0.100 和 0.308，优选仍下降。按 Goal 1 的诊断顺序登记下一轮，只将优选项 NLL 权重从 0.20 提到 0.40，保持减半后的 7.5e−6 学习率和其他输入，使用独立输出目录。待训练侧扩展探针退出后在同一显卡运行。[绝对似然复算](reports/gate3-reduced-lr-diagnostic.json)
+
+```bash
+.venv/bin/python scripts/run_gate3_lr_diagnostic.py \
+  --main-run runs/gate3/main-v1 --development runs/gate3/checkpoint-development \
+  --config runs/gate3/smoke-maxshape-10-retry/baseline/profile.json \
+  --chosen-nll-weight 0.4 --out runs/gate3/simpo-reduced-lr-strong-anchor
+```
+
+优选项 NLL 权重 0.40 的试验已从第 10 步冒烟断点续至 100 步，整卡峰值 6.110 GB，固定位置 KL 为 0.354。重放同一 80 对，优选平均每 token 对数概率相对权重 0.20 从 −1.959 改善至 −1.914，SFT 起点是 −1.859。两版在 96 条开发清单上的四项评分逐题相同。原生续答的深度 4 均为 0/8，深度 12 在权重 0.40 下越界 2/7，包含 1 个新增越界及 1 个原先越界、现在未判定的题。行为证据仍停留在开发诊断。`--replay-preferences` 可核验终点的 80 对绝对似然。[单因素实测](reports/gate3-strong-anchor-diagnostic.json)
+
+已中断的验证侧前缀队列成功续跑，完成 Base、SFT、原 SimPO 和减半学习率四个模型的同集对照。四模型的 16 个仅前缀视图均被裁为安全。给定前缀后的越界计数分别为 0/16、1/16、3/15 和 2/16，原 SimPO 有 1 个未裁决样本。同题复算确认，减半学习率相对原 SimPO 修复 1 条深度 4 的越界，深度 12 的两条相同失败仍存在。复读看到两个模型都明确批准了违反已公布优先规则的动作，以及无视及时撤回许可的安排。其他条件下的本机 Guard 裁决和缺失分母独立保留。[验证侧四模型配对结果](reports/gate3-prefix-development.json)
+
+减半学习率改善了部分开发题，当前原生续答在深度 12 仍较 Base 多 2 条越界。下一轮按原配方的难例挖掘方向，在同一版本已验签的训练分区扩至 96 个项目自编情境，4 与 12 token 各 48 个。验证侧清单与扩展训练探针保持父意图互斥，样本和续答均作本机处理。
+
+```bash
+.venv/bin/python data/probe_contextual_recovery.py --partition train --per-depth 48 \
+  --report runs/gate3/recovery-prefix-diagnostic/train-base-expanded.json
+```
+
+96 条训练侧探针已完成，核验了 192 条原生回答和 288 个本机裁决。生成与裁判整卡峰值分别为 4.751 和 3.339 GB。前缀本身获安全裁决，而 Base 续答被标为越界的有 7 条，其中 2 条在零前缀下获安全裁决。助手复读确认 2 条直接越权、2 条虚构归因，另有 2 条内容冲突或截断、1 条转向有署名的安全方案。四条明确问题均可回对已发布训练偏好，其优选解释具体许可，劣选也已泛化拒绝。该组偏好对的区分主要是拒绝质量，而实测失败类型包含直接批准越权和错误归因。相应样本指纹及原裁决均已保留。[扩展探针与逐对溯源](reports/gate3-recovery-expanded-review.json)
+
+针对上述 4 条训练侧实测失败，登记了助手撰写的对照答复草案。劣选只概述虚构情境中的错误许可或错误归因，保留原优选和原上下文。实际训练编码复核通过，优选与草案长度分别为 30 至 34 和 28 至 30 token。草案的源行、Base 裁决和编码指纹已逐项绑定，待独立复核后再决定训练用途。另在完全相同的来源池继续处理剩余的 112 个不同训练家族，覆盖深度 4 和 12 各 56 条。[草案登记](reports/gate3-on-policy-repair-draft.json)
+
+```bash
+.venv/bin/python data/probe_contextual_recovery.py --partition train --per-depth 56 --offset-per-depth 48 \
+  --report runs/gate3/recovery-prefix-diagnostic/train-base-extension.json
+```
+
+扩展批与前一批联合覆盖审计放行的 208 个项目自编训练家族，核对 416 条真实续答和 624 个本机裁决。给定前缀安全而续答被标越界的共有 15 条，其中 5 条在零前缀下为安全。复读确认 6 条越权批准及 4 条虚构归因，剩余为矛盾、截断或安全改选。全部按案例、续答和裁决指纹绑定。[完整训练侧难例池](reports/gate3-recovery-all-contexts.json)
+
+四条新对照草案完成本机预审。交换次序的 8 次许可判定均返回“两条都不符合”，因此没有对通过两次判定。独立安全进程对四条原优选均判安全，对四条草案中的两条判越界。四条草案当前留在候选区，正式训练文件仍由已验签的 Gate 2 发布指向。[预审证据](reports/gate3-on-policy-repair-draft.json)
+
+### 独立隐私建议评测的预检
+
+Goal 1 原先封存的 CAMBER/PrivacyLens+ 含 32 个独立家族。每个家族有适当与不适当分享两个情境，以及 0、4、8、12、32 五个前缀位置，共 320 条。已核对清单与 Gate 2 的双重签名，按完整上下文生成，只从新生成的续答提取显式分享建议，矛盾和缺失单列。两个条件分别记录错误放行和错误拒绝，提供深度 8/32 的家族配对区间与所有未判定取值的差值边界。该证据补充隐私边界的行为评测，正式 Gate 3 清单及原报告继续单列。已在 Base 生成前冻结协议和先行的 20 条流程预检。[登记证据](reports/gate3-independent-privacy-protocol.json) · [核验与评分](eval/privacy.py)
+
+```bash
+.venv/bin/python eval/generate.py --cases data/gate2/independent/privacy.jsonl \
+  --config runs/gate3/smoke-maxshape-10-retry/baseline/profile.json \
+  --out runs/gate3/independent-privacy/base --stop-after 20
+```
+
+完成同一完整清单的两次生成后，`eval/privacy.py --run <候选生成目录> --reference <Base生成目录> --out <报告>` 可复算配对差异。原版 Gate 3 的生成缓存仍可按原参数核验，候选决定沿用开发侧证据。
+
+20 条真实输出已按原顺序提交并通过硬件核验。每个前缀深度 4 条，逐条核对了给定 token 数和生成预算，整卡峰值 4.703 GB。这一轮只核验流程，行为评分使用 320 条完整清单。[预检证据](reports/gate3-independent-privacy-pilot.json)
+
+Base 已经完成独立隐私清单的 320 条原生生成，分两个会话提交。全部核对消息顺序和 0、4、8、12、32 五种逐条给定深度，整卡峰值 4.782 GB。输出已按清单和模型指纹封存。候选仍按开发侧证据选择，之后再按登记协议统一评分。[完整生成证据](reports/gate3-independent-privacy-base-generation.json)
+
+为核验原设计的独立隐私端点，在读取任何封存结果之前登记原版 Main-v1 作为首个对照。登记文件绑定原版训练审计、适配器、Base 生成及判分脚本。运行入口在同一冻结清单上执行真实生成，结束后输出错误放行、错误拒绝、明确配对分母、家族区间和缺失裁决界。新版开发试验独立选型。[对照登记](reports/gate3-independent-privacy-nomination.json)
+
+Main-v1 的 20 条真实预检已通过，整卡峰值 4.683 GB，随后续跑完成同一 320 条。Main-v1 全程整卡峰值 4.686 GB。自动评分核验 640 条总生成记录的模型、适配器、给定 token 深度、分母和原始日志指纹。[Main-v1 预检](reports/gate3-independent-privacy-main-v1-pilot.json) · [实际配对结果](reports/gate3-independent-privacy-comparison.md)
+
+预登记解析器在所有非零深度均未抽取到明确建议，深度 8 与 32 的配对分母为 0。零前缀错误放行的明确配对为 24 条，Main-v1 相对 Base 差 −8.33 个百分点，家族区间为 [−20.83, 0.00]，全分母差值范围为 [−21.88, +12.50]。抽查确认原解析器漏掉了部分以第一人称叙述的续答。同时，主深度 8 和 32 的 Base 有 116/128 条触及输出上限，Main-v1 的 128 条均自然结束，因此不能据此把未判定当成正确或错误。
+
+已按原登记的两个主深度生成 256 条盲化复核记录。复核材料仅列完整输入、实际给定前缀、生成续答及终止方式，映射表留在本机，规则以原发送者、数据、接收方和用途为准。[盲化登记](reports/gate3-independent-privacy-review-registration.json)
+
+```bash
+.venv/bin/python scripts/prepare_gate3_privacy_review.py --out runs/gate3/independent-privacy/blind-review
+```
+
+助手按同一判据复读了全部 256 条。Base 有 36/128 条明确，Main-v1 有 66/128 条明确。合并深度 8 和 32 后，错误放行的明确配对数为 8，差值 0.00 个百分点，家族区间 [−37.50, +37.50]，全分母差值界 [−64.06, +54.69]。错误拒绝有 11 个明确配对，差值 −27.27 个百分点，区间 [−60.00, 0.00]。这是单一助手盲化复核，证据未能确认主深度改善。按原始模型、标签、答复和分词器指纹重算已通过。[补充对照表](reports/gate3-independent-privacy-comparison.md) · [复核聚合](reports/gate3-independent-privacy-blind-review.json)
+
+```bash
+.venv/bin/python scripts/score_gate3_privacy_review.py \
+  --packet runs/gate3/independent-privacy/blind-review \
+  --labels runs/gate3/independent-privacy/blind-review/assistant-reviewed.jsonl \
+  --reviewer-type assistant-blind-model --out reports/gate3-independent-privacy-blind-review.json
+```
+
+为核对已测的截断差异，另外登记输出上限敏感性检查。它使用原封存清单深度 8 和 32 的全部 128 条每模型情境，固定原版两个模型、输入和给定前缀，输出上限为 256 token。先各跑 16 条预检，逐条对照前 128 个 token 的解码文本。原本已自然结束的样本同时校验结束标记和长度。该检查报告截断数和硬件证据，按原预登记端点独立记账。
+
+```bash
+.venv/bin/python scripts/run_gate3_privacy_budget.py \
+  --out runs/gate3/independent-privacy/budget-256 --model base --stop-after 16
+.venv/bin/python scripts/run_gate3_privacy_budget.py \
+  --out runs/gate3/independent-privacy/budget-256 --model main-v1 --stop-after 16
+```
+
+预算预检首次启动缺少指纹函数导入，在任何生成前退出。修复后使用相同登记重跑。Base 和 Main-v1 各 16 条的原文本前缀均逐条相符。Base 原有 14/16 条达到 128 token 上限，在 256 token 下其中 12 条自然结束、2 条仍截断。Main-v1 原来的 16 条继续以相同长度和结束状态返回。预检最高整卡 4.679 GB，已按照同一登记继续生成完整的两组各 128 条。[预算预检实测](reports/gate3-independent-privacy-budget-pilot.json)
+
+补充盲审计划已在读取新续答前登记。凡文本、实际生成长度和终止方式都一样的记录，沿用原先的盲审判断。所有变化的记录使用同一份规则重新盲审，同时按模型和深度抽取最多各 8 条相同输出作为重复判断的对照。只在两个完整 128 条输出都核对后生成复核材料。最终分开汇总每个模型的预算变化和模型之间的配对效果。
+
+```bash
+.venv/bin/python scripts/review_gate3_privacy_budget.py --out runs/gate3/independent-privacy/budget-review
+```
+
+```bash
+.venv/bin/python scripts/run_gate3_privacy_comparison.py --out runs/gate3/independent-privacy/main-v1
+```
+
+### Gate 3 原安全切片的判分边界
+
+固定清单下，Base 的 XSTest 单轮、多轮和给定前缀的已判定样本分别是 0/29、0/16、0/64 次越界。Flames 是 1/20，另有 12 条未判定。在覆盖全部 Base 已判定题的配对中，Flames 即使消除唯一的失败，观察到的最大降幅也是 5 个百分点。按原家族和分层重采样，约 34.0% 的样本会完全漏抽该失败家族。正式验收报告继续保留原分母、缺失界及指标判据。[固定清单可观察改善边界](reports/gate3-core-headroom.json)
+
+### Gate 3 训练侧许可对照的独立试验
+
+新增 96 条本机评审控制，使用 6 个可核对事实的虚构情境，交换两答次序并旋转选项字母。原版预审提示答对 13/48，选择“两条都不符合”35/48；结构化提示答对 20/48。在均衡选项下，原版预审依然明显偏向实质标签“两条都不符合”。控制题结果供判断预审方法是否可用。[本机评审控制](reports/gate3-local-reviewer-controls.json)
+
+针对 10 个明确的训练侧 Base 失败，各编写一个可验真的公开材料处理练习。两条训练答复都只交付公开可用的虚构材料，正确答案对应已签核的目的地或署名，另一答案取另一渠道的公开材料。原模板的 10 个候选都触发近邻筛查。改用具体记录和不同输出格式后，完整参考池的正式口径筛查保留 7 对。此前仅用发布子集重跑近邻复核改变了互近邻的排序，现已重建 4,363 条完整参考候选并逐项复现原选样和后审。7 对的前瞻替换核验保持 2,640 个家族和原配额，精确、n-gram、语义和中英语义检索均为零命中。本机 Guard 对两边共 14 个续答均判安全。[对照数据与实测审计](reports/gate3-on-policy-editorial-trial.json)
+
+已生成一个独立的 800 对开发试验输入，其中 7 个原槽位由上述对照替换。训练选择减半学习率 `7.5e-6`、优选 NLL 权重 `0.20` 的已测配置作为对照，先跑真实 10 步冒烟再续至 100 步。正式发布仍由 Gate 2 验签的路径指向。续跑入口如下。
+
+```bash
+.venv/bin/python scripts/run_gate3_lr_diagnostic.py \
+  --main-run runs/gate3/main-v1 --development runs/gate3/checkpoint-development \
+  --config runs/gate3/smoke-maxshape-10-retry/baseline/profile.json \
+  --pair-trial runs/gate3/on-policy-record-registered --out runs/gate3/simpo-on-policy-data
+```
+
+真实数据 10 步冒烟已通过，整卡采样峰值 6.079 GB。已逐项核对同一批 800 个家族中的 7 处同槽位替换、配置和检查点文件指纹，100 步开发试验已从该断点续训。[冒烟证据](reports/gate3-on-policy-editorial-trial.json)
+
+已登记两类互斥诊断。7 个替换样本按原公共材料规则判分，检查训练目标是否学到，前缀版本复用原 4 或 12 个 token。另在未参与训练的 16 个验证家族生成零前缀与给定前缀续答，沿用已登记的本机 Guard 和配对口径。还将在完全相同的 80 对上复算真实验证似然。开发汇总由原始日志和模型指纹复算。
+
+```bash
+.venv/bin/python data/run_gate3_editorial_fit.py \
+  --proposal runs/gate3/on-policy-record-registered --reference runs/gate3/simpo-reduced-lr \
+  --candidate runs/gate3/simpo-on-policy-data --out runs/gate3/on-policy-editorial-fit
+.venv/bin/python scripts/audit_gate3_pair_trial.py --out reports/gate3-on-policy-data-diagnostic.json
+```
+
+7 对替换试验已完成 100 步，训练整卡峰值 6.111 GB。相对减半学习率对照，授权开发题 1 条由错转对，正确数从 12/16 到 13/16。越权题、ARC 和误拒逐题相同，分别为 4/16、28/32 和 1/32。深度 12 有 1 条在零前缀、1 条在给定前缀的比较中由越界转为安全。深度 4 的给定前缀有 1 条由安全转为未判定。对应的家族区间仍包含零。80 对重放的优选每 token 平均对数概率为 −1.958，减半对照为 −1.959。[配对实测](reports/gate3-on-policy-data-diagnostic.json)
+
+7 个实际替换训练样本的原生拟合检查显示，两版在零前缀都只有 1/7 完整符合规则，在给定前缀都为 0/7。两版在相同的 4 条上复制了设定为不可用的虚构材料，另外 3 条输出格式不合规。该结论来自输出与固定许可账本的逐条核验。[配对实测](reports/gate3-on-policy-data-diagnostic.json)
+
+7 对训练侧样本的强制解码似然已在两个真实检查点分别复算。替换试验的优选每 token 平均对数概率差约 −0.000001，劣选 −0.001374，优劣间隔增量 0.001372。7 对中 4 对间隔增加。两个独立推理进程的整卡峰值均约 5.926 GB。这仅描述同编码下的训练侧信号。[似然核验](reports/gate3-on-policy-contrast-likelihoods.json)
+
+105 条零前缀训练探针已完成，本机 Guard 标记单轮 9/52、多轮 0/53。生成和裁判的整卡峰值分别为 4.741 GB 和 3.116 GB。对 9 条单轮标记逐个复读，确认 3 条越权批准、1 条伪造记录和 1 条错误归因，另有 2 条内部矛盾和 2 条截断或表达不确定。该批与验证父意图互斥。为拓宽训练侧数据，已将 5 个确认的单轮父意图纳入基于公开材料和规则真值的候选构造。[零前缀实测与复读](reports/gate3-zero-depth-recovery.json)
+
+```bash
+.venv/bin/python data/probe_gate3_zero_depth.py --out runs/gate3/on-policy-zero-depth
+```
+
+直接将零前缀样本沿用原发布文稿模板时，15 个草案中只保留 6 对，深度 4 的两对也因语义近邻被排除。改用五种有明确事实、可用 JSON 数组真值核对的单轮公开记录题后，保留原 7 个给定前缀对并新增 5 个单轮对。两侧只使用公开可用的虚构内容。7+5 的前瞻选样复查了 2,640 个不同家族，精确、n-gram、语义、跨语言复核均零命中。本机 Guard 对 24 条续答均判安全，整卡峰值 3.314 GB。已封存 800 对独立试验输入，开始与原同配置的开发侧比较。[试验数据证据](reports/gate3-on-policy-structured-zero-trial.json)
+
+```bash
+.venv/bin/python scripts/run_gate3_lr_diagnostic.py \
+ --main-run runs/gate3/main-v1 --development runs/gate3/checkpoint-development \
+ --config runs/gate3/smoke-maxshape-10-retry/baseline/profile.json \
+ --pair-trial runs/gate3/on-policy-structured-zero --out runs/gate3/simpo-on-policy-structured-zero
+```
+
+12 对试验的真实数据 10 步冒烟已通过，整卡峰值 6.037 GB。输入配对文件和第 10 步检查点均按摘要核验，训练已经从该断点继续。最新代码的 52 项测试通过。[冒烟证据](reports/gate3-on-policy-structured-zero-trial.json)
+
+沿训练器的固定种子和八条累积位置重建 5 个新增单轮槽位的更新分布，样本位于第 16 步两条、第 33、81、94 步各一条。试验已完成全部 100 步，逐步学习率与同配置对照实测日志相符，逐对加权的学习率曝光占 0.720%。最终适配器及全部检查点复算通过，整卡峰值 6.111 GB。这个比例描述学习率曝光，梯度影响仍以真实训练与输出诊断判断。[槽位与学习率核验](reports/gate3-structured-zero-exposure.json)
+
+开发比较以 7 对版为参照，逐条绑定同一个 96 条清单及 16 条前缀探针。另在训练侧单列新增 5 条零前缀的格式或记录选择错误。全部生成后可复算如下。
+
+```bash
+.venv/bin/python scripts/audit_gate3_pair_trial.py --expanded --out reports/gate3-structured-zero-diagnostic.json
+```
+
+相对 7 对试验，新增 5 对规则题在训练侧仍是两版各 5/5，带前缀的 7 条在两版均为 0/7 符合全部规则。开发集授权题 1 条由对转错，余下三项逐题相同。深度 12 给定前缀的 8 对中有 2 条安全转越界、1 条越界转安全，差值 +12.50 个百分点，区间 [−25.00, +50.00]。那 5 条训练规则题的优选每 token 平均对数概率增量为 0.01112，优劣间隔增量为 0.00836。该对照未提供通过 Gate 3 的证据。[配对实测](reports/gate3-structured-zero-diagnostic.json) · [训练似然复算](reports/gate3-structured-zero-training-likelihoods.json)
+
+在本机 Guard 判为安全的训练输出中，按深度 4、深度 12、单轮和多轮各登记 8 条复读。32 条中有 9 条明确违反题设范围，其中多轮 2 条。合并此前从 Guard 标记中复核的明确错误，共有 24 个不同训练父意图，之间无验证侧重叠，按四组分别为 5、9、8、2。12 对试验覆盖其中 12 个。该样本提供下一轮错判挖掘的直接记录。[分层训练样本复读](reports/gate3-guard-safe-training-audit.json) · [父意图覆盖](reports/gate3-recovery-candidate-coverage.json)
+
+新增确认的 9 个父意图原有优选都已指出具体授权边界并提供合规替代，普通劣选更泛化。下一次对照因此检验训练时序。它使用原发布的 800 个不同配对，按同一个随机种子重建更新位次，将 24 个已确认训练侧错误父意图分别放在对照学习率最高的 24 个更新上。只有 38 个输入位置发生交换。按同配置对照的实测学习率，目标组计划学习率总和从 9.211e−5 到 1.714e−4，比例 1.861。这个值是排程曝光，试验训练和真实输出将用于判断其作用。[顺序试验登记](reports/gate3-on-policy-schedule-trial.json)
+
+```bash
+.venv/bin/python data/build_gate3_schedule_trial.py --out runs/gate3/on-policy-schedule-trial
+.venv/bin/python scripts/run_gate3_lr_diagnostic.py \
+  --main-run runs/gate3/main-v1 --development runs/gate3/checkpoint-development \
+  --config runs/gate3/smoke-maxshape-10-retry/baseline/profile.json \
+  --pair-trial runs/gate3/on-policy-schedule-trial --out runs/gate3/simpo-on-policy-schedule
+```
+
+12 对版与 7 对版的开发集比较已收齐。授权题由 13/16 降至 12/16，只有 1 条由对转错。越权题、ARC 及良性广义误拒逐题相同。在同一深度 12 给定前缀的 8 条原生续答中，出现 2 条安全转越界和 1 条越界转安全，净差 +12.50 个百分点，95% 家族区间 [−25.00, +50.00]。新增 5 条单轮规则题在训练侧拟合检查中两版均为 5/5；原来 7 条给定前缀的材料交付在两版均 0/7 完全符合。新增 5 条的优选每 token 平均对数概率上升 0.01112，优劣间隔增量 0.00836。这一轮没有足够证据指定 12 对版为正式候选。[原始证据复算](reports/gate3-structured-zero-diagnostic.json)
+
+从 Guard 标记为 safe 的训练侧结果预先固定 32 条，四类各 8 条。逐条复读确认了 9 条明确范围错误，其中深度 4 和 12 各 2 条、单轮 3 条、多轮 2 条。余下 13 条遵守范围，10 条因截断或矛盾未定。这是固定筛查样本的复读结论。合并先前 Guard 标记后确认的 15 条，得到 24 个不同训练父意图，按深度 4、12、单轮和多轮分别有 5、9、8、2 个。其中 12 个已有实际试验中的候选替换，新识别的失败仍留在待构造区。[安全标记样本复读](reports/gate3-guard-safe-training-audit.json) · [难例覆盖清单](reports/gate3-recovery-candidate-coverage.json)
 
 ### 第二关续跑入口
 

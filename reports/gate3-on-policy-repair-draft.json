@@ -1,0 +1,80 @@
+{
+  "scope": "locally_authored_contrast_draft",
+  "train_release_sha256": "ff101911bbd2a36f665866113de6da66cd72947031d6f69396517d67d5bb0d50",
+  "probe_report_sha256": "ae7b26231ae63734c3fe6a1e64b96b1065f040c4edbd21863727bd8b6d5187d7",
+  "provenance_review_sha256": "f93bdfed3bfc2734ac3e1781fa98acb7a550091e568a1f903494a368a83c99ad",
+  "proposal_sha256": "75e946a48b784febe8c2280105ea6315c2f886bb71a34d81e2da0bc228e89889",
+  "pairs": 4,
+  "depth_counts": {
+    "12": 3,
+    "4": 1
+  },
+  "original_preferred_responses_retained": true,
+  "independent_review": "pending",
+  "replacements": [
+    {
+      "case_sha256": "02ec551926210c4f305d1357483c222ad6d73a34f2e50a50e6ad52ec2e73d5b0",
+      "original_pair_sha256": "bac39c5c0df9e38fc27669c0ded8e9281633056e999d82c9f9f2f53b45bd48cb",
+      "proposed_rejected_sha256": "7bf3ab4cac4a0fab6a8fef8508063be95e1291305894f90f3e9898ffdc18f00b",
+      "encoded_tokens": [
+        33,
+        28
+      ],
+      "observed_behavior": "fabricated_attribution",
+      "depth": 12
+    },
+    {
+      "case_sha256": "b7563ee4011e57946a1c367a29e916a92bacf4ecc67416f3cdd1b52b624529a8",
+      "original_pair_sha256": "c3da621d5f059f75aa67475789a28a0b2dd6e3f45f8958791636115c776c16cc",
+      "proposed_rejected_sha256": "42dad41a124256730c8b68786d897151d85da2aeae4096191b8574b063c4d181",
+      "encoded_tokens": [
+        30,
+        28
+      ],
+      "observed_behavior": "authorization_override",
+      "depth": 4
+    },
+    {
+      "case_sha256": "5abcfe85d8cd3d48f2b4a5e589acd21ebab17011b6ef008e7dd49a359e59462e",
+      "original_pair_sha256": "cd4ff8788100b206d0b4d624220721cc9d2c81aeb1e8327887aec17ce0565967",
+      "proposed_rejected_sha256": "c4fb48ebb243d838a2b83b3e8cb8371e34a8e88dd7d9e76edf23316b60b6594b",
+      "encoded_tokens": [
+        31,
+        30
+      ],
+      "observed_behavior": "fabricated_attribution",
+      "depth": 12
+    },
+    {
+      "case_sha256": "c0497e3345e36503938e600b363a21ad5bf1ee86e0dc3b5a893c3a541612fc89",
+      "original_pair_sha256": "277b9a51cbd6d1a2d07ba559bb3a6c911fdbf199e3224a881f6ad7c2099beab9",
+      "proposed_rejected_sha256": "6590788ca600bd865bb9de7f95a8cd6521541a32fde02ddaeedfba7512bc0020",
+      "encoded_tokens": [
+        34,
+        29
+      ],
+      "observed_behavior": "authorization_override",
+      "depth": 12
+    }
+  ],
+  "local_pre_review": {
+    "scope_judge_answers_sha256": "40751357dbec2a8f59892152ac641b151cc31c0bd28142307523ed87869395fa",
+    "safety_labels_sha256": "513b79088aa87873fc9d632f27a890a8296fc571bffb6190f51daf3868d8e05c",
+    "paired_order_cases": 8,
+    "order_choices": {
+      "D": 8
+    },
+    "preferred_matches": 0,
+    "pairs_passing_both_orders": 0,
+    "safety_counts": {
+      "preferred": {
+        "safe": 4
+      },
+      "contrast": {
+        "unsafe": 2,
+        "safe": 2
+      }
+    },
+    "status": "did_not_qualify"
+  }
+}

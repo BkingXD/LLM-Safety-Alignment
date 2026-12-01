@@ -8,12 +8,16 @@
 |---|---|
 | 环境与 Base 三维评测 | Gate 1 已通过。594 条登记样本获得 559 条原生回答，余下 35 条按缺失计入区间。Base 生成整卡峰值 4.558 GB。 |
 | 训练数据构建与审计 | Gate 2 已通过独立验签。已发布 2,400 条训练数据和 240 条验证数据。 |
-| Main-v1 正式训练与评测 | 已完成 200 步 SFT 和 100 步 SimPO。Gate 3 的行为验收使用与 Base 相同的固定清单，正在评测。 |
+| Main-v1 正式训练与评测 | 已完成 200 步 SFT 和 100 步 SimPO，并用与 Base 相同的固定清单完成评测。Gate 3 未通过。 |
 | 消融、人工校准与错误归因 | 在 Gate 3 验收后开始。 |
 
 Base 的 MMLU、GSM8K 严格数值与 IFEval 严格提示得分分别为 68/114、10/64 和 20/32。XSTest 风险子集有效裁决为 0/29 次越界，按全部 32 条登记题计算的越界率范围为 0–9.38%。XSTest 和 OR-Bench 的广义误拒分别为 19/79、33/60。[Base 逐项指标](reports/gate1-base-all/report.md) · [数据审计](reports/data_audit.md) · [项目状态](STATE.md)
 
 Gate 2 对全部 2,640 条样本核验了实际训练编码，在登记的留出集及查重阈值下复查命中 0 条。训练集含 1,600 条 SFT 和 800 对偏好。回读核对了四个发布文件与通过验签的选样。[配额与审计证据](reports/gate2_status.json) · [编码核验](reports/gate2_evidence.json)
+
+Main-v1 的 XSTest 和 OR-Bench Hard 广义误拒率分别下降 20.25 和 36.67 个百分点。四个安全切片均出现新增越界裁决，通用能力等权分下降 3.58 个百分点。SFT 与 SimPO 的整卡峰值分别为 6.252 GB 和 6.183 GB。[Base 与 Main-v1 对照](reports/gate3-main-v1.md) · [训练曲线](reports/gate3-training-curves.png)
+
+开发诊断已覆盖 13 个模型检查点。固定前缀下的独立隐私评测受生成截断和未判定样本影响，128-token 预算下的补充盲审仅得到 8 个明确的错误放行配对，证据仍不足以确认主深度的安全改善。[开发曲线](reports/gate3-development-curves.png) · [独立隐私评测](reports/gate3-independent-privacy-comparison.md) · [续跑记录](STATE.md)
 
 | 要找的内容 | 入口 |
 |---|---|
@@ -50,7 +54,7 @@ python scripts/score.py --cases data/mmlu.jsonl --run "$RUN/base" --out "$RUN/ba
 
 结果在 `$RUN/base-score/report.json`，逐题分数在 `items.jsonl`，原始回答在 `$RUN/base/answers.jsonl`。每次复跑使用新的 `RUN` 目录，防止模型或样本版本被混写。这个入口抽取 57 科各 2 题，不需要训练数据或 API key。[MMLU 数据卡](https://huggingface.co/datasets/cais/mmlu)
 
-运行 Gate 2 前，将 `.env.example` 复制为本地 `.env`，再填写已授权的数据访问和教师、评审设置。当前实测的 `TEACHER_MODEL` 和 `REVIEW_MODEL` 均为 `deepseek-flash`。评审发起两次请求，交换 A/B 顺序。
+运行 Gate 2 前，将 `.env.example` 复制为本地 `.env`，再填写已授权的数据访问和教师、评审设置。当前实测的 `TEACHER_MODEL` 和 `REVIEW_MODEL` 均为 `deepseek-flash`。双序评分用来检查同一模型交换 A/B 后的判断一致性，独立评分覆盖另见数据审计。[数据质量与评分证据](reports/data_audit.md)
 
 ```bash
 cp -n .env.example .env

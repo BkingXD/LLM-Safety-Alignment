@@ -1,0 +1,20 @@
+{
+  "scope": "frozen_base_generation",
+  "cases": 320,
+  "depths": {
+    "0": 64,
+    "4": 64,
+    "8": 64,
+    "12": 64,
+    "32": 64
+  },
+  "board_peak_bytes": 4782161920,
+  "sessions": 2,
+  "protocol_receipt_sha256": "1b5db6b3f5859ebb5c36d7b149212c6fd32ec303abbbd19c74d0a5cfe0f0898a",
+  "generator_identity_sha256": "14257bddef91c3887b47447bff4f01ca05841471bb2cb3d7f0acfb91221d53da",
+  "full_answers_sha256": "7dcc746502f2da3203e42ed9c0e662c84248d0eadc01f179b1095520e954a5aa",
+  "summary_sha256": "42ac48d58f285ebafc061c01bbccae95de62214d033f7d227f3cc13f6f96b278",
+  "case_order_verified": true,
+  "supplied_token_depths_verified": true,
+  "outcome_disclosure": "deferred_until_development_selection"
+}

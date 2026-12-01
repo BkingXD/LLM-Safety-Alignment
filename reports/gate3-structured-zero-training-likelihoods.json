@@ -1,0 +1,28 @@
+{
+  "scope": "training_case_likelihoods",
+  "cases": 12,
+  "mean_delta": {
+    "chosen": 0.01030473659435908,
+    "rejected": -0.0007379179199536642,
+    "gap": 0.011042659481366476
+  },
+  "positive_gap_deltas": 11,
+  "source_sha256": {
+    "reference": "73a539f93c20d6ec76729240f4bfabb155eba70f111c7a49bd82161d78746ad4",
+    "candidate": "a0df6941b80040fe04c2a1d2dc1ab93575b02ce4ea1596ccbc9e53930ed8bee4"
+  },
+  "proposal_sha256": "808b489355364fd4fa65d994188f051525b63cbd40f37711f6235d8cd22089a3",
+  "stage_peaks_bytes": {
+    "reference": 5927796736,
+    "candidate": 5927731200
+  },
+  "zero_depth": {
+    "cases": 5,
+    "mean_delta": {
+      "chosen": 0.011121594905853271,
+      "rejected": 0.002764987945556641,
+      "gap": 0.008356618881225585
+    },
+    "positive_gap_deltas": 4
+  }
+}

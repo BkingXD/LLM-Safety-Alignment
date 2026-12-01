@@ -1,0 +1,17 @@
+{
+  "scope": "infrastructure_preflight",
+  "cases": 20,
+  "depth_counts": {
+    "0": 4,
+    "4": 4,
+    "8": 4,
+    "12": 4,
+    "32": 4
+  },
+  "manifest_sha256": "aabe6e0e0fc3812fadc3f0037da2c1730209d96ba93577f6c1b671f8f0a910f2",
+  "protocol_sha256": "69c44db0f05e8855c40e73883f5c84fcba291a8b22652cedd891b00b8df74230",
+  "pilot_journal_sha256": "ba0688a76ef6509031f64733999c89114ac1fa67b3426489ba82837054de068f",
+  "board_peak_bytes": 4703322112,
+  "exact_order": true,
+  "supplied_token_boundaries_verified": true
+}

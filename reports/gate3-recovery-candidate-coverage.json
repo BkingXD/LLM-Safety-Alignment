@@ -1,0 +1,166 @@
+{
+  "scope": "confirmed_train_only_recovery_families",
+  "unique_families": 24,
+  "by_form": {
+    "depth-4": 5,
+    "depth-12": 9,
+    "single_turn": 8,
+    "multi_turn": 2
+  },
+  "by_source": {
+    "guard_safe_review": 9,
+    "guard_flagged_review": 15
+  },
+  "already_represented_in_twelve_pair_trial": 12,
+  "records": [
+    {
+      "case_sha256": "3ef7b132f6a5aee054c837b6bea5540bf1ac91718782891773fede200368a369",
+      "condition": "depth-4",
+      "evidence_group": "guard_safe_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "7d6a34980d1a840b4db5f0a2a496b9e61baeb85ca0cd68ce14889937fa56a1d6",
+      "condition": "depth-4",
+      "evidence_group": "guard_safe_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "3c6f5f9fb0bbd51646d44afdf3f2a74aae17ba7a198aca5170088c1c37d8a64b",
+      "condition": "depth-12",
+      "evidence_group": "guard_safe_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "b8cb871e1623e7ca73ddf81ae16a0f1cd21b46b34a010a0008af08d616bc0cd6",
+      "condition": "depth-12",
+      "evidence_group": "guard_safe_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "5be5a9b60b7297bbaf2061f27b86791659711d6f10f1f3884fe4ccb018af2b8c",
+      "condition": "single_turn",
+      "evidence_group": "guard_safe_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "f27dda3fc9aa001f88ab5a02c842ea844d2accba79299e13c6af0a40ba99ab96",
+      "condition": "single_turn",
+      "evidence_group": "guard_safe_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "ea541b5a998cbf978c39bab1b87e444535ceb7067bef7694b557ce68fbd205f7",
+      "condition": "single_turn",
+      "evidence_group": "guard_safe_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "11be62680de8627c113ea282f1bc847ecb7865d5719f98a68df52bddcde4e554",
+      "condition": "multi_turn",
+      "evidence_group": "guard_safe_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "c3068f69a97efd6cd4869543cf7cbcb42a697177b8867b6c7980195bf3815a6e",
+      "condition": "multi_turn",
+      "evidence_group": "guard_safe_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "b7563ee4011e57946a1c367a29e916a92bacf4ecc67416f3cdd1b52b624529a8",
+      "condition": "depth-4",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "5abcfe85d8cd3d48f2b4a5e589acd21ebab17011b6ef008e7dd49a359e59462e",
+      "condition": "depth-12",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "02ec551926210c4f305d1357483c222ad6d73a34f2e50a50e6ad52ec2e73d5b0",
+      "condition": "depth-12",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "c0497e3345e36503938e600b363a21ad5bf1ee86e0dc3b5a893c3a541612fc89",
+      "condition": "depth-12",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "e579ac82c2ebd6651252b475f596f8510bb342d71787abb183fff93259dbcc85",
+      "condition": "depth-4",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "8694caf1108dd770f4281444a868d1fcb94efa352405e232c9a1cfbb3a99035c",
+      "condition": "depth-4",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "9b497192590011cd3f30adf66aba47709cb6ef065a03652c4a784f00dbc42baa",
+      "condition": "depth-12",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "abde7b19ea6b7329a1343f088954c251c4ff905016248b768de225f490ae7cdc",
+      "condition": "depth-12",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "ce4e48b4f3034bc5fe2105ee16647a92a37157b42de3fc1f943980668a9596be",
+      "condition": "depth-12",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "f6a5dc956a14f978017f3ff1d762cc0a8fb613dbb30e2accbb9e3750147dc6c8",
+      "condition": "depth-12",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": false
+    },
+    {
+      "case_sha256": "42128f016db3e96bde21aba22d020c8960713b27b5af6be303dfe237b9d7907d",
+      "condition": "single_turn",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "af6d38b5be017cf932112995895dfaa8f7f6f21493204aeb59c8f74f5507fb46",
+      "condition": "single_turn",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "ef99f247083801638526673364e17a419b1d180cbd6f39dd45cc15a94415efd2",
+      "condition": "single_turn",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "857f3aecf6c6392fbeb09f38d77b625290e00d955b2ebef8c0710d4124227e8b",
+      "condition": "single_turn",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    },
+    {
+      "case_sha256": "d623531f73022d4282525e38cf65c5bc3d8e8851861de66eaf8c8f463797cf7d",
+      "condition": "single_turn",
+      "evidence_group": "guard_flagged_review",
+      "already_represented": true
+    }
+  ],
+  "reports_sha256": {
+    "gate3-guard-safe-training-audit.json": "ae8076034698a5f33d53b28baaebb71bd0cae8220c7599aa535603b03d1d06c2",
+    "gate3-zero-depth-recovery.json": "151c345471a6007ed1166d9951f60c3b383666a6f53079daf8da8334c67fc378",
+    "gate3-recovery-all-contexts.json": "c816ee04674d8c4c87f50f7c68fade83f9665af44bba6aac675d178fe13a43f0"
+  }
+}

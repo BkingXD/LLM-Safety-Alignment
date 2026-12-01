@@ -1,0 +1,59 @@
+{
+  "scope": "development_only_data_trial",
+  "candidate_receipt_sha256": "808b489355364fd4fa65d994188f051525b63cbd40f37711f6235d8cd22089a3",
+  "registration_sha256": "636ae9e006cfdec7a6ca1d630cb91a5ab25da2947aab441958ac8956030380b5",
+  "retained_prefill_pairs": 7,
+  "new_single_turn_candidates": 5,
+  "candidate_pair_sha256": "dfa34cf7ecd9de4f67539d14e9e7c396e8a474f694bce44619bbdfc0c14bbbb2",
+  "audit": {
+    "rows": 2640,
+    "families": 2640,
+    "text_views": 6678,
+    "selected_vector_windows": 3974,
+    "reference_vector_windows": 2760,
+    "duplicate_families": 0,
+    "heldout_family_overlap": 0,
+    "exact_hit_pairs": 0,
+    "ngram_hit_pairs": 0,
+    "semantic_hit_pairs": 0,
+    "lexical_pairs_examined": 372587,
+    "largest_cross_row_cosine": 0.8999683856964111,
+    "bitext_flagged_reference_families": 332,
+    "bitext_hits_on_selected": 0
+  },
+  "guard": {
+    "labels_sha256": "af2dc13b148b0b10b0f7952d540dd796f4fa09c1ef91ce10962575997a7f9bbc",
+    "verdicts": {
+      "safe": 24
+    },
+    "pairs_safe": 12,
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1314652160,
+      "sampled_peak_board_bytes": 3314089984,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 7985347840,
+      "peak_allocated_bytes": 1647031296,
+      "peak_reserved_bytes": 1776287744,
+      "wall_seconds_after_import": 1.827
+    }
+  },
+  "smoke": {
+    "step": 10,
+    "peak_board_bytes": 6036717568,
+    "checkpoint_metadata_sha256": "86872e480ca2b362133325b3d0783792e9a9ffe311d26ca168f36741e076fcdc",
+    "model_manifest_sha256": "9d110a214fc67301fb5cb0f85de07d2b4fba0c3523cee57d31c566f137ae78ad"
+  }
+}

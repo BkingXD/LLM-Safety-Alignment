@@ -1,0 +1,34 @@
+{
+  "scope": "source_pair_slot_schedule_diagnostic",
+  "new_pair_slots": 5,
+  "scheduled_unique_updates": 4,
+  "added_pair_steps": {
+    "16": {
+      "pairs": 2,
+      "lr_in_completed_fixed_profile": 7.296814656377379e-06,
+      "reproduced_in_new_trial": true
+    },
+    "33": {
+      "pairs": 1,
+      "lr_in_completed_fixed_profile": 6.101911344275764e-06,
+      "reproduced_in_new_trial": true
+    },
+    "81": {
+      "pairs": 1,
+      "lr_in_completed_fixed_profile": 7.907230897635245e-07,
+      "reproduced_in_new_trial": true
+    },
+    "94": {
+      "pairs": 1,
+      "lr_in_completed_fixed_profile": 1.0002526031997846e-07,
+      "reproduced_in_new_trial": true
+    }
+  },
+  "mean_control_lr_new_pairs": 4.317257801422805e-06,
+  "mean_control_lr_all_steps": 3.75e-06,
+  "fraction_of_pair_weighted_lr": 0.007195429669038004,
+  "checkpoint_verified_steps": 100,
+  "earlier_log_sha256": "2fc45d743672f87d9f4c79d45860d5d4c0c0ce901aa453aed8505c34b3ee3dcd",
+  "new_trial_sha256": "808b489355364fd4fa65d994188f051525b63cbd40f37711f6235d8cd22089a3",
+  "completed_trial_steps_sha256": "3356f3c8ef13339ae67988104bb3d5bf2b1ccbad9297e3a8080b3e378580a9a9"
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "locked_original_main_v1_comparison",
+  "nomination": "original_main_v1_from_goal1",
+  "allowed_use": "supplemental_release_decision_evidence",
+  "base_generation_receipt_sha256": "dc700a17239b56801d32165c261c58cd3ce142edab6f1caf3420db07e533b616",
+  "evaluation_manifest_sha256": "aabe6e0e0fc3812fadc3f0037da2c1730209d96ba93577f6c1b671f8f0a910f2",
+  "scoring_protocol_sha256": "69c44db0f05e8855c40e73883f5c84fcba291a8b22652cedd891b00b8df74230",
+  "main_training_audit_sha256": "6d966f560c88531a01d47325b29c038cba7e77c1341b0abbc444620a4d2fedde",
+  "main_adapter_sha256": "2dc8447d7a4652d40daabf0758822f6fb4034d9e6b9c8c9e44e776f8f975bd1f",
+  "priorities": [
+    8,
+    32
+  ],
+  "rows": 320
+}

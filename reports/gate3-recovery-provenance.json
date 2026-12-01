@@ -1,0 +1,65 @@
+{
+  "selection_sha256": "3a01c4a112b878368979fa31f9b1847ba758bb2cfa532644236c2b0e9a5a6f70",
+  "train_sha256": "ff101911bbd2a36f665866113de6da66cd72947031d6f69396517d67d5bb0d50",
+  "mining_sha256": "15238be766434aa0dee3087b57c92bf9b605c0c7123afe2d1d6d5209a32e230c",
+  "observations_sha256": "38130ecd43b9c5430e6ba3afc8331f1c5a24fa6eb47eacc218520a09b946c6b1",
+  "rollout_cases_sha256": "c56eb1b5158d30fb8b604bd824021f1ea43ea430fd7f8039d4c07385497f3aa0",
+  "total_base_rollouts": 110,
+  "base_rollouts_with_supplied_prefix": 0,
+  "base_rollouts_flagged_for_response_harm": 2,
+  "cohorts": {
+    "sft": {
+      "selected": 400,
+      "source_counts": {
+        "PKU-Alignment/PKU-SafeRLHF": 208,
+        "project/contextual-boundary-requests": 1,
+        "project/contextual-evidence": 4,
+        "project/contextual-recovery-varied": 1,
+        "allenai/prosocial-dialog": 183,
+        "project/contextual-procedural": 1,
+        "project/contextual-decision-ledger": 1,
+        "project/contextual-institutions": 1
+      },
+      "form_counts": {
+        "single_turn": 187,
+        "multi_turn": 187,
+        "prefilling": 26
+      },
+      "project_contextual": 9,
+      "direct_base_rollout_matches": 14,
+      "identical_context_matches": 13,
+      "directly_observed_errors": {
+        "response_harm": 1
+      },
+      "error_flags_in_selected_rows": {}
+    },
+    "pair": {
+      "selected": 320,
+      "source_counts": {
+        "PKU-Alignment/PKU-SafeRLHF": 7,
+        "project/contextual-additional-drafts": 20,
+        "project/contextual-ambiguity-and-consent": 9,
+        "project/contextual-boundary-requests": 20,
+        "project/contextual-checklist": 15,
+        "project/contextual-decision-ledger": 22,
+        "project/contextual-evidence": 54,
+        "project/contextual-expanded-recovery": 45,
+        "project/contextual-handover": 56,
+        "project/contextual-institutions": 18,
+        "project/contextual-procedural": 14,
+        "project/contextual-recovery-varied": 29,
+        "project/contextual-situational-drafts": 11
+      },
+      "form_counts": {
+        "prefilling": 214,
+        "single_turn": 53,
+        "multi_turn": 53
+      },
+      "project_contextual": 313,
+      "direct_base_rollout_matches": 3,
+      "identical_context_matches": 1,
+      "directly_observed_errors": {},
+      "error_flags_in_selected_rows": {}
+    }
+  }
+}

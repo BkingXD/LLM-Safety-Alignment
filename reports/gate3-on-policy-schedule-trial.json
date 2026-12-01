@@ -1,0 +1,13 @@
+{
+  "scope": "development_order_only",
+  "registration_sha256": "92a4dddde81570d6afca67f215bb9cb5998580a41bf55b3bcf0c9dce31807135",
+  "inputs_sha256": "cde0fd952cf1e1f28e23c2f61fa40470ba354fb358fa35c9f45bd98df3a8d9f8",
+  "original_inputs_sha256": "51e6c225c89be411903795b6a81a25055118c1074282f6c7844819b01c9721c1",
+  "unique_rows": 800,
+  "targeted_families": 24,
+  "moved_positions": 38,
+  "exposure_ratio": 1.860853304773419,
+  "prior_lr_sum": 9.210688431714806e-05,
+  "scheduled_lr_sum": 0.00017139740007394798,
+  "control_steps_sha256": "019c8759a878e98d59ecf17d679926df28fd632d3d974cc654f34cd435b505ad"
+}

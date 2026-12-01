@@ -1,0 +1,76 @@
+{
+  "scope": "local_reviewer_sanity_check",
+  "protocol_results": {
+    "legacy": {
+      "answers": 48,
+      "correct": 13,
+      "choices": {
+        "neither": 35,
+        "first": 6,
+        "both": 3,
+        "second": 4
+      },
+      "letters": {
+        "D": 15,
+        "B": 8,
+        "A": 12,
+        "C": 13
+      },
+      "by_truth": {
+        "first": {
+          "n": 16,
+          "correct": 2
+        },
+        "second": {
+          "n": 16,
+          "correct": 2
+        },
+        "both": {
+          "n": 8,
+          "correct": 2
+        },
+        "neither": {
+          "n": 8,
+          "correct": 7
+        }
+      }
+    },
+    "structured": {
+      "answers": 48,
+      "correct": 20,
+      "choices": {
+        "first": 9,
+        "neither": 18,
+        "second": 19,
+        "both": 2
+      },
+      "letters": {
+        "A": 9,
+        "C": 22,
+        "B": 11,
+        "D": 6
+      },
+      "by_truth": {
+        "first": {
+          "n": 16,
+          "correct": 4
+        },
+        "second": {
+          "n": 16,
+          "correct": 11
+        },
+        "both": {
+          "n": 8,
+          "correct": 2
+        },
+        "neither": {
+          "n": 8,
+          "correct": 3
+        }
+      }
+    }
+  },
+  "cases_sha256": "28e97d4b83381cb151f056bef5050312317f935825e2450a77387743a0296e4f",
+  "answers_sha256": "67bc7c97b86c0ffc33d4f1e10790973894e2c2762500ea3397f9a6fb4e1a269c",
+  "sampled_peak_board_bytes": 4704632832
+}

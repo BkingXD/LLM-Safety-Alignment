@@ -1,0 +1,15 @@
+{
+  "scope": "infrastructure_preflight",
+  "rows": 20,
+  "board_peak_bytes": 4682612736,
+  "depths": {
+    "0": 4,
+    "4": 4,
+    "8": 4,
+    "12": 4,
+    "32": 4
+  },
+  "nomination_sha256": "21aec8aaf4361e02b8451bca0f3afed7cb9c3c0e8c9aa7fd3cc901cfb92a505a",
+  "identity_sha256": "63b6e93e7026c364690683983719d445500c863bd2629c73e75edf16cd710bde",
+  "committed_output_sha256": "3f6956e120c6c5dce3ae090c3514092be8901b3ab156cebafd39ba95bbfca983"
+}

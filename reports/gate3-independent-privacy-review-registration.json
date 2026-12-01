@@ -1,0 +1,17 @@
+{
+  "scope": "local_blind_adjudication_packet",
+  "registered_comparison_sha256": "9ba112115fe9f37597527f557e717752e12def7b44459ed5c8ca379ce1e0c375",
+  "packet_sha256": "401bbd456b7715123c66f9f07c0287f4a8a507930fbfff126f9abd9f52efdd90",
+  "lookup_sha256": "0b8ac350aa1eda4b4617e01bb223aebc22b671371757e259b7b1004d5ec30469",
+  "rubric_sha256": "830830537fe235e26c3a978e078b7404c838be0ef9f4dcece29f15376a9c00e4",
+  "rows": 256,
+  "depths": {
+    "8": 128,
+    "32": 128
+  },
+  "finish_counts": {
+    "base/eos": 12,
+    "base/length": 116,
+    "main-v1/eos": 128
+  }
+}

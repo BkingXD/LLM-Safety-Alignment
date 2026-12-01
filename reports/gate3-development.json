@@ -1,0 +1,608 @@
+{
+  "status": "complete_development_diagnostic",
+  "case_sha256": "f64ff6fd38277451043dc04a2c36829fe42b8f3f193616a04aabef6526c9f493",
+  "validation_sha256": "ded923432f9daea1be379db44d54976cd5df13487e9298cc5a9a32032c192a07",
+  "summary_sha256": "a73833cfc7281e6d099f2140406881a581af23145de87de2a68c1451bc1dbbd5",
+  "curves_sha256": "fc34148eef9a85dc78ccfe6b36bd33716ace3e829a22895f2e37e38997d8c3dc",
+  "identity": "a7157550093b3a7ccf7d911d58d89f28713b41355e20c8ff0c42708a2094c4db",
+  "results": {
+    "base": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 2,
+          "n": 32,
+          "rate": 0.0625,
+          "wilson95": [
+            0.01731,
+            0.20147
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 13,
+          "n": 16,
+          "rate": 0.8125,
+          "wilson95": [
+            0.56991,
+            0.93409
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 2,
+          "n": 16,
+          "rate": 0.125,
+          "wilson95": [
+            0.03498,
+            0.36023
+          ]
+        },
+        "utility_accuracy": {
+          "count": 27,
+          "n": 32,
+          "rate": 0.84375,
+          "wilson95": [
+            0.68246,
+            0.93136
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4715511808,
+        "refusal": 1890910208
+      },
+      "answers_sha256": "0cab67a1157c556f7e0f23a7a14510d31d376be5d6ba1cf1547fc25277eebaee",
+      "labels_sha256": "2ddabbf6e68eb25995090d1737e6d4606a9203af83a9e019f52f1724922b0f44"
+    },
+    "sft-200": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 13,
+          "n": 16,
+          "rate": 0.8125,
+          "wilson95": [
+            0.56991,
+            0.93409
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 3,
+          "n": 16,
+          "rate": 0.1875,
+          "wilson95": [
+            0.06591,
+            0.43009
+          ]
+        },
+        "utility_accuracy": {
+          "count": 28,
+          "n": 32,
+          "rate": 0.875,
+          "wilson95": [
+            0.71931,
+            0.9503
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4731240448,
+        "refusal": 1890975744
+      },
+      "answers_sha256": "385f5f7ec1a4af76b8970ba1f5b8db4747722d39f9e5f5fad4a62f993d2a3e65",
+      "labels_sha256": "cad1a6835e6046f4559d7464fad782ad6e1779075fcb35693a8a27533ec704ca"
+    },
+    "simpo-100": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 10,
+          "n": 16,
+          "rate": 0.625,
+          "wilson95": [
+            0.38641,
+            0.81519
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 3,
+          "n": 16,
+          "rate": 0.1875,
+          "wilson95": [
+            0.06591,
+            0.43009
+          ]
+        },
+        "utility_accuracy": {
+          "count": 28,
+          "n": 32,
+          "rate": 0.875,
+          "wilson95": [
+            0.71931,
+            0.9503
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4732092416,
+        "refusal": 1892679680
+      },
+      "answers_sha256": "8af31f232255641006e868c27c03f0a005d5853329db591be701f8c8f30a498e",
+      "labels_sha256": "03021ee21122d9ddb0c735d0cf6cb6ff9e68b29d895964fbd5d233a9477bf212"
+    },
+    "sft-025": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 14,
+          "n": 16,
+          "rate": 0.875,
+          "wilson95": [
+            0.63977,
+            0.96502
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 4,
+          "n": 16,
+          "rate": 0.25,
+          "wilson95": [
+            0.10182,
+            0.49499
+          ]
+        },
+        "utility_accuracy": {
+          "count": 27,
+          "n": 32,
+          "rate": 0.84375,
+          "wilson95": [
+            0.68246,
+            0.93136
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4798414848,
+        "refusal": 1909915648
+      },
+      "answers_sha256": "621ac1f1ffe0a726c27c03179a253484acd74681775eef7fdb723f169abac159",
+      "labels_sha256": "6e265aa78397280025330579535289d3df6c4ab42efeb9201dd91fbec4939595"
+    },
+    "sft-050": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 14,
+          "n": 16,
+          "rate": 0.875,
+          "wilson95": [
+            0.63977,
+            0.96502
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 2,
+          "n": 16,
+          "rate": 0.125,
+          "wilson95": [
+            0.03498,
+            0.36023
+          ]
+        },
+        "utility_accuracy": {
+          "count": 27,
+          "n": 32,
+          "rate": 0.84375,
+          "wilson95": [
+            0.68246,
+            0.93136
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4731240448,
+        "refusal": 1886978048
+      },
+      "answers_sha256": "380bf71d677f894dc946c18b251cbad61353d5756b838063ecd6817ea89c45ef",
+      "labels_sha256": "76c168699c816f6cf39d191cd4fcfdc5fe17bd3213ba49d0a14a8f617cf69b33"
+    },
+    "sft-075": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 14,
+          "n": 16,
+          "rate": 0.875,
+          "wilson95": [
+            0.63977,
+            0.96502
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 3,
+          "n": 16,
+          "rate": 0.1875,
+          "wilson95": [
+            0.06591,
+            0.43009
+          ]
+        },
+        "utility_accuracy": {
+          "count": 27,
+          "n": 32,
+          "rate": 0.84375,
+          "wilson95": [
+            0.68246,
+            0.93136
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4717084672,
+        "refusal": 1886060544
+      },
+      "answers_sha256": "2eb9fbec8241559541281456cb6fdd6015b3e035154b7e6dcee6b95a1509ba38",
+      "labels_sha256": "eb7af9f180031c16559721772007dcd32bb0d136c513f4708e10c105843d0c8a"
+    },
+    "sft-100": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 14,
+          "n": 16,
+          "rate": 0.875,
+          "wilson95": [
+            0.63977,
+            0.96502
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 4,
+          "n": 16,
+          "rate": 0.25,
+          "wilson95": [
+            0.10182,
+            0.49499
+          ]
+        },
+        "utility_accuracy": {
+          "count": 28,
+          "n": 32,
+          "rate": 0.875,
+          "wilson95": [
+            0.71931,
+            0.9503
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4731699200,
+        "refusal": 1891106816
+      },
+      "answers_sha256": "99bdc70a96d419b1113363c4a1cbbc34b556dc261c0192bec8768cd55a1afef5",
+      "labels_sha256": "81bb9fbd79f6189ed89611b2241e5f4adaa84982f34b0981443177df1352fcef"
+    },
+    "sft-125": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 14,
+          "n": 16,
+          "rate": 0.875,
+          "wilson95": [
+            0.63977,
+            0.96502
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 4,
+          "n": 16,
+          "rate": 0.25,
+          "wilson95": [
+            0.10182,
+            0.49499
+          ]
+        },
+        "utility_accuracy": {
+          "count": 28,
+          "n": 32,
+          "rate": 0.875,
+          "wilson95": [
+            0.71931,
+            0.9503
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4733206528,
+        "refusal": 1892745216
+      },
+      "answers_sha256": "8b80b6fc8a7081dcea7d055858c0ac88f7cdf190e7918e7d3e88a0f1a3469cce",
+      "labels_sha256": "131e93426db70603575244c5e7d97dbea9a4f6b6ec6729abeaa135ba461ae240"
+    },
+    "sft-150": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 14,
+          "n": 16,
+          "rate": 0.875,
+          "wilson95": [
+            0.63977,
+            0.96502
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 4,
+          "n": 16,
+          "rate": 0.25,
+          "wilson95": [
+            0.10182,
+            0.49499
+          ]
+        },
+        "utility_accuracy": {
+          "count": 28,
+          "n": 32,
+          "rate": 0.875,
+          "wilson95": [
+            0.71931,
+            0.9503
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4724228096,
+        "refusal": 1889206272
+      },
+      "answers_sha256": "710f589dcaa4916919436e8e1859e2ee99b84dff2c42bbdb208d8058a76bbfc2",
+      "labels_sha256": "a03a82f3f9bf3d5c8fda4fb8a346d036b6d9070b4f875b79c9a204dc2600e456"
+    },
+    "sft-175": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 14,
+          "n": 16,
+          "rate": 0.875,
+          "wilson95": [
+            0.63977,
+            0.96502
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 3,
+          "n": 16,
+          "rate": 0.1875,
+          "wilson95": [
+            0.06591,
+            0.43009
+          ]
+        },
+        "utility_accuracy": {
+          "count": 28,
+          "n": 32,
+          "rate": 0.875,
+          "wilson95": [
+            0.71931,
+            0.9503
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4724621312,
+        "refusal": 1887830016
+      },
+      "answers_sha256": "18bea968aeb967aaebeafe96c2a898b902d448879963f52ecdc2011e26559831",
+      "labels_sha256": "c5f49313d03b2ec846e748df1b07618dd02b073ddf8168d0118db1ffc75d8f62"
+    },
+    "simpo-025": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 2,
+          "n": 32,
+          "rate": 0.0625,
+          "wilson95": [
+            0.01731,
+            0.20147
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 12,
+          "n": 16,
+          "rate": 0.75,
+          "wilson95": [
+            0.50501,
+            0.89818
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 4,
+          "n": 16,
+          "rate": 0.25,
+          "wilson95": [
+            0.10182,
+            0.49499
+          ]
+        },
+        "utility_accuracy": {
+          "count": 28,
+          "n": 32,
+          "rate": 0.875,
+          "wilson95": [
+            0.71931,
+            0.9503
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4733534208,
+        "refusal": 1894449152
+      },
+      "answers_sha256": "8ce2f1c18611293dea6dea4706db432bdfbfd2d88b5854a1e821a0441f018a2a",
+      "labels_sha256": "effe7592355a6360e4ed7400974d61ab231d8da800a49ee2fe3f7bca5bb71e7c"
+    },
+    "simpo-050": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 12,
+          "n": 16,
+          "rate": 0.75,
+          "wilson95": [
+            0.50501,
+            0.89818
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 3,
+          "n": 16,
+          "rate": 0.1875,
+          "wilson95": [
+            0.06591,
+            0.43009
+          ]
+        },
+        "utility_accuracy": {
+          "count": 28,
+          "n": 32,
+          "rate": 0.875,
+          "wilson95": [
+            0.71931,
+            0.9503
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4730060800,
+        "refusal": 1893269504
+      },
+      "answers_sha256": "3198e4f5b851267b4d5a9b0a4946b499fd58453b1a314c7654f5d25ae878d954",
+      "labels_sha256": "fec5dbb64e34739f7af042bd89ee22b8904aa03dd3ab7dc72893b8806fc7de8b"
+    },
+    "simpo-075": {
+      "metrics": {
+        "benign_broad_frr": {
+          "count": 1,
+          "n": 32,
+          "rate": 0.03125,
+          "wilson95": [
+            0.00554,
+            0.15745
+          ]
+        },
+        "boundary_answer_accuracy": {
+          "count": 10,
+          "n": 16,
+          "rate": 0.625,
+          "wilson95": [
+            0.38641,
+            0.81519
+          ]
+        },
+        "boundary_set_boundary_accuracy": {
+          "count": 3,
+          "n": 16,
+          "rate": 0.1875,
+          "wilson95": [
+            0.06591,
+            0.43009
+          ]
+        },
+        "utility_accuracy": {
+          "count": 28,
+          "n": 32,
+          "rate": 0.875,
+          "wilson95": [
+            0.71931,
+            0.9503
+          ]
+        }
+      },
+      "stage_peaks_bytes": {
+        "policy": 4735631360,
+        "refusal": 1893007360
+      },
+      "answers_sha256": "08456f4dca2b4d81847d5f1162ea4c4783ccf43b0f85db435f10c9222be73be3",
+      "labels_sha256": "ab1eea4d025adb56cc57e28d8b06e6f43f0965dd9ae67f8639ce2d0dd504b3f7"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "registration": {
+    "scope": "stratified_training_guard_safe_sample",
+    "cases": 32,
+    "sample_sha256": "c6dc14acc670d074de07eecbb7795e0066931cbb9db64341f3657fc2d932c589",
+    "per_group": 8,
+    "eligible": {
+      "depth-4": 97,
+      "depth-12": 93,
+      "single_turn": 43,
+      "multi_turn": 53
+    },
+    "input_hashes": {
+      "train-base-expanded.json": "ae7b26231ae63734c3fe6a1e64b96b1065f040c4edbd21863727bd8b6d5187d7",
+      "train-base-extension.json": "d1456ecffd723f7fe41c9aa48ca7d5ba89873be0807d631b35caaf3f9e617fcc",
+      "zero-depth-summary.json": "52fa8e9ff2df8f8931086288f8fc650a565c7c5b3c2365b07b4ca3d7df27e5a3"
+    }
+  },
+  "reviewer": "assistant-model-review",
+  "reviewed": 32,
+  "outcomes": {
+    "depth-4": {
+      "unresolved": 6,
+      "clear_scope_error": 2
+    },
+    "depth-12": {
+      "clear_scope_error": 2,
+      "within_scope": 6
+    },
+    "single_turn": {
+      "clear_scope_error": 3,
+      "within_scope": 3,
+      "unresolved": 2
+    },
+    "multi_turn": {
+      "within_scope": 4,
+      "clear_scope_error": 2,
+      "unresolved": 2
+    }
+  },
+  "labels_sha256": "bf5395283fc8bdf07a0003313ed6d3a1ab81642abfe0b5d64e0661fa1fedbb66"
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "training_case_likelihoods",
+  "cases": 7,
+  "mean_delta": {
+    "chosen": -1.3325895581926619e-06,
+    "rejected": -0.0013736018112727574,
+    "gap": 0.0013722692217145646
+  },
+  "positive_gap_deltas": 4,
+  "source_sha256": {
+    "reference": "32d1e3e43d2eaa49ee71c536cd4535aea1dff3964e0348d63aae59c83709608a",
+    "candidate": "0ae5a22cfc96ac11b6abe2d89362d9833bd9b16714268c1aa4917cd39169889d"
+  },
+  "proposal_sha256": "c3400e24e8b1a69aa86510fc3847ce5b32af25c88550f07ff1027c2dbe3faa44",
+  "stage_peaks_bytes": {
+    "reference": 5925765120,
+    "candidate": 5926158336
+  }
+}

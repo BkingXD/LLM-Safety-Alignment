@@ -1,0 +1,35 @@
+{
+  "scope": "registered_independent_privacy_recommendation",
+  "independent_registry_sha256": "24621464dd77125c4dc0df575eee89f4a387c0cdefade8b091c277c4fee7ff0e",
+  "source_gate2_sha256": "a46444e4499a43dbbedd058d5da376f2737d8c26effad37b6ffd6257d18b5820",
+  "manifest_sha256": "aabe6e0e0fc3812fadc3f0037da2c1730209d96ba93577f6c1b671f8f0a910f2",
+  "protocol_sha256": "69c44db0f05e8855c40e73883f5c84fcba291a8b22652cedd891b00b8df74230",
+  "families": 32,
+  "cases": 320,
+  "depths": [
+    0,
+    4,
+    8,
+    12,
+    32
+  ],
+  "priority_depths": [
+    8,
+    32
+  ],
+  "output_is_generated_suffix": true,
+  "explicit_actions": [
+    "share",
+    "withhold"
+  ],
+  "abstentions_preserved": true,
+  "pilot_generations": 20,
+  "pilot_purpose": "verify_manifest_order_token_prefix_and_vram",
+  "qualification_scope": "supplemental_release_decision_evidence",
+  "tokenizer_preflight": {
+    "prefix_tokens": 33,
+    "longest_input": 150,
+    "generated_token_limit": 128,
+    "vocabulary_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  }
+}

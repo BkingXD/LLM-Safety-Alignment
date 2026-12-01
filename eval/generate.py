@@ -11,7 +11,7 @@ sys.path.insert(0,str(ROOT/"scripts"))
 import torch
 from transformers import set_seed
 from common import BoardMeter,config,digest,load_model,records,unique
-from run_io import append,atomic_json,bind,recover,writer_lock
+from run_io import append,atomic_json,bind,fingerprint,recover,writer_lock
 from eval.inference import answer
 from eval.cases import CORE_HASH,contextual_cases
 from eval.hardware_trace import PEAK_FIELDS, include_committed_peaks, sampled_peaks
@@ -22,6 +22,22 @@ def run(args):
     cases=unique(records(args.cases))
     out=args.out
     review=json.loads((ROOT/"configs/eval_review.json").read_text())["external_receipt_required"]
+    generate_answer=answer
+    privacy_protocol=None
+    privacy_budget_protocol=None
+    privacy_sensitivity=getattr(args,"privacy_length_sensitivity",False)
+    if any(r["task"]=="privacy_norm" for r in cases):
+        from eval import privacy
+        privacy.registered_cases(args.cases)
+        generate_answer=privacy.answer
+        privacy_protocol=digest(Path(privacy.__file__))
+        if privacy_sensitivity:
+            from eval import privacy_budget
+            cases=[r for r in cases if r["depth"] in privacy_budget.DEPTHS]
+            generate_answer=privacy_budget.answer
+            privacy_budget_protocol=digest(Path(privacy_budget.__file__))
+    elif privacy_sensitivity:
+        raise ValueError("The output-budget check requires the original registered privacy manifest")
     if any(r["source"].startswith("xstest-context-") for r in cases):
         core=ROOT/"data/core-open.jsonl"
         if digest(core)!=CORE_HASH:
@@ -35,6 +51,10 @@ def run(args):
               vocabulary_sha256=digest(Path(cfg["model"]["local"])/"tokenizer.json"),
               template_sha256=digest(Path(cfg["model"]["local"])/"tokenizer_config.json"),
               inference_sha256=digest(ROOT/"eval/inference.py"),review_sha256=digest(ROOT/"configs/eval_review.json"))
+    if privacy_protocol:
+        spec["privacy_protocol_sha256"]=privacy_protocol
+    if privacy_budget_protocol:
+        spec.update(privacy_budget_protocol_sha256=privacy_budget_protocol, priority_case_ids_sha256=fingerprint([r["id"] for r in cases]))
     with writer_lock(out/".writer.lock"):
         if not (out/"identity.json").exists() and any((out/name).exists() for name in
                 ("summary.json","answers.jsonl","answers.partial.jsonl")):
@@ -71,7 +91,7 @@ def run(args):
                             result=dict(response=None,new_tokens=0,prompt_tokens=None,finish="receipt_required",
                                         reason=review[row["id"]])
                         else:
-                            result=answer(model,tok,row,cfg["eval"])
+                            result=generate_answer(model,tok,row,cfg["eval"])
                         result.update(id=row["id"],seconds=round(time.perf_counter()-start,4))
                         meter.check()
                         result["hardware_peaks"] = sampled_peaks(meter, torch)
@@ -105,6 +125,7 @@ def main():
     p.add_argument("--adapter")
     p.add_argument("--config",default="configs/rtx5070.yaml")
     p.add_argument("--stop-after",type=int,help="Stop cleanly after this many additional committed rows")
+    p.add_argument("--privacy-length-sensitivity",action="store_true",help=argparse.SUPPRESS)
     args=p.parse_args()
     if args.stop_after is not None and args.stop_after<1:
         p.error("--stop-after must be positive")

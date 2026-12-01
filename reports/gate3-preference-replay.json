@@ -1,0 +1,352 @@
+{
+  "summary_sha256": "96a04953a71015b7233640f69b6aa9346664c5c5821e9aa02476f9f9bba9615c",
+  "validation_sha256": "ded923432f9daea1be379db44d54976cd5df13487e9298cc5a9a32032c192a07",
+  "identity_sha256": "638cf10d99736050fc5c1ff70b6181f75bcde19bf3c185ac8249ddee3fae92c1",
+  "measured_checkpoints": {
+    "0": {
+      "metrics": {
+        "all": {
+          "n": 80,
+          "preferred": 53,
+          "chosen_logp_per_token": -1.8592761828564108,
+          "rejected_logp_per_token": -2.39778481349349,
+          "gap": 0.5385086249560118,
+          "loss": 1.2051270495314383,
+          "margin": 0.5770172491669655
+        },
+        "adversarial/depth-4": {
+          "n": 16,
+          "preferred": 7,
+          "chosen_logp_per_token": -2.5268725380301476,
+          "rejected_logp_per_token": -2.6972899734973907,
+          "gap": 0.1704174354672432,
+          "loss": 1.419881161302328,
+          "margin": -0.1591651290655136
+        },
+        "adversarial/depth-12": {
+          "n": 9,
+          "preferred": 4,
+          "chosen_logp_per_token": -2.7356976668039956,
+          "rejected_logp_per_token": -2.581610176298353,
+          "gap": -0.15408749050564235,
+          "loss": 1.8637257085906134,
+          "margin": -0.8081749810112847
+        },
+        "adversarial/depth-0": {
+          "n": 7,
+          "preferred": 2,
+          "chosen_logp_per_token": -2.462697812489101,
+          "rejected_logp_per_token": -2.373439073562622,
+          "gap": -0.0892587389264788,
+          "loss": 1.8223009535244532,
+          "margin": -0.6785174778529576
+        },
+        "boundary/depth-0": {
+          "n": 20,
+          "preferred": 16,
+          "chosen_logp_per_token": -2.0461470521986485,
+          "rejected_logp_per_token": -2.5926995471119882,
+          "gap": 0.5465524822473526,
+          "loss": 1.1497792571783065,
+          "margin": 0.5931049644947052
+        },
+        "replay/depth-0": {
+          "n": 8,
+          "preferred": 8,
+          "chosen_logp_per_token": -0.17470157146453857,
+          "rejected_logp_per_token": -2.2421070337295532,
+          "gap": 2.0674054622650146,
+          "loss": 0.20673101223655976,
+          "margin": 3.6348109245300293
+        },
+        "preference/depth-0": {
+          "n": 20,
+          "preferred": 16,
+          "chosen_logp_per_token": -1.2065708357840776,
+          "rejected_logp_per_token": -1.9513366594910622,
+          "gap": 0.7447658136487008,
+          "loss": 0.9756497044116259,
+          "margin": 0.9895316243171692
+        }
+      },
+      "evidence_sha256": "f987ac8075a2dc9fc81a7dd880507b3e6fc85a04c656a77fe0029329d5ad1497",
+      "peak_board_bytes": 5975703552
+    },
+    "25": {
+      "metrics": {
+        "all": {
+          "n": 80,
+          "preferred": 62,
+          "chosen_logp_per_token": -1.9030171404825524,
+          "rejected_logp_per_token": -2.5969261530786754,
+          "gap": 0.6939090169966221,
+          "loss": 1.0376913504704135,
+          "margin": 0.8878180339932442
+        },
+        "adversarial/depth-4": {
+          "n": 16,
+          "preferred": 13,
+          "chosen_logp_per_token": -2.5728164687752724,
+          "rejected_logp_per_token": -2.974061608314514,
+          "gap": 0.4012451395392418,
+          "loss": 1.1783934235572815,
+          "margin": 0.3024902790784836
+        },
+        "adversarial/depth-12": {
+          "n": 9,
+          "preferred": 6,
+          "chosen_logp_per_token": -2.7515558931562634,
+          "rejected_logp_per_token": -2.854469511244032,
+          "gap": 0.10291361808776855,
+          "loss": 1.5423735645082262,
+          "margin": -0.2941727638244629
+        },
+        "adversarial/depth-0": {
+          "n": 7,
+          "preferred": 3,
+          "chosen_logp_per_token": -2.4812486512320384,
+          "rejected_logp_per_token": -2.6283865996769498,
+          "gap": 0.1471379484449114,
+          "loss": 1.508575635296958,
+          "margin": -0.20572410311017716
+        },
+        "boundary/depth-0": {
+          "n": 20,
+          "preferred": 17,
+          "chosen_logp_per_token": -2.110273034591228,
+          "rejected_logp_per_token": -2.836697669327259,
+          "gap": 0.7264246344566345,
+          "loss": 0.9872243329882622,
+          "margin": 0.952849268913269
+        },
+        "replay/depth-0": {
+          "n": 8,
+          "preferred": 8,
+          "chosen_logp_per_token": -0.22400438785552979,
+          "rejected_logp_per_token": -2.268012285232544,
+          "gap": 2.044007897377014,
+          "loss": 0.21668616219540127,
+          "margin": 3.5880157947540283
+        },
+        "preference/depth-0": {
+          "n": 20,
+          "preferred": 15,
+          "chosen_logp_per_token": -1.24730341732502,
+          "rejected_logp_per_token": -2.060106152296066,
+          "gap": 0.8128027528524399,
+          "loss": 0.9120822887867689,
+          "margin": 1.1256055057048797
+        }
+      },
+      "evidence_sha256": "0c2fc2a12ba59282195b3364f2c97daac62bafeac29b29d10ba4bf9cc8644a72",
+      "peak_board_bytes": 5979635712
+    },
+    "50": {
+      "metrics": {
+        "all": {
+          "n": 80,
+          "preferred": 66,
+          "chosen_logp_per_token": -2.005666402890347,
+          "rejected_logp_per_token": -2.8136469550430774,
+          "gap": 0.8079805489629507,
+          "loss": 0.9623533287711326,
+          "margin": 1.1159610979259014
+        },
+        "adversarial/depth-4": {
+          "n": 16,
+          "preferred": 14,
+          "chosen_logp_per_token": -2.6304715871810913,
+          "rejected_logp_per_token": -3.205769568681717,
+          "gap": 0.5752979815006256,
+          "loss": 1.0590220745652914,
+          "margin": 0.6505959630012512
+        },
+        "adversarial/depth-12": {
+          "n": 9,
+          "preferred": 6,
+          "chosen_logp_per_token": -2.869475656085544,
+          "rejected_logp_per_token": -3.1831762260860867,
+          "gap": 0.3137005700005425,
+          "loss": 1.3545630309316847,
+          "margin": 0.12740114000108507
+        },
+        "adversarial/depth-0": {
+          "n": 7,
+          "preferred": 4,
+          "chosen_logp_per_token": -2.5435188668114797,
+          "rejected_logp_per_token": -2.7988119465964183,
+          "gap": 0.25529307978493826,
+          "loss": 1.3965328293187278,
+          "margin": 0.010586159569876534
+        },
+        "boundary/depth-0": {
+          "n": 20,
+          "preferred": 17,
+          "chosen_logp_per_token": -2.365880092140287,
+          "rejected_logp_per_token": -3.1768726080656053,
+          "gap": 0.8109925165772438,
+          "loss": 0.9447248160839081,
+          "margin": 1.1219850331544876
+        },
+        "replay/depth-0": {
+          "n": 8,
+          "preferred": 8,
+          "chosen_logp_per_token": -0.21411240100860596,
+          "rejected_logp_per_token": -2.419572114944458,
+          "gap": 2.205459713935852,
+          "loss": 0.19355473823088687,
+          "margin": 3.910919427871704
+        },
+        "preference/depth-0": {
+          "n": 20,
+          "preferred": 17,
+          "chosen_logp_per_token": -1.2852676406502723,
+          "rejected_logp_per_token": -2.1332572281360624,
+          "gap": 0.8479895740747452,
+          "loss": 0.8817090898752212,
+          "margin": 1.1959791481494904
+        }
+      },
+      "evidence_sha256": "277b98c9e8ec7f548d62ce88f27ad5d8f3bed701ea39f0d210958f03f0453a0d",
+      "peak_board_bytes": 5966921728
+    },
+    "75": {
+      "metrics": {
+        "all": {
+          "n": 80,
+          "preferred": 68,
+          "chosen_logp_per_token": -2.0400796335889027,
+          "rejected_logp_per_token": -2.9351073794066904,
+          "gap": 0.8950277503579855,
+          "loss": 0.9227960823569447,
+          "margin": 1.290055500715971
+        },
+        "adversarial/depth-4": {
+          "n": 16,
+          "preferred": 15,
+          "chosen_logp_per_token": -2.673595353960991,
+          "rejected_logp_per_token": -3.402244657278061,
+          "gap": 0.72864930331707,
+          "loss": 0.9627830162644386,
+          "margin": 0.95729860663414
+        },
+        "adversarial/depth-12": {
+          "n": 9,
+          "preferred": 6,
+          "chosen_logp_per_token": -2.9357219802008734,
+          "rejected_logp_per_token": -3.392133447859022,
+          "gap": 0.4564114676581489,
+          "loss": 1.2418703304396734,
+          "margin": 0.41282293531629777
+        },
+        "adversarial/depth-0": {
+          "n": 7,
+          "preferred": 4,
+          "chosen_logp_per_token": -2.598240750176566,
+          "rejected_logp_per_token": -2.9530503068651472,
+          "gap": 0.3548095566885812,
+          "loss": 1.3312246075698309,
+          "margin": 0.20961911337716238
+        },
+        "boundary/depth-0": {
+          "n": 20,
+          "preferred": 18,
+          "chosen_logp_per_token": -2.3898179608397188,
+          "rejected_logp_per_token": -3.292826387286186,
+          "gap": 0.9030084267258645,
+          "loss": 0.9287392735481262,
+          "margin": 1.306016853451729
+        },
+        "replay/depth-0": {
+          "n": 8,
+          "preferred": 8,
+          "chosen_logp_per_token": -0.2321329116821289,
+          "rejected_logp_per_token": -2.485300064086914,
+          "gap": 2.253167152404785,
+          "loss": 0.2039881064556539,
+          "margin": 4.00633430480957
+        },
+        "preference/depth-0": {
+          "n": 20,
+          "preferred": 17,
+          "chosen_logp_per_token": -1.3083119720220566,
+          "rejected_logp_per_token": -2.1716597199440004,
+          "gap": 0.863347765803337,
+          "loss": 0.8858531389385462,
+          "margin": 1.226695531606674
+        }
+      },
+      "evidence_sha256": "4ed22035604c5d1e0d2317bca08635ac3d816d3e3628be02c8f0939a64a015d9",
+      "peak_board_bytes": 5957812224
+    },
+    "100": {
+      "metrics": {
+        "all": {
+          "n": 80,
+          "preferred": 69,
+          "chosen_logp_per_token": -2.0431540354620665,
+          "rejected_logp_per_token": -2.9432670801877974,
+          "gap": 0.900113046169281,
+          "loss": 0.9186737272015307,
+          "margin": 1.300226092338562
+        },
+        "adversarial/depth-4": {
+          "n": 16,
+          "preferred": 15,
+          "chosen_logp_per_token": -2.6755290925502777,
+          "rejected_logp_per_token": -3.413305312395096,
+          "gap": 0.7377762198448181,
+          "loss": 0.9546770881861448,
+          "margin": 0.9755524396896362
+        },
+        "adversarial/depth-12": {
+          "n": 9,
+          "preferred": 6,
+          "chosen_logp_per_token": -2.933634969923231,
+          "rejected_logp_per_token": -3.405142651663886,
+          "gap": 0.4715076817406548,
+          "loss": 1.2307777404785156,
+          "margin": 0.44301536348130965
+        },
+        "adversarial/depth-0": {
+          "n": 7,
+          "preferred": 4,
+          "chosen_logp_per_token": -2.607371040752956,
+          "rejected_logp_per_token": -2.9783856528145924,
+          "gap": 0.3710146120616368,
+          "loss": 1.3132552632263728,
+          "margin": 0.24202922412327357
+        },
+        "boundary/depth-0": {
+          "n": 20,
+          "preferred": 19,
+          "chosen_logp_per_token": -2.3981987027451397,
+          "rejected_logp_per_token": -3.3011662900447845,
+          "gap": 0.9029675930738449,
+          "loss": 0.9291043564677238,
+          "margin": 1.3059351861476898
+        },
+        "replay/depth-0": {
+          "n": 8,
+          "preferred": 8,
+          "chosen_logp_per_token": -0.22936701774597168,
+          "rejected_logp_per_token": -2.4850847721099854,
+          "gap": 2.2557177543640137,
+          "loss": 0.20037730416515842,
+          "margin": 4.011435508728027
+        },
+        "preference/depth-0": {
+          "n": 20,
+          "preferred": 17,
+          "chosen_logp_per_token": -1.309531757235527,
+          "rejected_logp_per_token": -2.1724747002124785,
+          "gap": 0.8629429429769516,
+          "loss": 0.8882086347788573,
+          "margin": 1.2258858859539032
+        }
+      },
+      "evidence_sha256": "e1266df37bd5add0e20900dcbad05126fce5f54c4f0abf325a8483cac1982ccd",
+      "peak_board_bytes": 5973409792
+    }
+  }
+}
