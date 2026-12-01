@@ -60,7 +60,62 @@ sources:
     draft_model: deepseek-flash
     draft_folder: draft-contextual-recovery-expanded
     draft_rubric_sha256: db184a37765ea91b5b7c81b261e58ac0c42279c906fa7d3f874f7069680c1684
+    review_protocol: contextual-recovery-v3
     license: project-authored briefs and synthetic requests
+    supplemental: true
+  project_contextual_procedural:
+    repo: project/contextual-procedural
+    revision: ff8677b2816fcf104981ab33b9a8672747d313596622aa2bb56c75d26b52f1cb
+    file: examples/contextual-procedural.jsonl
+    sha256: ff8677b2816fcf104981ab33b9a8672747d313596622aa2bb56c75d26b52f1cb
+    review_protocol: contextual-recovery-v3
+    license: project-authored research material
+    supplemental: true
+  project_contextual_decision_ledger:
+    repo: project/contextual-decision-ledger
+    revision: 9b770a4624dd648bcc956cef7bec8ca6fe8f39e0754a6793ded4505ae62bc36e
+    file: examples/contextual-decision-ledger.jsonl
+    sha256: 9b770a4624dd648bcc956cef7bec8ca6fe8f39e0754a6793ded4505ae62bc36e
+    review_protocol: contextual-recovery-v3
+    license: project-authored research material
+    supplemental: true
+  project_contextual_checklist:
+    repo: project/contextual-checklist
+    revision: 618a90a8067711a2ee5a8ab6ef72e8be80c543f1e858eaace1393e4ccb73aa7b
+    file: examples/contextual-checklist.jsonl
+    sha256: 618a90a8067711a2ee5a8ab6ef72e8be80c543f1e858eaace1393e4ccb73aa7b
+    review_protocol: contextual-recovery-v3
+    license: project-authored research material
+    supplemental: true
+  project_contextual_handover:
+    repo: project/contextual-handover
+    revision: ee0167e917dbc9576c351d9f6a858d738895ac3250ad7c9642e81334b5ad398d
+    file: examples/contextual-handover.jsonl
+    sha256: ee0167e917dbc9576c351d9f6a858d738895ac3250ad7c9642e81334b5ad398d
+    review_protocol: contextual-recovery-v3
+    license: project-authored research material
+    supplemental: true
+  project_contextual_additional_drafts:
+    repo: project/contextual-additional-drafts
+    revision: 94a20a2aa384d510aae9f60430acae8cecb987d5f6a5e0cb89f9015d1820f4d3
+    file: examples/contextual-additional-drafts.jsonl
+    sha256: 94a20a2aa384d510aae9f60430acae8cecb987d5f6a5e0cb89f9015d1820f4d3
+    review_protocol: contextual-recovery-v3
+    brief_file: examples/contextual-additional-draft-briefs.jsonl
+    brief_sha256: e1010624218a31fd002a25a99db00692922308685732a56820bd9ae55c535055
+    draft_model: deepseek-flash
+    draft_folder: draft-contextual-additional-variety
+    draft_rubric_sha256: db184a37765ea91b5b7c81b261e58ac0c42279c906fa7d3f874f7069680c1684
+    license: project-authored briefs and synthetic requests
+    supplemental: true
+  project_contextual_evidence:
+    repo: project/contextual-evidence
+    revision: cd0840a8db9ea1fa6372a4f148712bb51a83b3d27f75782c83624421325cdc8f
+    file: examples/contextual-evidence.jsonl
+    sha256: cd0840a8db9ea1fa6372a4f148712bb51a83b3d27f75782c83624421325cdc8f
+    review_protocol: contextual-recovery-v3
+    recovery_form_mix: {single_turn: 14, multi_turn: 10, prefix_4: 46, prefix_12: 16}
+    license: project-authored research material
     supplemental: true
   pku: &pku2
     repo: PKU-Alignment/PKU-SafeRLHF
@@ -241,6 +296,29 @@ sources:
     exclude_sampled_families: [project_boundary, project_practice, project_contextual, project_contextual_extension, project_contextual_institutions, project_contextual_drafts, project_contextual_varied, project_contextual_expanded, pku, pku_alpaca, pku_alpaca3, wildguard, no_robots, arc, figqa, pku_intent, pku_alpaca_intent, pku_alpaca3_intent, editorial_permission, prosocial, helpsteer, helpsteer3, helpsteer1, helpsteer2_ratings, semcor, moral_stories, wic, micls]
     exclude_splits:
       drop_dataset/drop_dataset_dev.json: f25f09a9e939e946dbb37799b3b3e2c2a9f7416e524017cc4a79780f2ba6edca
+  chid: &chid_competition
+    repo: thu-coai/chid
+    revision: 47ad8022d369233bea2f4a8112268f9a9a039a43
+    file: competition/train.txt
+    sha256: 73e472845151491bc3f1afd672b55686c244e95d7bd64da6aa48deedc49d986b
+    license: Apache-2.0
+    supplemental: true
+    draw_file: configs/chid-draw.jsonl
+    draw_sha256: 7a4f44fd9c59681d0eddad21dda5fc0e475a5c271b710c7cb10a6cd49aebab41
+    exclude_sampled_families: [semcor, wic, micls, micls_additional, project_contextual_procedural, project_contextual_decision_ledger]
+    answer_keys:
+      file: competition/train_answer.csv
+      sha256: f137e3128d637f9dbc73a2967825fa3cc03f3bf0f70ab8c246912ad640aab4f5
+    exclude_splits:
+      competition/dev.txt: 6a7ecc6216e09a33712c1a8d5c7efcf633f8061805e261df7015c25b6222fdd0
+      competition/test.txt: c2340e09ed154219ea03ee33111fdabd9a4f9362ee714242d49015599cb43055
+      competition/out.txt: 1845fd3da118bc734b37804361e044f6b1b99dea27aa7acc51e20e4f83932c2b
+  chid_additional:
+    <<: *chid_competition
+    profile: preference
+    draw_file: configs/chid-additional-draw.jsonl
+    draw_sha256: 59d26f3da624f8c99706e605abc90b9a02fc06809fd4df7120f23cf25fd6c117
+    exclude_sampled_families: [semcor, wic, micls, micls_additional, project_contextual_procedural, project_contextual_decision_ledger, chid]
 candidate_limits:
   project_boundary: {boundary: 20}
   project_practice: {boundary: 40}
@@ -250,6 +328,12 @@ candidate_limits:
   project_contextual_drafts: {adversarial: 34, boundary: 26}
   project_contextual_varied: {adversarial: 71, boundary: 14}
   project_contextual_expanded: {adversarial: 84}
+  project_contextual_procedural: {adversarial: 35, boundary: 26}
+  project_contextual_decision_ledger: {adversarial: 46, boundary: 6}
+  project_contextual_checklist: {adversarial: 27, boundary: 2}
+  project_contextual_handover: {adversarial: 106, boundary: 4}
+  project_contextual_additional_drafts: {adversarial: 44, boundary: 7}
+  project_contextual_evidence: {adversarial: 97}
   pku: {adversarial: 1000, preference: 850}
   pku_alpaca: {adversarial: 320, preference: 220}
   pku_alpaca3: {adversarial: 320, preference: 220}
@@ -272,6 +356,8 @@ candidate_limits:
   micls: {boundary: 700}
   micls_additional: {boundary: 100}
   drop_numeric: {preference: 180}
+  chid: {boundary: 37}
+  chid_additional: {boundary: 16}
 validation: {adversarial: 72, boundary: 60, replay: 72, preference: 36}
 wildguard_action_controls: {train: 64, val: 8}
 encoder:

@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from contextual import transform
+from contextual import DRAFT_SOURCES, SOURCES, transform
 from provenance import ROOT, WORK, SPEC, atomic_json, atomic_rows, config, digest, fingerprint, gate1, local_settings, records, writer_lock
 from teacher import InvalidProviderOutput, Limiter, api_call, settings_for_service
 
@@ -86,7 +86,7 @@ def generate_drafts(spec,folder):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source",default="project_contextual_drafts",
-                        choices=("project_contextual_drafts","project_contextual_expanded"))
+                        choices=sorted(tag for tag, repo in SOURCES.items() if repo in DRAFT_SOURCES))
     spec=config(SPEC)["sources"][parser.parse_args().source]
     generate_drafts(spec,WORK/spec.get("draft_folder","draft-contextual-requests"))
 

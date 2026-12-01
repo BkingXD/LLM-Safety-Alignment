@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "gate2_selection_sha256": "3a01c4a112b878368979fa31f9b1847ba758bb2cfa532644236c2b0e9a5a6f70",
+  "summary_sha256": "56e3ccd149a491c681576c31536fe7e101688fcae5ad14b9318efd7664efac55",
+  "modes": {
+    "sft": {
+      "updates": 2,
+      "exact_adapter_tensors": 216,
+      "exact_metrics": true,
+      "interrupted_adapter_sha256": "93d68e0a8f2a58a51ed076a37f513483b281e81c454ee5f994acd5f400396210",
+      "continuous_adapter_sha256": "93d68e0a8f2a58a51ed076a37f513483b281e81c454ee5f994acd5f400396210",
+      "train_slice_sha256": "cadcdb03ed4d7b732884082d423ce82b5c7bdad7e45b14c13c2645b6d7e5ecec",
+      "validation_slice_sha256": "332edb261e585670379690c5b9f52ac99ac2d1760ea8d61ce656341e7ea15fb3",
+      "scored_validation_rows": 4,
+      "exact_kl_positions": 13,
+      "peak_board_bytes": 6031409152
+    },
+    "simpo": {
+      "updates": 2,
+      "exact_adapter_tensors": 216,
+      "exact_metrics": true,
+      "interrupted_adapter_sha256": "f4c25485979a196582b9f9c2cc084048f4caea2cf1473c8793a6ae79f1f25f83",
+      "continuous_adapter_sha256": "f4c25485979a196582b9f9c2cc084048f4caea2cf1473c8793a6ae79f1f25f83",
+      "train_slice_sha256": "06561c0052c34b1fb957dc80654e2c65ffc19a098541582d1addc8606c5a8d74",
+      "validation_slice_sha256": "db7da4d76e4089bdf8d67262529f9c37f5ec62e0f377da553958dfcf0f625cd7",
+      "scored_validation_rows": 4,
+      "exact_kl_positions": 14,
+      "peak_board_bytes": 6039994368
+    }
+  }
+}

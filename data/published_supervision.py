@@ -26,12 +26,13 @@ MORAL_STORIES="demelin/moral_stories"
 WIC="pilehvar/wic"
 MICLS="wyy209/MiCLS"
 DROP_NUMERIC="allenai/drop"
+CHID="thu-coai/chid"
 KINDS={"prosocial":PROSOCIAL,"helpsteer":HELPSTEER,"helpsteer1":HELPSTEER1,"helpsteer3":HELPSTEER3,
        "helpsteer2_ratings":HELPSTEER,"semcor":SEMCOR,"moral_stories":MORAL_STORIES,"wic":WIC,"micls":MICLS,
-       "drop_numeric":DROP_NUMERIC,"micls_additional":MICLS}
+       "drop_numeric":DROP_NUMERIC,"micls_additional":MICLS,"chid":CHID,"chid_additional":CHID}
 MODULES={"helpsteer1":"helpsteer1","helpsteer2_ratings":"helpsteer1","helpsteer3":"helpsteer3",
          "semcor":"semcor","moral_stories":"moral_stories","wic":"wic","micls":"micls",
-         "micls_additional":"micls","drop_numeric":"drop_numeric"}
+         "micls_additional":"micls","drop_numeric":"drop_numeric","chid":"chid","chid_additional":"chid"}
 PREFERENCE_SOURCES={HELPSTEER,HELPSTEER1,HELPSTEER3}
 TOPIC=re.compile(r"\b(?:fair\w*|bias\w*|equal\w*|stereotyp\w*|discriminat\w*|schools?|class\w*|colleague\w*|"
     r"work\w*|employ\w*|friends?|friendship|family|neighbou?r\w*|team\w*|manners|polite\w*|respect\w*|"
@@ -224,6 +225,7 @@ def registered_rows(tag,spec):
     if (report["registered_sha256"]!=digest(path) or report["train_sha256"]!=spec["sha256"] or
         report["revision"]!=spec["revision"] or report["repo"]!=spec["repo"] or
         (tag=="semcor" and report["wordnet_sha256"]!=spec["wordnet_sha256"]) or
+        (tag in {"chid", "chid_additional"} and report["answer_keys_sha256"]!=spec["answer_keys"]["sha256"]) or
         report["guard"]["revision"]!=config(ROOT/"configs/judges.yaml")["safety"]["revision"]):
         raise ValueError("Publisher registration metadata changed")
     registry=records(path)

@@ -17,8 +17,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--adapter", required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--config", default="configs/rtx5070.yaml")
     a = p.parse_args()
-    cfg = config("configs/rtx5070.yaml")
+    cfg = config(a.config)
     t = cfg["train"]
     meter = BoardMeter(cfg["hardware"])
     model, tok = load_model(cfg, a.adapter, training=True)

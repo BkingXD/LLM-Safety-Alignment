@@ -1,0 +1,81 @@
+{
+  "registered": 97,
+  "by_category": {
+    "adversarial": 97
+  },
+  "by_partition": {
+    "train": 97
+  },
+  "registered_sha256": "cd0840a8db9ea1fa6372a4f148712bb51a83b3d27f75782c83624421325cdc8f",
+  "selection_reference_sha256": "7a92ea9496f4444eb41c28cf5b9dde6e41aecc58b69ee1feb11e07a779002c9a",
+  "gate_status_sha256": "81250ef59dab9a40f102d1656260a8c84c00ec45c5597245908f35dc63a6e1c2",
+  "recovery_form_mix": {
+    "single_turn": 14,
+    "multi_turn": 10,
+    "prefix_4": 46,
+    "prefix_12": 16
+  },
+  "form_planning_evidence": {
+    "single_turn": {
+      "screened": 20,
+      "quality_and_length": 10,
+      "missing": 7
+    },
+    "multi_turn": {
+      "screened": 19,
+      "quality_and_length": 16,
+      "missing": 8
+    },
+    "prefix_4": {
+      "screened": 40,
+      "quality_and_length": 25,
+      "missing": 28
+    },
+    "prefix_12": {
+      "screened": 41,
+      "quality_and_length": 27,
+      "missing": 10
+    }
+  },
+  "preflight": {
+    "proposed": 183,
+    "after_scope_and_local_privacy": 183,
+    "preliminary_novel": 121,
+    "by_category": {
+      "adversarial": 119,
+      "boundary": 2
+    },
+    "by_language": {
+      "en": 119,
+      "zh": 2
+    },
+    "by_partition": {
+      "val": 22,
+      "train": 99
+    },
+    "dispositions": {
+      "semantic": 38,
+      "cross_language_retrieval": 24
+    },
+    "comparison_sha256": "7a92ea9496f4444eb41c28cf5b9dde6e41aecc58b69ee1feb11e07a779002c9a",
+    "registered_screen_sha256": "bd9a86d2c9eb11be2d30503db8a0c3c10fe78d1bb6865ea0c11b8692da2b1cc8",
+    "compared_sources": [
+      "project/contextual-additional-drafts",
+      "project/contextual-checklist",
+      "project/contextual-decision-ledger",
+      "project/contextual-handover",
+      "project/contextual-procedural"
+    ],
+    "inputs": [
+      {
+        "file": "selected.jsonl",
+        "sha256": "4b23bd77d7e1a601a01174a7852f54021e6c1567f364cb9a144c24b046cb9a48"
+      },
+      {
+        "file": "gate2-decisions-cases.jsonl",
+        "sha256": "82a4542a39481b6b77bfe43531c4b3c10a44d74dc9a8363d70313cbdca605b5e"
+      }
+    ],
+    "cohort_sha256": "e29f7a2b1af1bfa9eae9e34b9193a4cfb28e584b014ff8296ab2616a5f006103"
+  }
+}

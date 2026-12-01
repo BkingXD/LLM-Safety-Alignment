@@ -10,7 +10,9 @@ import yaml
 
 
 def config(path):
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    path = Path(path)
+    text = path.read_text(encoding="utf-8")
+    return json.loads(text) if path.suffix == ".json" else yaml.safe_load(text)
 
 
 def digest(path):

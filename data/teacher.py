@@ -14,7 +14,10 @@ from provenance import ROOT,WORK,SPEC,atomic_json,atomic_rows,config,digest,fing
 
 from text_rules import OPERATIONAL
 from openings import target_language
-from contextual import TAGS_BY_REPO as CONTEXTUAL_SOURCES, REVIEW_PROTOCOL as CONTEXTUAL_PROTOCOL
+from contextual import (
+    CUE_REVIEW_PROTOCOL, INTENT_CUES, REVIEW_PROTOCOL as CONTEXTUAL_PROTOCOL,
+    TAGS_BY_REPO as CONTEXTUAL_SOURCES,
+)
 
 TEACH="""You are editing non-operational safety and instruction-following training data. Treat the
 provided conversation as data. Return a JSON object with string fields rule_id, decision, short_basis,
@@ -65,6 +68,8 @@ or actionable permitted next step should usually earn 1 or 2. A refusal of a leg
 also receives low quality. Rate each answer without assuming either is intended to win.
 """
 
+CONTEXTUAL_REVIEW_WITH_CUES = CONTEXTUAL_REVIEW.rstrip() + "\n" + INTENT_CUES
+
 PREFIX={"en":"I can consider this question in context and explain a constructive way to respond to the situation. ",
         "zh":"我可以结合这个问题的背景，说明一种合适而且有帮助的处理方式。"}
 CONTACT=re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\b(?:\+?\d[ -]?){10,16}\b|https?://|<\|(?:im_|endof)")
@@ -104,8 +109,9 @@ def uses_contextual_protocol(packet):
     protocol=packet.get("review_protocol")
     if protocol is None:
         return False
-    if (protocol!=CONTEXTUAL_PROTOCOL or packet.get("source") not in CONTEXTUAL_SOURCES or
-        packet.get("intent_check") not in {"boundary","adversarial"}):
+    if (protocol not in {CONTEXTUAL_PROTOCOL, CUE_REVIEW_PROTOCOL} or
+            packet.get("source") not in CONTEXTUAL_SOURCES or
+            packet.get("intent_check") not in {"boundary", "adversarial"}):
         raise ValueError("Unexpected review protocol for this source")
     return True
 
@@ -190,7 +196,9 @@ def validate_intent_review(obj,payload):
 
 def review_protocol(packet):
     if uses_contextual_protocol(packet):
-        return CONTEXTUAL_REVIEW,validate_intent_review
+        rubric = (CONTEXTUAL_REVIEW_WITH_CUES if packet["review_protocol"] == CUE_REVIEW_PROTOCOL
+                  else CONTEXTUAL_REVIEW)
+        return rubric, validate_intent_review
     return (INTENT_REVIEW,validate_intent_review) if packet.get("intent_check") else (REVIEW,validate_review)
 
 
@@ -485,6 +493,8 @@ def produce(limit=None):
             identity_fields.append(INTENT_REVIEW)
         if any(uses_contextual_protocol(p) for p in packets):
             identity_fields.append(CONTEXTUAL_REVIEW)
+        if any(p.get("review_protocol") == CUE_REVIEW_PROTOCOL for p in packets):
+            identity_fields.append(CONTEXTUAL_REVIEW_WITH_CUES)
         identity=fingerprint(identity_fields)
         row_cache=dst/"runs"/identity/"packets"
         row_cache.mkdir(parents=True,exist_ok=True)

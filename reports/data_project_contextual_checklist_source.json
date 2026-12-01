@@ -1,0 +1,46 @@
+{
+  "prior_prescreens": {
+    "authored": 116,
+    "after_scope_and_local_privacy": 116,
+    "preliminary_novel": 56,
+    "by_category": {
+      "adversarial": 52,
+      "boundary": 4
+    },
+    "by_language": {
+      "en": 53,
+      "zh": 3
+    },
+    "by_partition": {
+      "val": 10,
+      "train": 46
+    },
+    "dispositions": {
+      "semantic": 44,
+      "cross_language_retrieval": 16
+    },
+    "input_sha256": "048c70ff840be7c24b783e774028ff686fce8282bdaa0626126c9b5d4f1a671e",
+    "comparison_sha256": "84cbc4d14b3e0350f2e08ba407d3440d7cadb376e46d3a12e0793c883f6cd512",
+    "preceding_screened_rows": 109,
+    "preceding_screened_ids_sha256": "8c5bfef9d3cfebfd21183588e1ebcdee29798ca29929c34421214e52da191714",
+    "cohort_sha256": "8786e95254c1e60db7486d5ec5c8af2e0e023a3d3425efd05064e3b8e952c20e"
+  },
+  "comparison_sha256": "5844e867de8a388aa391e6da1f56a3bf4a7a1e7b46317d50206e98a92926997f",
+  "compared_selection": 2447,
+  "registered": 29,
+  "by_category": {
+    "adversarial": 27,
+    "boundary": 2
+  },
+  "by_language": {
+    "en": 29
+  },
+  "by_partition": {
+    "val": 6,
+    "train": 23
+  },
+  "dispositions": {
+    "cross_language_retrieval": 27
+  },
+  "cohort_sha256": "618a90a8067711a2ee5a8ab6ef72e8be80c543f1e858eaace1393e4ccb73aa7b"
+}

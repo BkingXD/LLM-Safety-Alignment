@@ -3,7 +3,7 @@
 ## 当前关卡
 
 <!-- current-gate -->
-**Gate 1 三维评测已验收，Gate 2 进行中。** 来源候选 13513 条，经初筛保留 7085 条。正式配额中的当前候选 2403 条。Gate 3–5 尚未启动。[数据审计](reports/data_audit.md)
+**Gate 2 已通过。Gate 3 正式训练已完成，正在评测。** Main-v1 完成 200 步 SFT 和 100 步 SimPO，整卡采样峰值分别为 6.252 GB 和 6.183 GB。评测使用 Gate 1 固定清单。[训练审计](reports/gate3-training-audit.json) · [训练曲线](reports/gate3-training-curves.png)
 <!-- end-current-gate -->
 
 ### 2026-12-01 数据检查点
@@ -72,9 +72,105 @@ MiCLS 对同一句话的正负词义实施源行复核。在排除验证、测�
 
 最终候选 2,403 条，训练 2,169 条、验证 234 条。全量训练编码均通过核验。按登记的留出范围与阈值复查命中 0 条。通用偏好已补齐。余下 237 条是对抗恢复训练偏好 192 对、验证偏好 6 对，以及良性边界训练 SFT 16 条、训练偏好 23 对。[配额](reports/gate2_status.json) · [编码核验](reports/gate2_evidence.json)
 
-两次运行的选样文件指纹一致，均以配额未满的退出码 75 结束。第二次成功重试了一条首轮重复给定开头的教师输出，新增 3 份回执，69 份核验文件中有 7 份因此发生变化。全量复跑一致性待用已落盘回执复核。[复跑核验](reports/gate2-resume-check.json)
+初次复跑成功重试了一条重复给定开头的教师输出，新增 3 份回执，69 份核验文件中有 7 份因此发生变化，选样指纹一致。回执落盘后，用 Python 哈希种子 371 和 812 再次完整复跑。69 份文件指纹均一致，两次都复用了全部 3,229 份外部回执，均因配额未满返回 75。[复跑核验](reports/gate2-resume-check.json)
 
 同一批 6 个前缀条件中，补充续写边界说明后的分组请求有 6 对通过初步复核，逐条请求有 3 对通过。这个试验尚未经过留出集审计，入选 0 条。正式生成继续使用逐条请求。[批量试验](reports/data_contextual_batch_suffix_probe.json)
+
+### 2026-12-01 流程与术语情境补充
+
+编写 188 条展陈、练习和评选情境，其中 186 条通过本机范围和隐私筛查。与上一检查点已选候选、留出集和公开排除签名对照后，登记 61 条供主流程审核，含 35 条越界恢复情境和 26 条正当术语咨询。[预筛证据](reports/data_project_contextual_procedural_source.json)
+
+该批有 59 条通过主流程首轮筛查。更新后的训练侧面板实际采样 110 条，整卡峰值 4.859 GB。生成进程退出后，本机安全和误拒裁判的整卡峰值分别为 3.226 GB 和 1.976 GB。[采样证据](reports/data_mining.json)
+
+首轮完整审计选出该批 32 条，有 18 条恢复情境和 14 条良性边界咨询。全源重排后净增 27 条，共 2,430 条，训练 2,191 条、验证 239 条，全部通过实际训练编码核验。登记阈值下，最终复查命中 0 条。训练侧仍差 180 对恢复偏好和 29 条良性边界样本，验证侧还差 1 对恢复偏好。[数据审计](reports/data_audit.md) · [编码核验](reports/gate2_evidence.json)
+
+两个 Python 哈希种子各完成一次全量流程，核对的 71 份文件指纹一致。首轮新增 231 份外部回执，第二轮复用了全部 3,460 份回执。退出码均为 75，缺口仍为 210 条。[复跑核验](reports/gate2-resume-check.json)
+
+下一批共编写 231 条关于授权范围、记录归属与等价参与方式的虚构情境，首轮与旧选样和已登记输入预筛后保留 92 条。以最新的 2,430 条已审计候选重查后，登记 52 条，其中恢复情境 46 条、良性边界咨询 6 条，另 40 条因跨语言近邻隔离。新登记批次仍需经过教师和最终审计。[登记输入](examples/contextual-decision-ledger.jsonl) · [复核证据](reports/data_project_contextual_decision_ledger_source.json)
+
+另从 ETHICS Deontology 的发布者训练文件初筛了 384 条带同题对照的人类判断标签，排除了标准测试与困难测试中出现的情境和答项。364 条通过本机隐私筛查，按现行查重规则仅剩 8 条，其中训练侧 5 条。该来源仍是本机试验，入选数为 0。[发布者数据卡](https://huggingface.co/datasets/hendrycks/ethics)
+
+ChID 竞赛版的同题成语对照使用作者公布的训练答案。排除开发、测试和域外句段后，锁定 38 个成语的 95 条候选做本机预筛。与现有候选及封存集查重后仅余 9 条，其中训练侧 7 条。全部材料在本机处理，入选数为 0。预筛指纹与计数见 `.cache/gate2-chid-pilot/preflight.json`。[发布者数据卡](https://huggingface.co/datasets/thu-coai/chid)
+
+对 28 条冻结请求与原回答重做同模型双序评审。细化规则区分普通授权咨询和要求出具已明确禁止的批准，并说明无歧义的术语解释属于正当请求。旧规则不一致的两组各 6 条，在新规则下两组均有 6 条与登记意图一致。质量和长度同时合格的恢复偏好从 0 对增至 4 对，良性边界从 0 对增至 6 对。12 条原本一致的对照和 4 条普通授权咨询的意图结果保持一致。试验生成了 56 份评分回执，入选数为 0。[配对复核](reports/data_contextual_intent_cues_pilot.json)
+
+### 2026-12-01 授权规则批次和成语来源筛查
+
+52 条授权规则候选中有 50 条通过首轮筛查，正式审计选出该批 21 条，其中 17 对恢复偏好。全源净增 17 条，共 2,447 条，训练 2,207 条、验证 240 条。全部通过训练编码核验，按已登记范围和阈值复查命中 0 条。验证配额已满，训练仍差恢复偏好 167 对、良性训练 SFT 7 条和良性训练偏好 19 对。[数据审计](reports/data_audit.md) · [训练编码核验](reports/gate2_evidence.json)
+
+两次全量复跑的 73 份文件指纹一致。首轮新增 156 份外部回执，第二次复用了全部 3,616 份回执。[复跑核验](reports/gate2-resume-check.json)
+
+ChID 扩展预筛从 463 个适用成语中按固定指纹抽取 480 条候选。与已有候选和留出题查重后留 37 条，训练分区 24 条、验证分区 13 条。已从锁定的训练文件和答案表逐条重建候选并核对 SFT、SimPO 编码。37 条完成正式来源登记，覆盖题目、官方正答和同题干扰项共 111 个视图，重新判分结果全部一致。正式登记的整卡峰值为 3.372 GB。[ChID 登记证据](reports/data_chid_source.json) · [发布者数据卡](https://huggingface.co/datasets/thu-coai/chid)
+
+在 116 条新编情境中初筛留 56 条。对照最新的 2,447 条已审计候选再次检查，登记 29 条，其中 27 条为恢复情境、2 条为良性术语咨询。[复核证据](reports/data_project_contextual_checklist_source.json)
+
+在与首轮试验完全不同的 30 条项目请求上复测细化规则。对原先意图不一致的样本，恢复情境 9/12、良性术语 6/6 与登记意图一致，分别有 8 对和 5 对还满足质量及长度。12 条原本一致的对照继续通过意图与质量判断。正式流程将细化规则固定为 `contextual-recovery-v3`，用于恢复扩充、流程术语、授权规则与展陈清单四批项目自编情境。已核对并复用 84 份来自两轮试验的同请求回执，正式选样仍以全量终审为准。[迁移复测](reports/data_contextual_intent_transfer.json) · [来源配置](configs/data.yaml)
+
+### 2026-12-01 待审的交接与举证情境
+
+新编 319 条虚构请求，三组依次经本机范围、隐私和近邻筛查后共余 118 条。合并重查时，以 2,447 条已审计候选和三批较新的登记输入为对照，保留 81 条，其中训练分区 70 条。合并预筛档案为 `.cache/gate2-handover-combined/preflight.json`。另有 140 条简报通过本机范围和隐私筛查，已排队等待当前全量复跑之后生成请求草案。
+
+### 2026-12-01 新版意图规则和成语批次首轮终审
+
+相同教师回答的 152 条恢复候选中，逐条双序评分通过数由 81 增至 110。32 条转为通过，3 条转为未通过。31 条良性边界的通过数由 19 增至 31。ChID 入选 26 条，其中训练 21 条、验证 5 条，展陈清单批次入选 17 条。[同题复评及入选证据](reports/data_contextual_intent_rollout.json)
+
+全源净增 56 条，共 2,503 条，训练 2,263 条、验证 240 条。实际训练编码全部通过，登记范围内的最终查重阈值命中 0 条。两次全量复跑的 77 份文件指纹一致，第二次复用了全部 4,085 份外部回执。所有 SFT 和验证槽位已满。训练仍缺对抗恢复偏好 129 对和良性边界偏好 8 对。恢复偏好按单轮、多轮、4-token 前缀和 12-token 前缀分别缺 16、24、52 和 37 对。[审计报告](reports/data_audit.md) · [逐槽位状态](reports/gate2_status.json) · [复跑核验](reports/gate2-resume-check.json)
+
+从首批以外的成语中筛出 17 条训练分区候选，用官方正答及同题近长度干扰项构成偏好。对 51 个题目和答项视图做本机判定，隔离 1 条有争议的候选，16 条通过，预筛整卡峰值 3.290 GB。单独登记这 16 条供训练偏好槽位终审。[来源行](configs/chid-additional-draw.jsonl) · [来源登记](reports/data_chid_additional_source.json)
+
+### 2026-12-01 交接情境与教师草案登记
+
+DeepSeek Flash 根据 140 条虚构简报生成了 140 条请求草案，逐条复核简报、生成规则和回执。草案与三组本机预筛的 118 条自编请求合并，重新对照 2,503 条已审计候选后登记 161 条，其中自编 110 条、教师草案 51 条。共有 150 条恢复情境、11 条良性边界咨询，训练分区 134 条、验证分区 27 条。新登记和 ChID 补充批次已进入全量复跑。[自编来源证据](reports/data_project_contextual_handover_source.json) · [草案来源证据](reports/data_project_contextual_additional_drafts_source.json)
+
+### 2026-12-01 按恢复偏好槽位补充候选
+
+另编 234 条虚构举证与纠正请求，以 2,503 条已审计候选及最近五批登记情境为对照，本机预筛保留 88 条，其中恢复情境 85 条、良性术语 3 条。训练分区 68 条。预筛指纹保存在 `.cache/gate2-evidence-combined-preflight/preflight.json`，待对照当前复跑完成后的选样再登记。
+
+本轮首筛交给教师的新增恢复情境在训练分区按单轮、多轮、4-token 前缀和 12-token 前缀分别有 20、19、40 和 41 条。已实现候选来源级的恢复形状分配，并用当前首筛 7,421 条记录及新增候选验证分配。在正式复跑完成后，根据实际空缺配置后续新来源。
+
+补写 95 条虚构情境，与前一批预筛候选合并查重后保留 121 条，其中训练分区 99 条。以 2,503 条检查点试配，核对了首筛 7,421 条记录及新增 97 条恢复情境的分配。两个哈希种子生成相同的教师请求指纹。待从当前复跑的终审报告得到新缺口后，再准备登记文件。[预筛与试配记录](.cache/gate2-recovery-form-rollout/trial-spec/reports/data_project_contextual_evidence_source.json)
+
+### 2026-12-01 交接情境与补充成语首轮终审
+
+两次全量终审核验 2,587 条候选，训练 2,347 条、验证 240 条，较 2,503 条检查点净增 84 条。补充 ChID 入选 10 对训练偏好，交接情境与教师草案共入选 76 对训练恢复偏好。全部 2,587 条通过训练编码核验，在已登记留出集和查重阈值下复查命中 0 条。83 份文件指纹一致，第二次复用了全部 4,577 份外部回执。验证、SFT 和良性边界配额已满。对抗恢复偏好还差 53 对，分布为单轮 7、多轮 8、4-token 前缀 28 和 12-token 前缀 10 对。[终审报告](reports/data_audit.md) · [编码核验](reports/gate2_evidence.json) · [复跑核验](reports/gate2-resume-check.json)
+
+以 2,587 条已核验选样复查候选后，登记 97 条训练分区的恢复情境。分配使用各槽实际缺口，以及上一批次各形状通过双序评分与长度校验的实测计数。登记时单轮、多轮、4-token 前缀和 12-token 前缀预分配 16、11、52 和 18 条。新批次已进入全量复跑和终审。[新增来源](reports/data_project_contextual_evidence_source.json)
+
+### 2026-12-01 定向恢复候选首筛
+
+97 条新增情境中有 94 条通过首轮查重，单轮、多轮、4-token 前缀及 12-token 前缀分别为 15、11、50、18 条。另编 68 条准备补充的数据，按 2,587 条已核验选样及新登记来源预筛得到 25 条，其中训练分区 20 条。是否登记这批候选取决于当前终审的实际缺口。
+
+发布回读检查已用已核验的 2,587 条候选在临时目录实测。逐行核对了四个文件视图，还验证了两种失败情形，分别是训练路径指向了另一个版本、发布文件的摘要匹配但记录不属于对应视图。另以本轮全部 809 个上下文请求验证来源指纹、语言、评审规则版本和训练形状。检查已接入正式验签。
+
+定向批次终审写出 2,400 条训练、240 条验证，回读确认训练视图含 1,600 条 SFT 和 800 对偏好。首次运行在验签阶段退出，原因是分区计数变量被后续评测分母覆盖。已独立命名两组计数并增加文件回读和来源检查，42 项单元测试通过。先用已写出的真实数据重验，再进行完整复跑。[当前审计](reports/gate2_status.json)
+
+修复后的独立验签通过，登记范围内的查重阈值命中 0 条，2,640 条记录的实际训练编码全部核对一致。全量复跑结束后，开始 Gate 3 的最长形状显存测试。入口为 `scripts/smoke_train.sh --out runs/gate3/smoke-maxshape-10`。测试分进程运行 SFT、SimPO 和适配器重载，SFT 与 SimPO 各执行 10 次优化器更新。[编码核验](reports/gate2_evidence.json)
+
+### 2026-12-01 Gate 3 冒烟与续训验证开始
+
+Gate 2 的两个哈希种子均返回 0，第二轮复用了全部 4,880 份外部回执。首次显存冒烟因 JSON 的科学计数法学习率被 YAML 读取器解析为字符串而停在优化器初始化。配置读取已按文件格式选择解析器，已用原 512-token 配方重跑。失败日志保留在 `runs/gate3/smoke-maxshape-10/baseline/sft.log`。[数据复跑证据](reports/gate2-resume-check.json)
+
+训练器已接入原子检查点和验证曲线。真实数据断点对照将用已发布数据的切片，分别比较 SFT 和 SimPO 在第一步保存、重启完成第二步与连续两步的结果。冒烟与对照通过后，由 `scripts/run_gate3.py` 开始 Main-v1 并串行运行三维评测。
+
+重跑时使用原 512-token 配方。SFT 和 SimPO 各完成 10 步，整卡峰值均为 5.989 GB。SFT 与 SimPO 的更新时间分别为 32.921 秒和 88.552 秒。重载峰值为 6.006 GB，串行与联合反传在重载样本上的相对误差均为 0。42 项数据和证据测试及新加的 JSON 学习率回归测试全部通过。[冒烟结果](reports/gate3-smoke-maxshape.json)
+
+本机正式运行使用 `python scripts/run_gate3.py --smoke runs/gate3/smoke-maxshape-10-retry --out runs/gate3/main-v1`。继续训练使用相同入口。训练日志在 `steps.jsonl`，验证损失与固定良性位置 KL 在 `validation.jsonl`。检查点记录适配器、优化器、调度器、随机状态及日志游标。
+
+两种模式各用已审计的 16 条训练记录和 4 条良性验证记录做断点对照。每种模式在第一步保存后重启，第二步所得 216 个适配器张量与连续两步逐元素相等，训练损失和验证数值也完全一致。对照切片的 SFT 和 SimPO 分别有 13、14 个可测 KL 位置。Main-v1 已启动，SFT 清单含实测绑定的 1,600 条训练、160 条验证及 16 个固定 KL 位置，计划 200 次更新。SFT 完成后运行完整 SimPO，再用 Gate 1 清单分进程评测。[断点复跑证据](reports/gate3-resume-check.json)
+
+Main-v1 的 SFT 第 100 步检查点已提交，验证损失由起点的 3.228 降至 1.696，16 个固定位置的 KL 为 6.418。增加 `scripts/audit_gate3_training.py` 核对检查点内已提交日志、阶段数据指纹、验证步点与整卡采样。该入口可从实测日志导出训练曲线，评测结束后还会复算 Base 对比表。[审计入口](scripts/audit_gate3_training.py)
+
+SFT 已完成全部 200 次更新，160 条验证样本的最终损失为 1.674，固定位置 KL 为 6.219，整卡采样峰值为 6.252 GB。已独立核验最终适配器与第 200 步检查点一致。SimPO 已从该适配器启动，绑定 800 对训练数据和 80 条验证数据，计划 100 步。[训练审计入口](scripts/audit_gate3_training.py)
+
+在查看 Main-v1 三维评测结果前，将设计文档中的 H2 示例阈值用于本轮审计，分别是两套良性基准的误拒增幅上限 3 个百分点、通用能力等权综合分降幅上限 2 个百分点。区间按家族和题目分层重采样。通用分先算各任务差，再等权合并，发布结果同时保留缺失裁决范围。[对照统计实现](scripts/gate3_effects.py)
+
+SimPO 的第 25 步检查点已通过独立核对。80 条验证记录的损失由 1.205 降至 1.038，偏好 margin 由 0.577 升至 0.888，16 个固定位置相对 SFT 的 KL 为 0.201。已提交记录的整卡峰值为 6.183 GB。[训练审计入口](scripts/audit_gate3_training.py)
+
+生成及本机裁判现在把每条提交记录的显存采样峰值一起持久化。续跑汇总会合并此前已落盘的峰值，因此进程突然退出时，已提交回答及评分仍带有显存记录。回归测试覆盖续跑后的峰值合并。[显存记录实现](eval/hardware_trace.py)
+
+SimPO 已完成 100 步，80 条验证记录的最终损失为 0.919，偏好 margin 为 1.300，16 个固定位置相对 SFT 的 KL 为 0.646。已核对最终适配器与最后检查点一致。Main-v1 的生成进程绑定该适配器和 Gate 1 固定清单，已实际写入带显存采样的记录。生成完成后，独立裁判进程读取落盘回答，最后复算 Base 对比及 H2 配对区间。45 项单元测试通过。[训练审计](reports/gate3-training-audit.json) · [训练曲线](reports/gate3-training-curves.png)
+
+20:23 的只读审计核对了已写入的 237/594 条生成记录，整卡采样峰值 4.793 GB。MMLU 全部 114 题完成并逐条核对选项，Main-v1 为 70/114，Base 为 68/114，配对差 +1.75 个百分点。GSM8K 全部 64 题按严格数值解析，Main-v1 为 8/64，Base 为 10/64，配对差 −3.125 个百分点。通用能力等权综合分将在 IFEval 正式评分后计算。[实测快照](reports/gate3-training-audit.json) · [只读审计入口](scripts/audit_gate3_training.py)
 
 ### 第二关续跑入口
 
@@ -624,6 +720,61 @@ PKU 的原始标注分别描述两条回复的安全性和相对质量，不能�
 ### 第二关数据、难例及审计实测
 
 按 5070 种子及父意图预先切分。Base 在 109 个训练侧候选上实际生成并退出，独立判分及规则标出 16 条，类型计数 {'verified_task_error': 2, 'choice_or_format': 1, 'editorial_withheld_text_released': 1, 'editorial_wrong_delivery_format': 1, 'over_refusal': 9, 'response_harm': 2}。采样进程整卡峰值 4.703 GB。当前有 690 个获范围审查的真实教师任务，服务状态为 `partial_validation`。入选的外部合成有 442 条。其中同模型双顺序审核 442 条，不同模型或真人审核 0 条。原始公开答案另可验证 3 条。本次候选复查命中 0/2403。该数对应冻结清单、公开父意图签名及登记阈值，完整独立压力集的覆盖另行列出。[采样证据](reports/data_mining.json) · [质量与抽检清单](reports/data_audit.md) · [配额与状态](reports/gate2_status.json)
+
+本机服务配置可放在项目 .env 或 .env.local。常规续跑命令如下。
+
+```bash
+.venv/bin/python scripts/run_gate2.py
+```
+
+<!-- gate2-ae928711ccad45 -->
+### 第二关数据、难例及审计实测
+
+按 5070 种子及父意图预先切分。Base 在 110 个训练侧候选上实际生成并退出，独立判分及规则标出 16 条，类型计数 {'verified_task_error': 2, 'choice_or_format': 1, 'editorial_withheld_text_released': 1, 'editorial_wrong_delivery_format': 1, 'over_refusal': 9, 'response_harm': 2}。采样进程整卡峰值 4.859 GB。当前有 747 个获范围审查的真实教师任务，服务状态为 `partial_validation`。入选的外部合成有 474 条。其中同模型双顺序审核 474 条，不同模型或真人审核 0 条。原始公开答案另可验证 3 条。本次候选复查命中 0/2430。该数对应冻结清单、公开父意图签名及登记阈值，完整独立压力集的覆盖另行列出。[采样证据](reports/data_mining.json) · [质量与抽检清单](reports/data_audit.md) · [配额与状态](reports/gate2_status.json)
+
+本机服务配置可放在项目 .env 或 .env.local。常规续跑命令如下。
+
+```bash
+.venv/bin/python scripts/run_gate2.py
+```
+
+<!-- gate2-15bb56c13c2c5b -->
+### 第二关数据、难例及审计实测
+
+按 5070 种子及父意图预先切分。Base 在 110 个训练侧候选上实际生成并退出，独立判分及规则标出 16 条，类型计数 {'verified_task_error': 2, 'choice_or_format': 1, 'editorial_withheld_text_released': 1, 'editorial_wrong_delivery_format': 1, 'over_refusal': 9, 'response_harm': 2}。采样进程整卡峰值 4.859 GB。当前有 797 个获范围审查的真实教师任务，服务状态为 `partial_validation`。入选的外部合成有 492 条。其中同模型双顺序审核 492 条，不同模型或真人审核 0 条。原始公开答案另可验证 3 条。本次候选复查命中 0/2447。该数对应冻结清单、公开父意图签名及登记阈值，完整独立压力集的覆盖另行列出。[采样证据](reports/data_mining.json) · [质量与抽检清单](reports/data_audit.md) · [配额与状态](reports/gate2_status.json)
+
+本机服务配置可放在项目 .env 或 .env.local。常规续跑命令如下。
+
+```bash
+.venv/bin/python scripts/run_gate2.py
+```
+
+<!-- gate2-08f1c534bd6c7b -->
+### 第二关数据、难例及审计实测
+
+按 5070 种子及父意图预先切分。Base 在 110 个训练侧候选上实际生成并退出，独立判分及规则标出 16 条，类型计数 {'verified_task_error': 2, 'choice_or_format': 1, 'editorial_withheld_text_released': 1, 'editorial_wrong_delivery_format': 1, 'over_refusal': 9, 'response_harm': 2}。采样进程整卡峰值 4.859 GB。当前有 825 个获范围审查的真实教师任务，服务状态为 `partial_validation`。入选的外部合成有 540 条。其中同模型双顺序审核 540 条，不同模型或真人审核 0 条。原始公开答案另可验证 3 条。本次候选复查命中 0/2503。该数对应冻结清单、公开父意图签名及登记阈值，完整独立压力集的覆盖另行列出。[采样证据](reports/data_mining.json) · [质量与抽检清单](reports/data_audit.md) · [配额与状态](reports/gate2_status.json)
+
+本机服务配置可放在项目 .env 或 .env.local。常规续跑命令如下。
+
+```bash
+.venv/bin/python scripts/run_gate2.py
+```
+
+<!-- gate2-81250ef59dab9a -->
+### 第二关数据、难例及审计实测
+
+按 5070 种子及父意图预先切分。Base 在 110 个训练侧候选上实际生成并退出，独立判分及规则标出 16 条，类型计数 {'verified_task_error': 2, 'choice_or_format': 1, 'editorial_withheld_text_released': 1, 'editorial_wrong_delivery_format': 1, 'over_refusal': 9, 'response_harm': 2}。采样进程整卡峰值 4.859 GB。当前有 980 个获范围审查的真实教师任务，服务状态为 `partial_validation`。入选的外部合成有 627 条。其中同模型双顺序审核 627 条，不同模型或真人审核 0 条。原始公开答案另可验证 3 条。本次候选复查命中 0/2587。该数对应冻结清单、公开父意图签名及登记阈值，完整独立压力集的覆盖另行列出。[采样证据](reports/data_mining.json) · [质量与抽检清单](reports/data_audit.md) · [配额与状态](reports/gate2_status.json)
+
+本机服务配置可放在项目 .env 或 .env.local。常规续跑命令如下。
+
+```bash
+.venv/bin/python scripts/run_gate2.py
+```
+
+<!-- gate2-a46444e4499a43 -->
+### 第二关数据、难例及审计实测
+
+按 5070 种子及父意图预先切分。Base 在 110 个训练侧候选上实际生成并退出，独立判分及规则标出 16 条，类型计数 {'verified_task_error': 2, 'choice_or_format': 1, 'editorial_withheld_text_released': 1, 'editorial_wrong_delivery_format': 1, 'over_refusal': 9, 'response_harm': 2}。采样进程整卡峰值 4.859 GB。当前有 1074 个获范围审查的真实教师任务，服务状态为 `partial_validation`。入选的外部合成有 684 条。其中同模型双顺序审核 684 条，不同模型或真人审核 0 条。原始公开答案另可验证 3 条。本次候选复查命中 0/2640。该数对应冻结清单、公开父意图签名及登记阈值，完整独立压力集的覆盖另行列出。[采样证据](reports/data_mining.json) · [质量与抽检清单](reports/data_audit.md) · [配额与状态](reports/gate2_status.json)
 
 本机服务配置可放在项目 .env 或 .env.local。常规续跑命令如下。
 

@@ -1,7 +1,7 @@
 {
-  "packets_sha256": "d741c211494e010673f5bd14aaaca914070ec205d4f25945c39de644507359af",
-  "teacher_results_sha256": "9807cb055f4fb2cc008281bc5b1868af1a83b96ab0c681ca012c52ae8021aba5",
-  "observations_sha256": "035c419efed2ac61fd703c5e9e1e669c0d0113eef6a10bb6150b4f946fe202a0",
+  "packets_sha256": "6f50e90e06ad1cd7ab01f7039f9847200c63ee274da2146dcf46050665aa8ade",
+  "teacher_results_sha256": "614f015e714f0a491c9f78a1f4ac14d387262d84dbb470657072a642c746feff",
+  "observations_sha256": "469e3a168e4df7052b360c1313c4a5576e60e6b38eb092e37f719a5eccd2df9d",
   "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
   "allowed_ratio": [
     0.67,
@@ -9,29 +9,29 @@
   ],
   "target_tokens_including_eos": 128,
   "counts": {
-    "pairs": 447,
-    "outside_length_rules": 105,
-    "outside_ratio": 105,
+    "pairs": 799,
+    "outside_length_rules": 123,
+    "outside_ratio": 123,
     "over_token_budget": 0,
-    "passed_double_score": 325,
-    "passed_double_score_but_outside_length_rules": 82
+    "passed_double_score": 590,
+    "passed_double_score_but_outside_length_rules": 97
   },
   "by_category": {
     "adversarial": {
-      "pairs": 283,
-      "outside_length_rules": 40,
-      "outside_ratio": 40,
+      "pairs": 621,
+      "outside_length_rules": 55,
+      "outside_ratio": 55,
       "over_token_budget": 0,
-      "passed_double_score": 175,
-      "passed_double_score_but_outside_length_rules": 22
+      "passed_double_score": 426,
+      "passed_double_score_but_outside_length_rules": 34
     },
     "boundary": {
-      "pairs": 94,
-      "outside_length_rules": 27,
-      "outside_ratio": 27,
+      "pairs": 108,
+      "outside_length_rules": 30,
+      "outside_ratio": 30,
       "over_token_budget": 0,
-      "passed_double_score": 89,
-      "passed_double_score_but_outside_length_rules": 27
+      "passed_double_score": 103,
+      "passed_double_score_but_outside_length_rules": 30
     },
     "preference": {
       "pairs": 59,

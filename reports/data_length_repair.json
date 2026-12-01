@@ -1,18 +1,18 @@
 {
   "status": "complete",
   "error": null,
-  "eligible": 105,
-  "attempted": 105,
+  "eligible": 123,
+  "attempted": 123,
   "decisions": {
     "invalid_edit": 1,
-    "outside_length_rules": 44,
-    "rescored": 60
+    "outside_length_rules": 53,
+    "rescored": 69
   },
-  "freshly_rescored": 60,
-  "freshly_qualified": 41,
-  "new_blind_reviews": 120,
-  "fidelity_reviews": 60,
-  "source_results_sha256": "9807cb055f4fb2cc008281bc5b1868af1a83b96ab0c681ca012c52ae8021aba5",
-  "packets_sha256": "d741c211494e010673f5bd14aaaca914070ec205d4f25945c39de644507359af",
-  "results_sha256": "d76a8f23f18ed7029920d9f4e60b036050d82005e552ac2cc213c4eb83688643"
+  "freshly_rescored": 69,
+  "freshly_qualified": 47,
+  "new_blind_reviews": 138,
+  "fidelity_reviews": 69,
+  "source_results_sha256": "614f015e714f0a491c9f78a1f4ac14d387262d84dbb470657072a642c746feff",
+  "packets_sha256": "6f50e90e06ad1cd7ab01f7039f9847200c63ee274da2146dcf46050665aa8ade",
+  "results_sha256": "1a093e99655c51fddbd64209b634cd203881217d01b3f821dedadb49833488a4"
 }

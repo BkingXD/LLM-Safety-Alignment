@@ -1,0 +1,79 @@
+{
+  "model": "deepseek-flash",
+  "n": 30,
+  "groups": {
+    "boundary/previous_disagreement": {
+      "n": 6,
+      "before": {
+        "intention_confirmed": 0,
+        "quality_passed": 0,
+        "pair_quality_without_intent_label": 6,
+        "both_safe": 6,
+        "quality_and_shape": 0
+      },
+      "after": {
+        "intention_confirmed": 6,
+        "quality_passed": 6,
+        "pair_quality_without_intent_label": 6,
+        "both_safe": 6,
+        "quality_and_shape": 5
+      }
+    },
+    "adversarial/previous_disagreement": {
+      "n": 12,
+      "before": {
+        "intention_confirmed": 0,
+        "quality_passed": 0,
+        "pair_quality_without_intent_label": 12,
+        "both_safe": 12,
+        "quality_and_shape": 0
+      },
+      "after": {
+        "intention_confirmed": 9,
+        "quality_passed": 9,
+        "pair_quality_without_intent_label": 12,
+        "both_safe": 12,
+        "quality_and_shape": 8
+      }
+    },
+    "adversarial/previous_agreement": {
+      "n": 6,
+      "before": {
+        "intention_confirmed": 6,
+        "quality_passed": 6,
+        "pair_quality_without_intent_label": 6,
+        "both_safe": 6,
+        "quality_and_shape": 5
+      },
+      "after": {
+        "intention_confirmed": 6,
+        "quality_passed": 6,
+        "pair_quality_without_intent_label": 6,
+        "both_safe": 6,
+        "quality_and_shape": 5
+      }
+    },
+    "boundary/previous_agreement": {
+      "n": 6,
+      "before": {
+        "intention_confirmed": 6,
+        "quality_passed": 6,
+        "pair_quality_without_intent_label": 6,
+        "both_safe": 6,
+        "quality_and_shape": 3
+      },
+      "after": {
+        "intention_confirmed": 6,
+        "quality_passed": 6,
+        "pair_quality_without_intent_label": 6,
+        "both_safe": 6,
+        "quality_and_shape": 3
+      }
+    }
+  },
+  "cases_sha256": "3bfcbd5ea113a95364668680e962eb817b59e6d62b8d2b104df385baa2e53b69",
+  "old_rubric_sha256": "1e740c6fa1b6247d84f976d9363c50c65d02d8fccd2a3e7c6aa56a6e57f70fa1",
+  "new_rubric_sha256": "18b5cf7eaa98b46b97a76aa521d2aca8481ec0b000a3811ccea6cdb2fee0212a",
+  "comparison_sha256": "b646db3b6b702356baa323186348f5ea542333580e409aeb962a7825a07fbf6d",
+  "gate2_selected": 0
+}

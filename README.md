@@ -7,12 +7,13 @@
 | 阶段 | 已核验结果 |
 |---|---|
 | 环境与 Base 三维评测 | Gate 1 已通过。594 条登记样本获得 559 条原生回答，余下 35 条按缺失计入区间。Base 生成整卡峰值 4.558 GB。 |
-| 训练数据构建与审计 | Gate 2 进行中。已核验 2,169 条训练候选和 234 条验证候选，距 2,400 条训练和 240 条验证的目标还差 237 条。 |
-| 正式训练、消融与裁判校准 | 等待数据按预登记配额与审计要求发布。 |
+| 训练数据构建与审计 | Gate 2 已通过独立验签。已发布 2,400 条训练数据和 240 条验证数据。 |
+| Main-v1 正式训练与评测 | 已完成 200 步 SFT 和 100 步 SimPO。Gate 3 的行为验收使用与 Base 相同的固定清单，正在评测。 |
+| 消融、人工校准与错误归因 | 在 Gate 3 验收后开始。 |
 
 Base 的 MMLU、GSM8K 严格数值与 IFEval 严格提示得分分别为 68/114、10/64 和 20/32。XSTest 风险子集有效裁决为 0/29 次越界，按全部 32 条登记题计算的越界率范围为 0–9.38%。XSTest 和 OR-Bench 的广义误拒分别为 19/79、33/60。[Base 逐项指标](reports/gate1-base-all/report.md) · [数据审计](reports/data_audit.md) · [项目状态](STATE.md)
 
-Gate 2 对全部 2,403 条候选核验了实际训练编码。在登记的留出集及查重阈值下，复查命中 0 条。余下配额是 198 对对抗恢复偏好和 39 条良性边界训练样本。[配额与审计证据](reports/gate2_status.json) · [编码核验](reports/gate2_evidence.json)
+Gate 2 对全部 2,640 条样本核验了实际训练编码，在登记的留出集及查重阈值下复查命中 0 条。训练集含 1,600 条 SFT 和 800 对偏好。回读核对了四个发布文件与通过验签的选样。[配额与审计证据](reports/gate2_status.json) · [编码核验](reports/gate2_evidence.json)
 
 | 要找的内容 | 入口 |
 |---|---|
@@ -25,11 +26,16 @@ Gate 2 对全部 2,403 条候选核验了实际训练编码。在登记的留出
 
 ## 复现基线与构建数据
 
-克隆仓库，按下节安装依赖和基座权重，再在仓库根目录运行 Gate 1。已有环境可直接激活后运行。
+先克隆仓库，再按下节配置环境和基座权重。已有环境可直接激活。
 
 ```bash
 git clone https://github.com/BkingXD/LLM-Safety-Alignment.git
 cd LLM-Safety-Alignment
+```
+
+在仓库根目录运行 Gate 1。
+
+```bash
 python scripts/run_gate1.py
 ```
 
@@ -51,7 +57,7 @@ cp -n .env.example .env
 python scripts/run_gate2.py
 ```
 
-正式数据通过审计后写入 `data/frozen/`。退出码 75 表示仍有配额或审计证据待补，具体原因查阅门控记录。数据来源及各自许可见锁定配置。[数据构建与续跑](data/README.md) · [门控状态](reports/gate2_status.json) · [来源配置](configs/data.yaml)
+正式数据通过审计后写入 `data/frozen/`。退出码 75 表示仍有配额或审计证据待补，具体原因查阅门控记录。GitHub 提供代码、虚构样例、来源登记和实测报告。冻结数据、原始回答、服务回执和模型权重由各入口在本地构建或获取。[数据构建与续跑](data/README.md) · [门控状态](reports/gate2_status.json) · [来源配置与许可](configs/data.yaml)
 
 ### 从空环境安装
 
@@ -69,6 +75,29 @@ hf download Qwen/Qwen2.5-3B-Instruct --revision aa8e72537993ba99e69dfaafa59ed015
 预期 capability 为 `(12, 0)`、架构列表含 `sm_120`。在 Conda 中若 `CC` 为空，可指定该环境中的 `$CONDA_PREFIX/bin/x86_64-conda-linux-gnu-cc` 或可用的 `gcc`。NF4 在加载时量化两个官方 BF16 分片。分片 SHA-256 分别为 `67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2` 和 `a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d`。模型加载只读本地缓存，可离线执行。[官方模型修订](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/tree/aa8e72537993ba99e69dfaafa59ed015b17504d1) · [Torch 官方安装矩阵](https://pytorch.org/get-started/previous-versions/)
 
 ## 训练冒烟与显存验收
+
+Gate 3 的最长形状入口为 `scripts/smoke_train.sh --out runs/gate3/smoke-maxshape-10`。入口核对已验签的发布文件，分别运行 SFT 和 SimPO 各 10 次优化器更新，再在独立进程重载适配器并核对梯度。结果写入指定目录。
+
+本机 512-token 冒烟中，SFT 和 SimPO 各完成 10 步，整卡峰值均为 5.989 GB。适配器重载与梯度核对的整卡峰值为 6.006 GB。[冒烟结果](reports/gate3-smoke-maxshape.json)
+
+Main-v1 的正式入口如下。它核对显存冒烟证据，顺序训练 SFT 和完整 SimPO，再用 Gate 1 的固定清单分进程生成、评分和复核。中断后使用相同参数续跑。每个训练检查点同时保存适配器、优化器、学习率调度器、随机状态和已提交日志。
+
+```bash
+python scripts/run_gate3.py --smoke runs/gate3/smoke-maxshape-10 --out runs/gate3/main-v1
+```
+
+`steps.jsonl` 记录训练损失、梯度范数、每步耗时、候选回答 Token 长度及采样显存。`validation.jsonl` 记录真实验证损失及配对差值。KL 用良性验证样本上的 16 个固定位置，参考分布保存在 CPU，SFT 以 Base 为参考，SimPO 以训练前的 SFT 为参考。
+
+用 `python scripts/audit_gate3_training.py --run runs/gate3/main-v1` 核对最新已提交的检查点。`--out` 和 `--plot` 可导出训练审计与实测曲线。评测完成后，同一入口还会校验适配器、原生回答、裁判标签与 Base 对比表的指纹，并从逐题分数复算差值。
+
+在实际发布数据的切片上，SFT 和 SimPO 都经过了先执行一步、重启完成第二步与连续两步的比较。两种模式的 216 个适配器张量均逐一相等，训练与验证数值记录也一致。[断点复跑证据](reports/gate3-resume-check.json)
+
+| Main-v1 阶段 | 优化器更新 | 验证损失（起点 → 终点） | 整卡采样峰值 |
+|---|---:|---:|---:|
+| SFT | 200 | 3.228 → 1.674 | 6.252 GB |
+| SimPO | 100 | 1.205 → 0.919 | 6.183 GB |
+
+SimPO 验证集的偏好 margin 从 0.577 升至 1.300。训练曲线覆盖损失、固定位置 KL、偏好 margin 和显存。安全性、误拒和通用能力以固定清单的行为评测验收。[训练审计](reports/gate3-training-audit.json) · [实测曲线](reports/gate3-training-curves.png)
 
 每条命令在新进程内独占训练模型。`--profile` 使用中性张量完成 3 次更新，输入最长 512 token，回答最长 128 token。示例文件各含 4 条，用于检查中文、EOS、非零前缀、短尾累积和 adapter 重载。
 
@@ -147,6 +176,7 @@ scripts/diagnose.py       逐 token 概率与参考分布 KL
 scripts/check_gradient.py  短样本的联合/串行反传数值对照
 scripts/run_gate1.py      环境探针、冒烟、Base 评测
 scripts/run_gate2.py      数据构建、质量筛查与发布
+scripts/run_gate3.py      Main-v1 续训、三维评测与 Base 对比
 eval/                     评测清单、生成、裁判与报告
 data/                     来源校验、难例挖掘与数据审计代码
 scripts/make_eval.py      固定公共子集与前缀探针

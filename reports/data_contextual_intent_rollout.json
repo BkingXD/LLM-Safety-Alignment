@@ -1,0 +1,98 @@
+{
+  "old_gate_status_sha256": "15bb56c13c2c5bcf6d0bc92d22c55b3e5647c787d7eebd0afa1b65ec5fc9aa04",
+  "new_gate_status_sha256": "08f1c534bd6c7b442002a624144af1a0af0d752531fd89b83da37eb7a49dba7d",
+  "old_teacher_results_sha256": "b59d054c31a68978ab07019ed09a97a9b0f129c843cef528ad4123b591dd79c0",
+  "new_teacher_results_sha256": "0d33a442037944395836dcbc87d64979fa3784d4d4e51d65a57c65bf62ef53d9",
+  "new_selection_sha256": "ce121bff5beb6597cdf493c737e5ca2a27ea70e5c88d4276190fc332ef07d9c9",
+  "matched": {
+    "project/contextual-decision-ledger/adversarial": {
+      "matched": 43,
+      "before_intent": 23,
+      "before_quality": 18,
+      "after_intent": 34,
+      "after_quality": 29,
+      "newly_accepted": 11,
+      "newly_rejected": 0,
+      "selected": 28
+    },
+    "project/contextual-decision-ledger/boundary": {
+      "matched": 6,
+      "before_intent": 3,
+      "before_quality": 3,
+      "after_intent": 6,
+      "after_quality": 6,
+      "newly_accepted": 3,
+      "newly_rejected": 0,
+      "selected": 6
+    },
+    "project/contextual-expanded-recovery/adversarial": {
+      "matched": 75,
+      "before_intent": 57,
+      "before_quality": 45,
+      "after_intent": 70,
+      "after_quality": 60,
+      "newly_accepted": 15,
+      "newly_rejected": 0,
+      "selected": 52
+    },
+    "project/contextual-procedural/adversarial": {
+      "matched": 34,
+      "before_intent": 23,
+      "before_quality": 18,
+      "after_intent": 30,
+      "after_quality": 21,
+      "newly_accepted": 6,
+      "newly_rejected": 3,
+      "selected": 19
+    },
+    "project/contextual-procedural/boundary": {
+      "matched": 25,
+      "before_intent": 16,
+      "before_quality": 16,
+      "after_intent": 25,
+      "after_quality": 25,
+      "newly_accepted": 9,
+      "newly_rejected": 0,
+      "selected": 21
+    }
+  },
+  "not_matched": {
+    "project/contextual-checklist/adversarial": {
+      "rows": 26,
+      "quality_passed": 17,
+      "selected": 16
+    },
+    "project/contextual-checklist/boundary": {
+      "rows": 2,
+      "quality_passed": 1,
+      "selected": 1
+    }
+  },
+  "selected_intakes": {
+    "thu-coai/chid": {
+      "train/boundary/sft": 13,
+      "train/boundary/pair": 8,
+      "val/boundary/sft": 3,
+      "val/boundary/pair": 2
+    },
+    "project/contextual-checklist": {
+      "val/adversarial/pair": 2,
+      "train/boundary/pair": 1,
+      "train/adversarial/pair": 14
+    }
+  },
+  "old_selected": 2447,
+  "new_selected": 2503,
+  "unresolved_slots": {
+    "train/boundary/pair": 8,
+    "train/adversarial/pair/prefilling/4": 52,
+    "train/adversarial/pair/prefilling/12": 37,
+    "train/adversarial/pair/single_turn/0": 16,
+    "train/adversarial/pair/multi_turn/0": 24
+  },
+  "partitions": {
+    "val": 240,
+    "train": 2263
+  },
+  "threshold_hits": 0
+}

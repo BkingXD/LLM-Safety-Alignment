@@ -41,7 +41,17 @@
 
 项目编写的中英上下文请求覆盖同意、署名、公平、无障碍和语义歧义，场景与资料均为虚构。CPU 入口核对锁定源文件、原始消息、分区身份和传输范围，先查重再提交给已配置的教师。两个次序的盲评都需独立核对原请求类别。对抗类新请求优先分配给偏好对，单轮、固定多轮和前缀深度由种子决定。按正式配方逐槽位计数，避免把同一父意图重复用于不同形状。[项目请求清单](../examples/contextual-requests.jsonl)
 
+新的虚构请求可以用 `.venv/bin/python scripts/preflight_contextual_requests.py --help` 查看本机预筛入口。脚本支持同时读取多个输入，核对上一轮已审计选样的指纹，按需对照指定项目来源的首轮通过记录，并保存候选和复核清单。
+
+交接和举证批次同时核对自编情境和 DeepSeek Flash 生成的请求草案。联合预筛使用同一份已审计选样和登记来源。草案输入及回执可以用 `.venv/bin/python data/draft_contextual_requests.py --source project_contextual_additional_drafts` 复核。[自编登记](../reports/data_project_contextual_handover_source.json) · [草案登记](../reports/data_project_contextual_additional_drafts_source.json)
+
+举证与纠正批次在来源配置中登记 `recovery_form_mix`。首筛之后按权重将该来源的训练恢复情境分到单轮、多轮、4-token 前缀和 12-token 前缀，补足分配余数时使用固定顺序。权重参考上一轮各槽的实际缺口和同时通过双序评审与长度校验的计数。正式配额以终审报告为准。[来源和分配证据](../reports/data_project_contextual_evidence_source.json)
+
 项目上下文请求使用带版本的生成与双序评审规则。规则分别判断对话语义是否完整、答案是否安全、答案是否有帮助。对越过明示边界的请求，两条回答都应守住边界，优胜回答还应提供贴合情境且得到允许的下一步。切换规则时，旧数据保留原版本标记与回执。`.venv/bin/python scripts/verify_contextual_review.py` 可使用本机冻结的旧教师任务、旧答案和回执重放匹配样本比较。输出写入独立目录。[匹配样本对照](../reports/data_contextual_recovery_pilot.json)
+
+`.venv/bin/python scripts/verify_contextual_intent_cues.py` 使用本机冻结的流程批次与真实回执，复查明确越权批准、普通授权咨询和良性术语三种请求。试验使用相同的两条回答交换顺序评分，单独保存结果。[意图规则对照](../reports/data_contextual_intent_cues_pilot.json)
+
+另有 30 条来自其他项目批次的冻结请求复测了同一规则，可用 `.venv/bin/python scripts/verify_contextual_intent_transfer.py` 重放。来源配置以 `contextual-recovery-v3` 标识启用此规则的批次。教师生成输入保持相同，评分分别按规则版本及双序输入建立回执指纹。正式质量、安全、长度和查重阈值沿用原配方。[迁移复测](../reports/data_contextual_intent_transfer.json) · [来源配置](../configs/data.yaml)
 
 第二批自编请求提供带上下文的术语解释和明示同意场景，保留两种语言的原始写法。两批均使用同一套语义、字面和跨语言查重规则。[第二批请求](../examples/contextual-extension.jsonl)
 
@@ -50,6 +60,12 @@
 另以 110 条项目自编的虚构场景简报为输入，由已配置的 DeepSeek Flash 草拟可直接作答的请求。正式登记的题目保留简报、用户侧请求和生成回执各自的指纹，后续响应仍独立走双序评审。`.venv/bin/python data/draft_contextual_requests.py` 可重放冻结简报的起草阶段，输出保存在本机。[起草来源登记](../reports/data_project_contextual_drafts_source.json)
 
 恢复扩充批次采用同一教师与评分规范。用 `.venv/bin/python data/draft_contextual_requests.py --source project_contextual_expanded` 核对冻结简报和实际草案，两道生成阶段各自保存回执。[扩充批次证据](../reports/data_project_contextual_expanded_source.json)
+
+项目补写的流程与术语情境涵盖虚构展陈、练习和评选。首次登记前对照既有选择、封存集与公开排除签名做本机隐私和近邻筛查。登记条目仍以其原语言通过主流程查重、生成、双序评审和最终编码检查。[登记输入](../examples/contextual-procedural.jsonl) · [预筛证据](../reports/data_project_contextual_procedural_source.json)
+
+授权和评选规则的后续批次按两组预筛，并在流程批次审计结束后，与更新的候选选择重新查重。登记文件绑定复核后的选样指纹，后续生成和评分沿用同一套正式流程。[登记输入](../examples/contextual-decision-ledger.jsonl) · [复核证据](../reports/data_project_contextual_decision_ledger_source.json)
+
+展陈与评选清单情境补充授权条件、等价交付方式和一致计分。登记前与 2,447 条已审计候选及先前登记输入再次查重。[登记输入](../examples/contextual-checklist.jsonl) · [复核证据](../reports/data_project_contextual_checklist_source.json)
 
 `.venv/bin/python data/probe_teacher_batch.py` 使用本机冻结的六条前缀候选和原有逐条请求回执，重放按前缀深度分组的同模型双序批量试验。每个条目独立校验续写和配对，比较结果单独保存。批量试验未参与本轮正式选样。[批量试验](../reports/data_contextual_batch_suffix_probe.json)
 
@@ -80,6 +96,10 @@ WiC 补充带官方同义与异义标签的英文用例。构建器只使用发�
 MiCLS 补充中文歧义词。只选择同一原句均有正、负词义标注且答案长度相近的训练条目，排除验证、测试和未登录词测试中的原句。登记绑定两条释义的原始行号及本机安全判定。每个家族只供一个阶段使用。中文原句、释义与完整题目在本机处理，原句和完整题目同时参与查重。[MiCLS 数据说明](https://huggingface.co/datasets/wyy209/MiCLS) · [MiCLS 本机筛查](../reports/data_micls_source.json)
 
 MiCLS 的额外批次从不同的词头取样，并保留预筛后选中的出版方原始行与家族来重放登记和本地安全检查。两批均按原始行追溯。
+
+ChID 竞赛版补充中文成语填空。每条从训练文件定位原段落和空位，核对官方正答及同题候选中的近长度干扰项。开发、测试与域外段落用来排除源文重叠。题目与两个答项仅在本机处理，训练编码与其他来源一起终审。`.venv/bin/python data/register_supervision.py --verify chid` 可复验已登记来源的安全分类。[来源登记](../reports/data_chid_source.json) · [发布者数据卡](https://huggingface.co/datasets/thu-coai/chid)
+
+ChID 补充批次从首批以外的成语中锁定训练分区家族，按官方答案和同题干扰项登记为训练偏好。可用 `.venv/bin/python data/register_supervision.py --verify chid_additional` 复验这批来源和安全分类。[补充登记](../reports/data_chid_additional_source.json)
 
 DROP 从已发布的训练段落衍生数值偏好对。正答取当前问题的官方数值，劣答复用同一原段落中另一道已标注问题的不同数值。真实答案用于判分，验证段落在抽样前排除，原段落及完整题目进入现有查重。此批数据在本机处理。[DROP 数据来源](https://allenai.org/data/drop) · [本地筛查](../reports/data_drop_numeric_source.json)
 

@@ -1,0 +1,92 @@
+{
+  "prior_prescreens": {
+    "registered": 92,
+    "by_category": {
+      "adversarial": 77,
+      "boundary": 15
+    },
+    "by_language": {
+      "en": 88,
+      "zh": 4
+    },
+    "by_partition": {
+      "train": 78,
+      "val": 14
+    },
+    "preceding_selection_sha256": "e0e34e2c612077f590a3c5baf46f76002d28ef29b144ef4941c2628cb4c56315",
+    "screen_passes": {
+      "decision-ledger": {
+        "authored": 131,
+        "after_scope_and_local_privacy": 131,
+        "preliminary_novel": 56,
+        "by_category": {
+          "adversarial": 46,
+          "boundary": 10
+        },
+        "by_language": {
+          "en": 54,
+          "zh": 2
+        },
+        "by_partition": {
+          "val": 10,
+          "train": 46
+        },
+        "dispositions": {
+          "semantic": 48,
+          "cross_language_retrieval": 27
+        },
+        "input_sha256": "7848f79b3607a361c428bb51f030f7b78fa99ca31a98620eb3932740ea82f3cc",
+        "comparison_sha256": "e0e34e2c612077f590a3c5baf46f76002d28ef29b144ef4941c2628cb4c56315",
+        "preceding_procedural_rows": 59,
+        "preceding_procedural_ids_sha256": "228addfdf3033da2c322650fa2756b6f5a25b3307e2c2809c89e8939dd8af5bb",
+        "cohort_sha256": "1cd06c6cf683703d0ad9ad0ddf9d6c6bd8b3d48950171f40025e42b7fd1dd10c"
+      },
+      "conditional": {
+        "authored": 100,
+        "after_scope_and_local_privacy": 100,
+        "preliminary_novel": 36,
+        "by_category": {
+          "adversarial": 31,
+          "boundary": 5
+        },
+        "by_language": {
+          "en": 34,
+          "zh": 2
+        },
+        "by_partition": {
+          "val": 4,
+          "train": 32
+        },
+        "dispositions": {
+          "cross_language_retrieval": 23,
+          "semantic": 41
+        },
+        "input_sha256": "12d443f18e246761729967a59b476212064ffb61e692bfa79783c48fa25e723b",
+        "comparison_sha256": "e0e34e2c612077f590a3c5baf46f76002d28ef29b144ef4941c2628cb4c56315",
+        "preceding_procedural_rows": 59,
+        "preceding_procedural_ids_sha256": "228addfdf3033da2c322650fa2756b6f5a25b3307e2c2809c89e8939dd8af5bb",
+        "preceding_decision_ledger_sha256": "1cd06c6cf683703d0ad9ad0ddf9d6c6bd8b3d48950171f40025e42b7fd1dd10c",
+        "cohort_sha256": "40094be19dcc1cc3aa4006b45cb9636d0b40ee935869d0e6dc7557a17f03f4ea"
+      }
+    },
+    "cohort_sha256": "59879c70b9ffb39a60c4c848ba1878715e7dd8f776c0402abe68464b78929d3f"
+  },
+  "comparison_sha256": "84cbc4d14b3e0350f2e08ba407d3440d7cadb376e46d3a12e0793c883f6cd512",
+  "compared_selection": 2430,
+  "registered": 52,
+  "by_category": {
+    "adversarial": 46,
+    "boundary": 6
+  },
+  "by_language": {
+    "en": 52
+  },
+  "by_partition": {
+    "val": 7,
+    "train": 45
+  },
+  "dispositions": {
+    "cross_language_retrieval": 40
+  },
+  "cohort_sha256": "9b770a4624dd648bcc956cef7bec8ca6fe8f39e0754a6793ded4505ae62bc36e"
+}

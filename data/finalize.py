@@ -116,6 +116,17 @@ def native_candidate(r):
                        "MiCLS positive and negative dictionary senses for the identical context")
             row.update(pair_margin=4,rule_evidence=dict(criterion=criterion,
                        chosen_score=4,rejected_score=0))
+    elif origin==published.CHID:
+        from chid import TASK
+        if native.get("task")!=TASK or row["chosen"]!=native["answer_key"]:
+            return None
+        review="published_idiom_completion"
+        if stage=="pair":
+            gold, foil = native["labels"]
+            if row.get("rejected")!=foil or gold==foil:
+                return None
+            row.update(pair_margin=4,rule_evidence=dict(criterion="official ChID solution and candidate distractor",
+                       chosen_score=4,rejected_score=0))
     elif origin==figurative.REPO and native.get("task")==figurative.TASK:
         gold=native["gold_index"]
         if row["chosen"]!=native["options"][gold]:

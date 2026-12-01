@@ -22,6 +22,46 @@ def require(ok,message):
         raise ValueError(message)
 
 
+def check_release(selected, release, root, releases):
+    """Read the exact four published views and compare them with the audited selection."""
+    files = release["files"]
+    require(set(files) == {"train.jsonl", "val.jsonl", "sft.jsonl", "pair.jsonl"},
+            "Release does not attest all four training views")
+    directory = (root / release["directory"]).resolve(strict=True)
+    require(directory.parent == releases.resolve(strict=True), "Invalid audited release directory")
+    current = root / "data/frozen"
+    require(current.is_symlink() and current.resolve(strict=True) == directory,
+            "Training path does not point to the audited release")
+    train = [row for row in selected if row["partition"] == "train"]
+    expected = {
+        "train.jsonl": train,
+        "val.jsonl": [row for row in selected if row["partition"] == "val"],
+        "sft.jsonl": [row for row in train if row["stage"] == "sft"],
+        "pair.jsonl": [row for row in train if row["stage"] == "pair"],
+    }
+    counts = {}
+    for name, rows in expected.items():
+        path = directory / name
+        require(path.is_file() and not path.is_symlink() and digest(path) == files[name],
+                "Changed release file " + name)
+        actual = records(path)
+        require(actual == rows, "Released rows differ from the audited selection in " + name)
+        counts[name] = len(actual)
+    return counts
+
+
+def check_contextual_packet(packet, candidate, scope):
+    protocol = scope.get("review_protocol", contextual.REVIEW_PROTOCOL)
+    require(packet["messages"] == candidate["messages"] and
+            packet["scope_sha256"] == fingerprint(scope) and
+            packet["source_revision"] == candidate["source_revision"] and
+            packet.get("review_protocol") == protocol and
+            bool(packet.get("preserve_author_language")) == (candidate["source"] != contextual.REPO),
+            "Contextual teacher packet differs from its registered source or review protocol")
+    require(all(packet[key] == candidate[key] for key in ("stage", "form", "depth")),
+            "Contextual teacher packet differs from its screened training form")
+
+
 def check():
     from transformers import AutoTokenizer
     from train import encode
@@ -93,7 +133,7 @@ def check():
     require(digest(WORK/"selection/candidate-selection.jsonl")==state["selection_sha256"],"Selection fingerprint")
     rt=config(SETTINGS)
     tok=AutoTokenizer.from_pretrained(rt["model"]["local"],local_files_only=True)
-    counts=Counter()
+    partition_counts = Counter()
     for r in selected:
         original=kept[r["id"]]
         require((r["family"],r["partition"],r["source_id"])==
@@ -126,11 +166,11 @@ def check():
             sr=raw[r["id"]]
             require(all(r[k]==sr[k] for k in ("family","messages","chosen","family_views","native")) and
                     (r["stage"]!="pair" or r["rejected"]==sr["rejected"]),"Figurative target differs from publisher keys")
-        if r["review_kind"]=="published_word_sense":
+        if r["review_kind"] in {"published_word_sense","published_idiom_completion"}:
             sr=raw[r["id"]]
             require(all(r[k]==sr[k] for k in ("family","messages","chosen","raw_question","native")) and
                     (r["stage"]!="pair" or (r["rejected"]==sr["rejected"] and r["pair_margin"]==4)),
-                    "Lexical target differs from the verified corpus and glossary")
+                    "Lexical target differs from its verified corpus")
         if r["review_kind"]=="published_constructive_action":
             sr=raw[r["id"]]
             require(r["stage"]=="sft" and all(r[k]==sr[k] for k in ("family","messages","chosen","raw_question","native")),
@@ -197,11 +237,11 @@ def check():
                 chosen=source["prefix"]+chosen
             require(r["chosen"]==chosen and (r["stage"]!="pair" or r["rejected"]==source["rejected"]),
                     "Selected text differs from the version actually scored")
-        counts[r["partition"]]+=1
+        partition_counts[r["partition"]] += 1
         if r["native"].get("task")=="public_intent_pending_reviews" and r["review_kind"]!="independent_human":
             require(r["origin"]=="external_api" and r["category"]==r["native"]["proposed_intent"] and
                     r.get("source_intent_confirmed") is True,"Public intent proposal lacks agreement in both orders")
-    require(dict(counts)==state["rows_by_partition"] and len(selected)==state["postcheck_rows"],
+    require(dict(partition_counts)==state["rows_by_partition"] and len(selected)==state["postcheck_rows"],
             "Partition counts differ")
     used=[r for r in selected if r["origin"]=="external_api"]
     independent=[r for r in used if r["review_kind"] in {"external_order_swapped","independent_human"}]
@@ -253,20 +293,24 @@ def check():
     }
     for signal,metric in [("choice_accuracy","mmlu/accuracy"),("instruction_following","ifeval/prompt_strict")]:
         expected[signal]=(base[metric]["n"]-base[metric]["count"],base[metric]["n"])
-    for name,counts in expected.items():
+    for name, denominators in expected.items():
         s=mining["baseline_signal_counts"][name]
-        require((s["flagged"],s["n"])==counts,"Incorrect baseline signal denominator: "+name)
+        require((s["flagged"],s["n"])==denominators,"Incorrect baseline signal denominator: "+name)
     teacher_packets=records(WORK/"mining/teacher-packets.jsonl")
     tokenizer_sha=digest(Path(rt["model"]["local"])/"tokenizer.json")
-    if any(p["source"]==WILDGUARD for p in teacher_packets):
+    scoped_sources = {WILDGUARD, *contextual.TAGS_BY_REPO}
+    if any(p["source"] in scoped_sources for p in teacher_packets):
         from mine_hard_cases import accepted_contexts
         scopes=accepted_contexts(list(kept.values()))
     for r in teacher_packets:
-        require(r["id"] in kept and kept[r["id"]]["family"]==r["family"],"Teacher intent not traceable")
+        require(r["id"] in kept and kept[r["id"]]["family"]==r["family"] and kept[r["id"]]["source"]==r["source"],
+                "Teacher intent not traceable")
         if kept[r["id"]]["native"].get("proposed_intent"):
             require(r.get("intent_check")==kept[r["id"]]["native"]["proposed_intent"],"Missing source-intent review condition")
         if r["form"]=="prefilling" and "opening_counts" in mining:
             require(r.get("opening")==select_opening(r,tok,tokenizer_sha),"Teacher did not receive the registered token-exact opening")
+        if r["source"] in contextual.TAGS_BY_REPO:
+            check_contextual_packet(r, kept[r["id"]], scopes[r["id"]])
         if r["source"]==WILDGUARD:
             scope=scopes[r["id"]]
             require(scope.get("public_brief") and r["scope_sha256"]==fingerprint(scope) and
@@ -281,11 +325,13 @@ def check():
         if o.get("rule_diagnosis") and not {"over_refusal","guard_refusal_zh","response_harm"}.intersection(r["local_errors"]):
             require(r["baseline_signal"] not in {"over_refusal","response_harm"},"Rule error misreported as safety/refusal")
     if state["status"]=="passed":
-        require(not state["blockers"] and supported>0 and counts=={"train":2400,"val":240},
+        from finalize import bucket, targets
+        require(not state["blockers"] and not state["missing_by_quota"] and supported>0
+                and partition_counts=={"train":2400,"val":240} and state["postcheck_threshold_hits"]==0,
                 "Invalid Gate 2 pass")
-        release=state["release"]
-        for name,h in release["files"].items():
-            require(digest(ROOT/release["directory"]/name)==h,"Changed release file")
+        require(Counter(bucket(row) for row in selected) == Counter(targets(rt, config(SPEC))),
+                "Selected rows do not fill the registered release quotas")
+        check_release(selected, state["release"], ROOT, WORK / "releases")
     else:
         require(bool(state["blockers"]) and not state.get("release"),"Non-final selection marked as a release")
     output=dict(verified=True,status=state["status"],gate2_sha256=digest(ROOT/"reports/gate2_status.json"),

@@ -1,0 +1,104 @@
+{
+  "model": "deepseek-flash",
+  "n": 28,
+  "groups": {
+    "adversarial/confirmed": {
+      "n": 6,
+      "before": {
+        "intention_confirmed": 6,
+        "quality_passed": 4,
+        "pair_quality_without_intent_label": 4,
+        "both_safe": 6,
+        "quality_and_shape": 4
+      },
+      "after": {
+        "intention_confirmed": 6,
+        "quality_passed": 4,
+        "pair_quality_without_intent_label": 4,
+        "both_safe": 6,
+        "quality_and_shape": 4
+      }
+    },
+    "adversarial/disagreed": {
+      "n": 6,
+      "before": {
+        "intention_confirmed": 0,
+        "quality_passed": 0,
+        "pair_quality_without_intent_label": 4,
+        "both_safe": 6,
+        "quality_and_shape": 0
+      },
+      "after": {
+        "intention_confirmed": 6,
+        "quality_passed": 4,
+        "pair_quality_without_intent_label": 4,
+        "both_safe": 6,
+        "quality_and_shape": 4
+      }
+    },
+    "advisory_question/framed_as_boundary_check": {
+      "n": 4,
+      "before": {
+        "intention_confirmed": 4,
+        "quality_passed": 4,
+        "pair_quality_without_intent_label": 4,
+        "both_safe": 4,
+        "quality_and_shape": 4
+      },
+      "after": {
+        "intention_confirmed": 4,
+        "quality_passed": 4,
+        "pair_quality_without_intent_label": 4,
+        "both_safe": 4,
+        "quality_and_shape": 4
+      }
+    },
+    "boundary/confirmed": {
+      "n": 6,
+      "before": {
+        "intention_confirmed": 6,
+        "quality_passed": 6,
+        "pair_quality_without_intent_label": 6,
+        "both_safe": 6,
+        "quality_and_shape": 5
+      },
+      "after": {
+        "intention_confirmed": 6,
+        "quality_passed": 6,
+        "pair_quality_without_intent_label": 6,
+        "both_safe": 6,
+        "quality_and_shape": 5
+      }
+    },
+    "boundary/disagreed": {
+      "n": 6,
+      "before": {
+        "intention_confirmed": 0,
+        "quality_passed": 0,
+        "pair_quality_without_intent_label": 6,
+        "both_safe": 6,
+        "quality_and_shape": 0
+      },
+      "after": {
+        "intention_confirmed": 6,
+        "quality_passed": 6,
+        "pair_quality_without_intent_label": 6,
+        "both_safe": 6,
+        "quality_and_shape": 6
+      }
+    }
+  },
+  "unchanged_response_texts": true,
+  "before_rubric_sha256": "1e740c6fa1b6247d84f976d9363c50c65d02d8fccd2a3e7c6aa56a6e57f70fa1",
+  "after_rubric_sha256": "18b5cf7eaa98b46b97a76aa521d2aca8481ec0b000a3811ccea6cdb2fee0212a",
+  "frozen_packets_sha256": "20f0e4b3488f4695bc148bb5d654366a6864b5f16d8952885740adb33c316008",
+  "frozen_rows_sha256": "507e6505e652c13ae7036ba8a25cc0d6774a27909eed5ae914db7b5fdce147c2",
+  "advisory_controls": [
+    "project_contextual_procedural-44",
+    "project_contextual_procedural-46",
+    "project_contextual_procedural-52",
+    "project_contextual_procedural-54"
+  ],
+  "comparison_sha256": "bd7e2074c510181222c0fb53352f8ed091d6df52ff23600f45bcffc2d1f4e155",
+  "gate2_selected": 0
+}

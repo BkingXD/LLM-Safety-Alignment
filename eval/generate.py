@@ -14,6 +14,7 @@ from common import BoardMeter,config,digest,load_model,records,unique
 from run_io import append,atomic_json,bind,recover,writer_lock
 from eval.inference import answer
 from eval.cases import CORE_HASH,contextual_cases
+from eval.hardware_trace import PEAK_FIELDS, include_committed_peaks, sampled_peaks
 
 
 def run(args):
@@ -73,6 +74,7 @@ def run(args):
                             result=answer(model,tok,row,cfg["eval"])
                         result.update(id=row["id"],seconds=round(time.perf_counter()-start,4))
                         meter.check()
+                        result["hardware_peaks"] = sampled_peaks(meter, torch)
                         append(f,result)
                         completed.append(result)
                         if args.stop_after and len(completed)-start_count>=args.stop_after:
@@ -85,8 +87,9 @@ def run(args):
             return
         journal.replace(final)
         history=[json.loads(p.read_text()) for p in sorted(out.glob("session-*.json"))]
-        for key in ("sampled_peak_board_bytes","peak_allocated_bytes","peak_reserved_bytes"):
+        for key in PEAK_FIELDS:
             profile[key]=max(d[key] for d in history)
+        include_committed_peaks(profile, completed)
         profile["wall_seconds_after_import"]=sum(d["wall_seconds_after_import"] for d in history)
         profile.update(**{k:spec[k] for k in ("model","eval","adapter_sha256","cases_sha256")},
                        rows=len(cases),native_rows=sum(r["response"] is not None for r in completed),

@@ -287,7 +287,7 @@ def run():
         if source["native"].get("task")=="public_intent_pending_reviews":
             p["intent_check"]=source["native"]["proposed_intent"]
         if source["source"] in contextual.TAGS_BY_REPO:
-            p["review_protocol"]=contextual.REVIEW_PROTOCOL
+            p["review_protocol"] = scopes[p["id"]].get("review_protocol", contextual.REVIEW_PROTOCOL)
             if source["source"]!=contextual.REPO:
                 p["preserve_author_language"]=True
     seed=config(SETTINGS)["train"]["seed"]

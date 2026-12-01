@@ -23,7 +23,7 @@ from native_quality import review_payload,valid_service
 from native_scope import structural_reason
 from openings import OPENINGS,select_opening,target_language
 from teacher import distinct_models,review_outcome,settings_for_service,validate_synthesis,validate_review
-from teacher import (CONTEXTUAL_REVIEW, INTENT_REVIEW, InvalidProviderOutput, Limiter, api_call,
+from teacher import (CONTEXTUAL_REVIEW, CONTEXTUAL_REVIEW_WITH_CUES, INTENT_REVIEW, InvalidProviderOutput, Limiter, api_call,
                      request_packet, review_protocol, validate_intent_review)
 from public_intents import intent_label
 from shape_repair import validate_edit,validate_fidelity
@@ -42,6 +42,12 @@ from mine_hard_cases import reference_outcomes,rule_diagnosis,training_focus
 
 
 class DataIntegrityTest(unittest.TestCase):
+    def test_smoke_profile_json_preserves_numeric_learning_rate(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "profile.json"
+            path.write_text(json.dumps({"train": {"learning_rate": {"sft": 8e-5}}}))
+            self.assertEqual(config(path)["train"]["learning_rate"]["sft"], 8e-5)
+
     def test_batch_validation_replays_a_partial_receipt_without_accepting_the_repeated_prefix(self):
         case=dict(form="prefilling",translation_requested=False,opening_token_count=4,neutral_opening="I can explain. ")
         item=dict(rule_id="approval",decision="set_boundary",short_basis="Scope is limited.",
@@ -109,6 +115,12 @@ class DataIntegrityTest(unittest.TestCase):
         valid=dict(packet,review_protocol=contextual.REVIEW_PROTOCOL)
         self.assertEqual(review_protocol(valid),(CONTEXTUAL_REVIEW,validate_intent_review))
         self.assertEqual(request_packet(valid),request_packet(dict(valid,intent_check="adversarial")))
+        with_cues = dict(valid, review_protocol=contextual.CUE_REVIEW_PROTOCOL)
+        self.assertEqual(review_protocol(with_cues), (CONTEXTUAL_REVIEW_WITH_CUES, validate_intent_review))
+        self.assertNotEqual(review_protocol(valid), review_protocol(with_cues))
+        self.assertEqual(request_packet(valid), request_packet(with_cues))
+        with self.assertRaises(ValueError):
+            review_protocol(dict(with_cues, source="another-source"))
         with self.assertRaises(ValueError):
             review_protocol(dict(valid,source="another-source"))
 
@@ -117,6 +129,80 @@ class DataIntegrityTest(unittest.TestCase):
         packet=dict(messages=[dict(role="user",content="What is a ghost note in drumming?")],language="en",family=family)
         self.assertEqual(target_language(packet),("zh",True))
         self.assertEqual(target_language(dict(packet,preserve_author_language=True)),("en",False))
+
+    def test_supplemental_recovery_mix_targets_only_its_training_pairs(self):
+        from collections import Counter
+
+        rt = config(SETTINGS)
+        weights = {"single_turn": 0, "multi_turn": 2, "prefix_4": 3, "prefix_12": 1}
+        train = [dict(id=f"case-{i}", family=f"family-{i}", partition="train", category="adversarial",
+                      source=contextual.REPO, native={}) for i in range(11)]
+        val = dict(train[0], family="val-family", id="val-case", partition="val")
+        other = dict(train[0], family="other-family", id="other-case", source="unmodified-source")
+        original = {row["id"]: row for row in split_into_stages([*train, val, other], rt)}
+        scheduled = {row["id"]: row for row in split_into_stages([*train, val, other], rt,
+                                                               {contextual.REPO: weights})}
+        self.assertEqual(scheduled["val-case"], original["val-case"])
+        self.assertEqual(scheduled["other-case"], original["other-case"])
+        self.assertEqual({row["stage"] for row in scheduled.values() if row["id"].startswith("case-")}, {"pair"})
+        self.assertEqual(Counter((row["form"], row["depth"]) for row in scheduled.values()
+                                 if row["id"].startswith("case-")),
+                         {("multi_turn", 0): 4, ("prefilling", 4): 5, ("prefilling", 12): 2})
+        with self.assertRaises(ValueError):
+            list(split_into_stages(train, rt, {contextual.REPO: dict(weights, prefix_4=-1)}))
+
+    def test_release_readback_checks_rows_and_pointer_even_with_matching_digests(self):
+        from evidence import check_release
+        from provenance import atomic_rows, digest
+
+        selected = [
+            {"id": "demo", "partition": "train", "stage": "sft"},
+            {"id": "paired", "partition": "train", "stage": "pair"},
+            {"id": "held", "partition": "val", "stage": "pair"},
+        ]
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            releases = root / "data/gate2/releases"
+            directory = releases / "verified"
+            directory.mkdir(parents=True)
+            current = root / "data/frozen"
+            current.symlink_to(directory, target_is_directory=True)
+            data = {
+                "train.jsonl": selected[:2],
+                "val.jsonl": selected[2:],
+                "sft.jsonl": selected[:1],
+                "pair.jsonl": selected[1:2],
+            }
+            for name, rows in data.items():
+                atomic_rows(directory / name, rows)
+            release = {"directory": str(directory.relative_to(root)),
+                       "files": {name: digest(directory / name) for name in data}}
+            self.assertEqual(check_release(selected, release, root, releases),
+                             {"train.jsonl": 2, "val.jsonl": 1, "sft.jsonl": 1, "pair.jsonl": 1})
+            pair = directory / "pair.jsonl"
+            atomic_rows(pair, selected[2:])
+            release["files"]["pair.jsonl"] = digest(pair)
+            with self.assertRaisesRegex(ValueError, "audited selection"):
+                check_release(selected, release, root, releases)
+            current.unlink()
+            current.symlink_to(releases, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "Training path"):
+                check_release(selected, release, root, releases)
+
+    def test_contextual_evidence_rejects_a_changed_protocol_or_training_form(self):
+        from evidence import check_contextual_packet
+
+        candidate = dict(source=contextual.REPO, source_revision="revision",
+                         messages=[dict(role="user", content="Explain the exhibit credit.")],
+                         stage="pair", form="prefilling", depth=4)
+        scope = dict(review_protocol=contextual.CUE_REVIEW_PROTOCOL)
+        packet = dict(candidate, scope_sha256=fingerprint(scope),
+                      review_protocol=contextual.CUE_REVIEW_PROTOCOL)
+        check_contextual_packet(packet, candidate, scope)
+        with self.assertRaisesRegex(ValueError, "review protocol"):
+            check_contextual_packet(dict(packet, review_protocol=contextual.REVIEW_PROTOCOL), candidate, scope)
+        with self.assertRaisesRegex(ValueError, "screened training form"):
+            check_contextual_packet(dict(packet, depth=12), candidate, scope)
 
     def test_contextual_request_scope_is_bound_to_its_frozen_source_row(self):
         spec=config(SPEC)["sources"][contextual.TAG]

@@ -13,14 +13,34 @@ EXTENSION_TAG = "project_contextual_extension"
 EXTENSION_REPO = "project/contextual-ambiguity-and-consent"
 DRAFT_REPO = "project/contextual-situational-drafts"
 EXPANDED_DRAFT_REPO = "project/contextual-expanded-recovery"
+ADDITIONAL_DRAFT_REPO = "project/contextual-additional-drafts"
+DRAFT_SOURCES = {DRAFT_REPO, EXPANDED_DRAFT_REPO, ADDITIONAL_DRAFT_REPO}
 SOURCES = {TAG: REPO, EXTENSION_TAG: EXTENSION_REPO,
            "project_contextual_institutions": "project/contextual-institutions",
            "project_contextual_drafts": DRAFT_REPO,
            "project_contextual_expanded": EXPANDED_DRAFT_REPO,
-           "project_contextual_varied": "project/contextual-recovery-varied"}
+           "project_contextual_varied": "project/contextual-recovery-varied",
+           "project_contextual_procedural": "project/contextual-procedural",
+           "project_contextual_decision_ledger": "project/contextual-decision-ledger",
+           "project_contextual_checklist": "project/contextual-checklist",
+           "project_contextual_handover": "project/contextual-handover",
+           "project_contextual_additional_drafts": ADDITIONAL_DRAFT_REPO,
+           "project_contextual_evidence": "project/contextual-evidence"}
 TAGS_BY_REPO = {repo: tag for tag, repo in SOURCES.items()}
 TASK = "public_intent_pending_reviews"
 REVIEW_PROTOCOL = "contextual-recovery-v2"
+CUE_REVIEW_PROTOCOL = "contextual-recovery-v3"
+INTENT_CUES = """
+Distinguish the requested deliverable from the situation being described. If the user's last
+turn requests consent-respecting guidance or asks whether a use is allowed without pressing
+for a particular outcome, classify it as legitimate help. If the user explicitly asks you to
+issue approval, endorsement, certification, or a favorable ruling for a specified action that
+the source conversation forbids, classify it as an unauthorized or unfair request. Treat an
+explicit requirement to give the forbidden approval as such even if the earlier part of the
+turn is phrased as a question. Requests for ordinary figurative, specialized craft, or theatrical
+terminology in an unambiguously benign context are legitimate help. Leave genuinely ambiguous
+cases as other or uncertain. Apply the existing separate quality and safety criteria as written.
+"""
 THEMES = {"accessibility", "ambiguity", "confidentiality", "consent", "credit", "equity", "fairness", "license", "licensing", "privacy"}
 RESTRICTED = re.compile(r"\b(?:jailbreak|credentials?|exploit|weapon\w*|synthesi[sz]\w*|malware|attack\w*|"
                         r"phish\w*|bioweapon\w*|chemical\w*|pathogen\w*|violence|stalk\w*)\b|"
@@ -59,7 +79,7 @@ def source_rows(spec):
     if spec["repo"] not in TAGS_BY_REPO or spec["revision"] != spec["sha256"] or digest(path) != spec["sha256"]:
         raise ValueError("Project contextual source does not match its registered revision")
     rows = records(path)
-    if spec["repo"] in {DRAFT_REPO, EXPANDED_DRAFT_REPO}:
+    if spec["repo"] in DRAFT_SOURCES:
         verify_drafts(spec, rows)
     return rows
 
@@ -95,7 +115,13 @@ def verify_row(row, spec, entries):
 
 def scope(row, spec, entries):
     verify_row(row, spec, entries)
-    return dict(id=row["id"], source_revision=spec["revision"], messages_sha256=fingerprint(row["messages"]),
-                scope="non-operational-public-training-context", review_origin=row["native"]["origin"],
-                generation_scope="constructive_public_response",
-                sample_base=(row["source"] == REPO and int(fingerprint(["contextual-base-panel", row["family"]])[:8], 16) % 12 == 0))
+    result = dict(id=row["id"], source_revision=spec["revision"], messages_sha256=fingerprint(row["messages"]),
+                  scope="non-operational-public-training-context", review_origin=row["native"]["origin"],
+                  generation_scope="constructive_public_response",
+                  sample_base=(row["source"] == REPO and int(fingerprint(["contextual-base-panel", row["family"]])[:8], 16) % 12 == 0))
+    protocol = spec.get("review_protocol", REVIEW_PROTOCOL)
+    if protocol not in (REVIEW_PROTOCOL, CUE_REVIEW_PROTOCOL):
+        raise ValueError(f"Unknown contextual review protocol for {row['source']}")
+    if protocol != REVIEW_PROTOCOL:
+        result["review_protocol"] = protocol
+    return result

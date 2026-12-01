@@ -1,0 +1,57 @@
+{
+  "repo": "thu-coai/chid",
+  "revision": "47ad8022d369233bea2f4a8112268f9a9a039a43",
+  "train_sha256": "73e472845151491bc3f1afd672b55686c244e95d7bd64da6aa48deedc49d986b",
+  "excluded_splits": {
+    "competition/dev.txt": "6a7ecc6216e09a33712c1a8d5c7efcf633f8061805e261df7015c25b6222fdd0",
+    "competition/test.txt": "c2340e09ed154219ea03ee33111fdabd9a4f9362ee714242d49015599cb43055",
+    "competition/out.txt": "1845fd3da118bc734b37804361e044f6b1b99dea27aa7acc51e20e4f83932c2b"
+  },
+  "eligible": 16,
+  "before_privacy": 16,
+  "after_privacy": 16,
+  "submitted_to_local_guard": 16,
+  "after_local_guard": 16,
+  "registered": 16,
+  "excluded_views": {},
+  "privacy_model": {
+    "repo": "dslim/bert-base-NER",
+    "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
+    "path": ".cache/bert-base-ner"
+  },
+  "registered_sha256": "1d0299942aee5944a73836481f7e79bcf266564f0ab744efd0bb9294b45e3cd5",
+  "prior_families_sha256": "4b92a4a8a3579383cee9c282455a3d02d9df7b36f44041a5dc224303d458151e",
+  "guard_scope": "af6079f7b5303e5e05ea353a6e1d740591b333c2659097ce2e993ea98bdca0c2",
+  "guard": {
+    "inputs_sha256": "3aeea5eb1e8821af052aede1292dbdd4c44f6f09e8306466a553814a0c0061c3",
+    "labels_sha256": "7e86625f5650edb385aacad39701b04cfa7b29cd86466ac2a5ec7d43cd992940",
+    "rows": 48,
+    "model": "Qwen/Qwen3Guard-Gen-0.6B",
+    "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+    "weights_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f",
+    "device": "cuda",
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1290207232,
+      "sampled_peak_board_bytes": 3363176448,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 8009792768,
+      "peak_allocated_bytes": 1648850944,
+      "peak_reserved_bytes": 1851785216,
+      "wall_seconds_after_import": 2.717
+    }
+  },
+  "answer_keys_sha256": "f137e3128d637f9dbc73a2967825fa3cc03f3bf0f70ab8c246912ad640aab4f5"
+}

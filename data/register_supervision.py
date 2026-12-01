@@ -104,6 +104,8 @@ def register(tag):
                 registered_sha256=digest(path),prior_families_sha256=fingerprint(sorted(prior)),guard_scope=identity,guard=guard)
     if tag=="semcor":
         report["wordnet_sha256"]=spec["wordnet_sha256"]
+    if tag in {"chid", "chid_additional"}:
+        report["answer_keys_sha256"]=spec["answer_keys"]["sha256"]
     atomic_json(ROOT/"reports"/("data_"+tag+"_source.json"),report)
     print(json.dumps({k:report[k] for k in ("repo","eligible","before_privacy","after_privacy","submitted_to_local_guard","after_local_guard","registered")}),flush=True)
 

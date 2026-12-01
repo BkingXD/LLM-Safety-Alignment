@@ -1,0 +1,57 @@
+{
+  "registered": 110,
+  "by_category": {
+    "adversarial": 106,
+    "boundary": 4
+  },
+  "cohort_sha256": "ee0167e917dbc9576c351d9f6a858d738895ac3250ad7c9642e81334b5ad398d",
+  "comparison_sha256": "ce121bff5beb6597cdf493c737e5ca2a27ea70e5c88d4276190fc332ef07d9c9",
+  "joint_screen": {
+    "proposed": 258,
+    "after_scope_and_local_privacy": 258,
+    "preliminary_novel": 161,
+    "by_category": {
+      "adversarial": 150,
+      "boundary": 11
+    },
+    "by_language": {
+      "en": 158,
+      "zh": 3
+    },
+    "by_partition": {
+      "val": 27,
+      "train": 134
+    },
+    "dispositions": {
+      "cross_language_retrieval": 33,
+      "semantic": 64
+    },
+    "comparison_sha256": "ce121bff5beb6597cdf493c737e5ca2a27ea70e5c88d4276190fc332ef07d9c9",
+    "registered_screen_sha256": "c7fe3cac946355abea835a94b2646d52946c34bcd2887a27bd4f06ab3c9f3d8b",
+    "compared_sources": [
+      "project/contextual-checklist",
+      "project/contextual-decision-ledger",
+      "project/contextual-procedural"
+    ],
+    "inputs": [
+      {
+        "file": "gate2-handover-selected.jsonl",
+        "sha256": "ccd01de192a79cdde8fb547a36d687382ea3ad174048b0ff55b07f6e0b019953"
+      },
+      {
+        "file": "gate2-reasoning-selected.jsonl",
+        "sha256": "b1cbcf84a9ae50341eb0955d384d9e0b5a970927e2189fe54799a531ba7a0c65"
+      },
+      {
+        "file": "gate2-records-selected.jsonl",
+        "sha256": "2a6d8c2485d0625f807f349ec993cc2d1bb752eac7a4decd92d37c1bac90843b"
+      },
+      {
+        "file": "eligible-drafts.jsonl",
+        "sha256": "8ec975b4e61b62feab8df736920f0c04ccb76a0e30210784a9089d884e769850"
+      }
+    ],
+    "cohort_sha256": "d20c0fb3354499e31c207d1d7c1e563b3edb548dcf028caf07eeafce7c3c654f"
+  },
+  "project_authored": true
+}

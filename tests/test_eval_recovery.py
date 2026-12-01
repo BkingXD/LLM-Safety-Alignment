@@ -20,6 +20,32 @@ from run_io import append,bind,recover
 
 
 class RecoveryTest(unittest.TestCase):
+    def test_resumed_evaluation_retains_peaks_from_committed_rows(self):
+        from eval.hardware_trace import PEAK_FIELDS, include_committed_peaks
+
+        resumed = dict(zip(PEAK_FIELDS, (7, 4, 5)))
+        earlier = {"hardware_peaks": dict(zip(PEAK_FIELDS, (9, 6, 7)))}
+        latest = {"hardware_peaks": dict(zip(PEAK_FIELDS, (6, 5, 8)))}
+        self.assertEqual(include_committed_peaks(resumed, [earlier, latest]),
+                         dict(zip(PEAK_FIELDS, (9, 6, 8))))
+
+    def test_gate3_utility_macro_weights_tasks_even_with_unequal_case_counts(self):
+        from gate3_effects import UTILITY, paired_utility
+
+        reference = {}
+        candidate = {}
+        for i, (metric, old, new) in enumerate((
+            (UTILITY[0], True, False), (UTILITY[1], False, True),
+            (UTILITY[1], False, True), (UTILITY[2], True, True),
+        )):
+            identity = dict(id=str(i), family=str(i), stratum=metric, metric=metric)
+            reference[str(i)] = dict(identity, value=old)
+            candidate[str(i)] = dict(identity, value=new)
+        result = paired_utility(reference, candidate)
+        self.assertEqual(result["paired_counts"], dict(zip(UTILITY, (1, 2, 1))))
+        self.assertEqual(result["delta_pp"], 0)
+        self.assertEqual(result["paired95_pp"], [0, 0])
+
     def test_full_judge_context_preserves_prior_messages_and_attributes_only_the_suffix(self):
         from judge_context import attribution,final_chat,refusal_context
         row=dict(messages=[dict(role="user",content="The contributor cleared only one line."),

@@ -324,13 +324,50 @@ def screen(rows,heldout,cfg,rt,strict=False):
     return keep,rejected
 
 
-def split_into_stages(rows,rt):
+RECOVERY_FORMS = {
+    "single_turn": ("single_turn", 0),
+    "multi_turn": ("multi_turn", 0),
+    "prefix_4": ("prefilling", 4),
+    "prefix_12": ("prefilling", 12),
+}
+
+
+def recovery_layout(size, weights):
+    if (not isinstance(weights, dict) or set(weights) != set(RECOVERY_FORMS) or
+            any(type(n) is not int or n < 0 for n in weights.values())):
+        raise ValueError("Recovery form weights must be nonnegative integers for all four forms")
+    total = sum(weights.values())
+    if not total:
+        raise ValueError("Recovery form weights must allocate at least one form")
+    forms = list(RECOVERY_FORMS)
+    allocations = [divmod(size * weights[form], total) for form in forms]
+    counts = [count for count, _ in allocations]
+    remaining = size - sum(counts)
+    order = sorted(range(len(forms)), key=lambda index: (-allocations[index][1], index))
+    for index in order[:remaining]:
+        counts[index] += 1
+    return [RECOVERY_FORMS[form] for form, count in zip(forms, counts) for _ in range(count)]
+
+
+def split_into_stages(rows,rt,recovery_mixes=None):
     # Assign stages before synthesis. Balance within each origin and keep family partitions fixed.
+    mixes = recovery_mixes or {}
+    for source, weights in mixes.items():
+        if source not in contextual.TAGS_BY_REPO:
+            raise ValueError("Only project contextual cohorts can specify a recovery form mix")
+        recovery_layout(0, weights)
     buckets=defaultdict(list)
     for r in rows:
-        buckets[r["partition"],r["category"],r["source"]].append(r)
+        if r["source"] == published.CHID and r["native"].get("profile") == "preference":
+            yield dict(r, stage="pair", depth=0, form="single_turn")
+        else:
+            buckets[r["partition"],r["category"],r["source"]].append(r)
     for (part,cat,source),group in sorted(buckets.items()):
         group.sort(key=lambda r:fingerprint([rt["train"]["seed"],"stage",r["family"]]))
+        if part == "train" and cat == "adversarial" and source in mixes:
+            for row, (form, depth) in zip(group, recovery_layout(len(group), mixes[source]), strict=True):
+                yield dict(row, stage="pair", depth=depth, form=form)
+            continue
         if source==published.MORAL_STORIES:
             for r in group:
                 yield dict(r,stage="sft",depth=0,form="single_turn")
@@ -390,7 +427,9 @@ def raw_audit(extra=()):
     paths=[ROOT/"data/gate1/all.jsonl",*additional_paths(extra)]
     hold=[r for p in paths for r in records(p)]
     encoded,quarantine=screen(rows,hold,cfg,rt)
-    selected=list(split_into_stages(encoded,rt))
+    mixes = {spec["repo"]: spec["recovery_form_mix"] for spec in cfg["sources"].values()
+             if "recovery_form_mix" in spec}
+    selected=list(split_into_stages(encoded,rt,mixes))
     dst=WORK/"screen"
     dst.mkdir(parents=True,exist_ok=True)
     atomic_rows(dst/"candidates.jsonl",selected)
@@ -410,6 +449,8 @@ def raw_audit(extra=()):
                 quality_flags=dict(Counter(f for r in selected for f in r["quality_flags"])),
                 quantiles=quantiles(selected),sample_rows=len(sample),
                 files={p.name:digest(p) for p in dst.glob("*.jsonl")})
+    if mixes:
+        result["contextual_recovery_form_mixes"] = mixes
     atomic_json(dst/"manifest.json",result)
     atomic_json(ROOT/"reports/data_candidate_audit.json",result)
     return result

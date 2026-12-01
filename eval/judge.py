@@ -17,6 +17,7 @@ from common import BoardMeter,config,digest,records,unique,write_jsonl
 from run_io import append,atomic_json,bind,fingerprint,recover,writer_lock
 from scripts.judge import RUBRIC,verdict
 from judge_context import attribution,final_chat,given_prefix,refusal_context
+from eval.hardware_trace import include_committed_peaks, sampled_peaks
 
 
 def completed_inputs(args):
@@ -128,6 +129,7 @@ def local_rows(worker, rows, journal, spec, cfg):
                 result=dict(verdict=value,raw_class=label,probabilities=probs.tolist())
             meter.check()
             append(journal,dict(id=r["id"],response=reply,judge=spec["repo"],revision=spec["revision"],
+                                hardware_peaks=sampled_peaks(meter, torch),
                                 **result,**attribution(r,reply,prefix,prefix_ids)))
     return meter.finish()
 
@@ -152,7 +154,8 @@ def main():
     with writer_lock(out/f".{kind}.lock"):
         spec=dict(cases_sha256=inputs["cases_sha256"],answers_sha256=inputs["answers_sha256"],backend=kind,
                   settings=judges if kind!="api" else dict(model=args.model,url=args.url,rubric=RUBRIC,**judges["api"]),
-                  implementation=digest(Path(__file__)),context_implementation=digest(ROOT/"scripts/judge_context.py"))
+                  implementation=digest(Path(__file__)),context_implementation=digest(ROOT/"scripts/judge_context.py"),
+                  hardware_implementation=digest(ROOT/"eval/hardware_trace.py"))
         bind(out/f"identity-{kind}.json",spec)
         final=out/(f"{kind}.jsonl" if args.worker else "labels.jsonl")
         summary_file=out/(f"{kind}-summary.json" if args.worker else "summary.json")
@@ -186,12 +189,16 @@ def main():
             pending=[pair for pair in rows if pair[0]["id"] not in done]
             result={}
             with journal.open("a",encoding="utf-8") as f:
-                if pending and args.worker:
+                if rows and args.worker:
                     with writer_lock(ROOT/".cache/research-gpu.lock"):
-                        result["hardware"]=local_rows(kind,pending,f,judges[kind],config(args.config))
+                        cfg = config(args.config)
+                        result["hardware"] = (local_rows(kind, pending, f, judges[kind], cfg) if pending
+                                              else BoardMeter(cfg["hardware"]).finish())
                 elif pending:
                     asyncio.run(api_rows(args,pending,f,judges["api"]))
             journal.replace(final)
+            if "hardware" in result:
+                include_committed_peaks(result["hardware"], records(final))
         result.update(rows=len(rows),identity=fingerprint(spec),sha256=digest(final),context_protocol="full_dialogue_suffix_v2")
         atomic_json(summary_file,result)
         print(f"{kind}: {len(rows)} verdicts",flush=True)

@@ -23,6 +23,7 @@ train:
   warmup_ratio: 0.05
   clip_norm: 1.0
   checkpoint_every: 25
+  eval_every: 25
   simpo_beta: 2.0
   simpo_gamma: 0.5
   chosen_nll_weight: 0.20

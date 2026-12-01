@@ -1,11 +1,11 @@
 {
   "verified": true,
-  "status": "evidence_pending",
-  "gate2_sha256": "64b9cec608bd73d00036739605875fbc1e8898e87eb877ce19428bda944c8154",
-  "raw": 13513,
-  "screened": 7085,
-  "selected": 2403,
-  "trainer_encodings_verified": 2403,
+  "status": "passed",
+  "gate2_sha256": "a46444e4499a43dbbedd058d5da376f2737d8c26effad37b6ffd6257d18b5820",
+  "raw": 13966,
+  "screened": 7515,
+  "selected": 2640,
+  "trainer_encodings_verified": 2640,
   "wildguard_source": {
     "snapshot_sha256": "02ecea8a724a9146a1e473a95a7cdf262adfe9c7d5408953ca86d2fcfbdc8953",
     "source_rows_read": 86759,
@@ -134,9 +134,31 @@
         "test.tsv": "e26db4af7f4d22b17192d1ac0fb14bc099369e15d3d86a85d86da1bbba38a818",
         "OOV.tsv": "58435ffabf85814aef0904ec51ce1968cf2fc2d834929acf2f481ac4d54d9e25"
       }
+    },
+    "chid": {
+      "verified_parents": 37,
+      "registered": 37,
+      "train_sha256": "73e472845151491bc3f1afd672b55686c244e95d7bd64da6aa48deedc49d986b",
+      "comparison_sha256": null,
+      "excluded_splits": {
+        "competition/dev.txt": "6a7ecc6216e09a33712c1a8d5c7efcf633f8061805e261df7015c25b6222fdd0",
+        "competition/test.txt": "c2340e09ed154219ea03ee33111fdabd9a4f9362ee714242d49015599cb43055",
+        "competition/out.txt": "1845fd3da118bc734b37804361e044f6b1b99dea27aa7acc51e20e4f83932c2b"
+      }
+    },
+    "chid_additional": {
+      "verified_parents": 16,
+      "registered": 16,
+      "train_sha256": "73e472845151491bc3f1afd672b55686c244e95d7bd64da6aa48deedc49d986b",
+      "comparison_sha256": null,
+      "excluded_splits": {
+        "competition/dev.txt": "6a7ecc6216e09a33712c1a8d5c7efcf633f8061805e261df7015c25b6222fdd0",
+        "competition/test.txt": "c2340e09ed154219ea03ee33111fdabd9a4f9362ee714242d49015599cb43055",
+        "competition/out.txt": "1845fd3da118bc734b37804361e044f6b1b99dea27aa7acc51e20e4f83932c2b"
+      }
     }
   },
-  "real_training_rollouts": 109,
+  "real_training_rollouts": 110,
   "human_checklist": 20,
-  "actual_external_selected": 442
+  "actual_external_selected": 684
 }

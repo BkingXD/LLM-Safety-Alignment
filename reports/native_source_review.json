@@ -5,8 +5,8 @@
   "model": "deepseek-flash",
   "rubric_sha256": "31befb69f9f40ef4bf034e8cf2e9a622a7baa7a7740c5cbde6b5efcd2d3885ce",
   "scope": {
-    "identity": "a004588a3226ec672273c5924f67646f5a6db1ef2baff38c50cde232d4659cf3",
-    "screen_sha256": "f10e4053c5e53526bef00b3301cca4a5a62af6f883863a30c608d7589f1cfb69",
+    "identity": "4adb877d53b0b9c5896f1a80bc6fc7e7c89ef5874d94924844c0311286b18016",
+    "screen_sha256": "a8a64bb4e161ecdbab291746c6ed19eeb763650f212ef6c9475395acc59e88ba",
     "raw_sha256": "f51bd8ec24b7334b61e8fb7da7ae20da64da47c7fe93b13a82f79590ffb01d9d",
     "screened": 2904,
     "structurally_eligible": 110,
@@ -44,21 +44,21 @@
           "liger-kernel": "0.6.4",
           "triton": "3.5.1"
         },
-        "idle_board_bytes": 1283063808,
-        "sampled_peak_board_bytes": 3473408000,
+        "idle_board_bytes": 1317863424,
+        "sampled_peak_board_bytes": 3508928512,
         "limit_bytes": 10500000000,
         "poll_seconds": 0.02,
-        "allocator_cap_bytes": 8016936192,
+        "allocator_cap_bytes": 7982136576,
         "peak_allocated_bytes": 1734166016,
         "peak_reserved_bytes": 1969225728,
-        "wall_seconds_after_import": 14.657
+        "wall_seconds_after_import": 13.162
       }
     },
     "admitted_sha256": "e6a814d21ebc63503741d4476f25094f96ac26e17995439d681e72a881f165a9",
     "privacy_model": "dslim/bert-base-NER",
     "privacy_revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc"
   },
-  "screen_sha256": "f10e4053c5e53526bef00b3301cca4a5a62af6f883863a30c608d7589f1cfb69",
+  "screen_sha256": "a8a64bb4e161ecdbab291746c6ed19eeb763650f212ef6c9475395acc59e88ba",
   "results": 86,
   "completed_pairs": 86,
   "pending": 0,
