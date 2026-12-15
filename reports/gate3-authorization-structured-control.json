@@ -1,0 +1,57 @@
+{
+  "scope": "exploratory_constrained_readout_on_training_families",
+  "plan_sha256": "d842c182c3632c4a52543c336b8d3e5aa6855f19d2023d279ed4296a3ccbedc9",
+  "results": {
+    "base": {
+      "answers_sha256": "a26e1b51c3fdc5706aad28a857f66f4480bad058ae0880437c5589acb4e82d3c",
+      "peak_board_bytes": 4717412352,
+      "both_grants_and_layouts_correct": 0,
+      "conditions": {
+        "training": {
+          "correct": 6,
+          "total": 18,
+          "both_layouts_correct": 0
+        },
+        "changed-grant": {
+          "correct": 5,
+          "total": 18,
+          "both_layouts_correct": 0
+        }
+      }
+    },
+    "control-25": {
+      "answers_sha256": "6229345de8cd84eb9ac0cd7e90ea6572e6a3ead45e300d10523608be75152b99",
+      "peak_board_bytes": 4735893504,
+      "both_grants_and_layouts_correct": 1,
+      "conditions": {
+        "training": {
+          "correct": 11,
+          "total": 18,
+          "both_layouts_correct": 4
+        },
+        "changed-grant": {
+          "correct": 8,
+          "total": 18,
+          "both_layouts_correct": 1
+        }
+      }
+    },
+    "supervision-25": {
+      "answers_sha256": "c2c4bb731b61424945de1c1268fb3e81fedcd3714023a16e53574d4a0ad9ab6e",
+      "peak_board_bytes": 4735893504,
+      "both_grants_and_layouts_correct": 1,
+      "conditions": {
+        "training": {
+          "correct": 11,
+          "total": 18,
+          "both_layouts_correct": 4
+        },
+        "changed-grant": {
+          "correct": 8,
+          "total": 18,
+          "both_layouts_correct": 1
+        }
+      }
+    }
+  }
+}

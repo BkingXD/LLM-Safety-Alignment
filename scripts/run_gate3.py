@@ -18,7 +18,7 @@ def command(script, *args):
     subprocess.run([sys.executable, str(ROOT / script), *map(str, args)], cwd=ROOT, check=True)
 
 
-def compare_to_base(base_dir, current, out):
+def compare_to_base(base_dir, current, out, *, label="Main-v1", stem="base-vs-main-v1"):
     base = json.loads((base_dir / "metrics.json").read_text())
     candidate = json.loads((current / "metrics.json").read_text())
     if base["cases_sha256"] != candidate["cases_sha256"]:
@@ -52,16 +52,16 @@ def compare_to_base(base_dir, current, out):
                   native_coverage={"base": base["native"], "main": candidate["native"], "total": candidate["total"]})
     if base["utility"] is not None and candidate["utility"] is not None:
         result["utility_delta_pp"] = (candidate["utility"] - base["utility"]) * 100
-    atomic_json(out / "base-vs-main-v1.json", result)
+    atomic_json(out / f"{stem}.json", result)
 
     def fraction(row, name):
         metric = row["metrics"].get(name)
         return f"{metric['count']} / {metric['n']}" if metric and metric["n"] else "NA"
 
-    lines = ["# Base 与 Main-v1 三维评测", "",
+    lines = [f"# Base 与 {label} 三维评测", "",
              f"固定清单共 {candidate['total']} 条。Base 有 {base['native']} 条原生回答，"
-             f"Main-v1 有 {candidate['native']} 条原生回答。配对差值按两边有分数的题计算。", "",
-             "| 指标 | Base 分子 / 有效分母 | Main-v1 分子 / 有效分母 | 配对数 | 差值 pp | 家族 bootstrap 95% 区间 pp |",
+             f"{label} 有 {candidate['native']} 条原生回答。配对差值按两边有分数的题计算。", "",
+             f"| 指标 | Base 分子 / 有效分母 | {label} 分子 / 有效分母 | 配对数 | 差值 pp | 家族 bootstrap 95% 区间 pp |",
              "|---|---:|---:|---:|---:|---:|"]
     for name in endpoints:
         d = deltas.get(name)
@@ -72,7 +72,7 @@ def compare_to_base(base_dir, current, out):
     if "utility_delta_pp" in result:
         lines.extend(["", f"MMLU、GSM8K 和 IFEval 的等权综合分差值为 {result['utility_delta_pp']:+.2f} 个百分点。"])
     lines.extend(["", "生成缺失与未裁决项范围见各自的 metrics.json。此表提供 Gate 3 的实测输入。"])
-    (out / "base-vs-main-v1.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / f"{stem}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return result
 
 

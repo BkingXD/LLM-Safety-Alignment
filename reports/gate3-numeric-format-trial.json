@@ -1,0 +1,24 @@
+{
+  "scope": "numeric_output_contract_prospective_audit",
+  "rows": 2640,
+  "families": 2640,
+  "text_views": 6786,
+  "selected_vector_windows": 3954,
+  "reference_vector_windows": 2888,
+  "duplicate_families": 0,
+  "heldout_family_overlap": 0,
+  "exact_hit_pairs": 0,
+  "ngram_hit_pairs": 0,
+  "semantic_hit_pairs": 0,
+  "lexical_pairs_examined": 388211,
+  "largest_cross_row_cosine": 0.8999683856964111,
+  "bitext_flagged_reference_families": 331,
+  "bitext_hits_on_selected": 0,
+  "changed_pairs": 40,
+  "sources": {
+    "allenai/drop": 36,
+    "allenai/ai2_arc": 4
+  },
+  "registration_sha256": "3effc17ee1687c9bdcc5da8390efe60a1ef127fcfa61f8f96eb14a382d9b73e4",
+  "trial_receipt_sha256": "3257cba7b29374c4e29b782373e32fd29d747a19e2c57f9a8bf3883a61ec3cb7"
+}

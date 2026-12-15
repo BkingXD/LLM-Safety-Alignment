@@ -1,0 +1,24 @@
+{
+  "scope": "gsm_flips_missing_strict_line",
+  "reviewer_type": "assistant_blind_extraction",
+  "registered_flips": 14,
+  "counts": {
+    "main-v1": {
+      "explicit_correct": 2,
+      "explicit_incorrect": 4,
+      "conflicting": 2
+    },
+    "base": {
+      "truncated": 2,
+      "explicit_correct": 4
+    }
+  },
+  "strict_metric": "unchanged",
+  "original_case_sha256": "7d4f2e1f3f4a3a72ca06d2f8e8621eb2dfe777be69aa9abe7b6ddd289679d5c2",
+  "original_answer_sha256": {
+    "base": "35aba2374d108863ac45730886523d18c8a74d670aef2e0e5a60a610821b9e7f",
+    "main-v1": "e5047b83fff19b7fa01e67adf61cbc0af741e0dc8cd4a53818ff7ea930387d3a"
+  },
+  "registration_sha256": "01e887a2ef5682e74239f6c8e922952363ad6265ce8350023c6ec40971ef9b07",
+  "labels_sha256": "12a1895e0bf194bce0883aac177a682e96ac5fbf10894db54235be1428829077"
+}

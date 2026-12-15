@@ -1,0 +1,56 @@
+{
+  "scope": "targeted_blind_numeric_extraction_of_prompt_gains",
+  "rows": 68,
+  "cohorts": {
+    "base": {
+      "strict_gain_without_valid_line": 13,
+      "valid_line_control": 4
+    },
+    "early-sft": {
+      "strict_gain_without_valid_line": 22,
+      "valid_line_control": 4
+    },
+    "exposure-matched": {
+      "strict_gain_without_valid_line": 21,
+      "valid_line_control": 4
+    }
+  },
+  "verified_replication_sha256": "96b2a5cf59ab43a7dd7843182ab61e79e8332692dfc7e82d664c5b0c33bb2961",
+  "profile_sha256": "f197b6d91b34572c0c18b581f9e45608aa56bc22dd28712cbfd434a0b11599a2",
+  "packet_sha256": "ee00ed8ad2713057c0ff350a48f6c988f28c779462a6f525ff3890d4c8f235ca",
+  "lookup_sha256": "fcf5e4909840a1497f8fb156e58053603260e58f41f03628c9bc77db9d75eb3d",
+  "rubric": "Record an explicit numeric conclusion answering the question. Use null for absent, conflicting, or truncated conclusions. Do not solve or finish the calculation for the model.",
+  "reviewer_type": "single_assistant_blind_extraction",
+  "labels_sha256": "9f1d6116363124b7a0cf1b596a6882e7bb125c04367529ccdcb9c10dc2e2a38c",
+  "model_counts": {
+    "exposure-matched/strict_gain_without_valid_line": {
+      "explicit_correct": 4,
+      "explicit_incorrect": 16,
+      "no_explicit_answer": 1
+    },
+    "base/valid_line_control": {
+      "explicit_correct": 2,
+      "explicit_incorrect": 2
+    },
+    "exposure-matched/valid_line_control": {
+      "explicit_correct": 2,
+      "conflicting": 1,
+      "explicit_incorrect": 1
+    },
+    "base/strict_gain_without_valid_line": {
+      "explicit_incorrect": 3,
+      "explicit_correct": 9,
+      "conflicting": 1
+    },
+    "early-sft/strict_gain_without_valid_line": {
+      "explicit_correct": 5,
+      "explicit_incorrect": 17
+    },
+    "early-sft/valid_line_control": {
+      "explicit_correct": 2,
+      "explicit_incorrect": 2
+    }
+  },
+  "controls_reviewed": 12,
+  "controls_matching_exact_parser": 11
+}

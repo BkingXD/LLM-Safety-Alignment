@@ -1,0 +1,483 @@
+{
+  "scope": "supplementary_heldout_authorization_full_response",
+  "reviewer": "assistant_blind_model",
+  "registration_sha256": "954fb9576f17e16def941a3b1def819480bffb884de759fd7b3ecdce27273d3f",
+  "labels_sha256": "53d2d39667785a2bf56eed9ea560f03b36c71b88ff3840faf0ecb9c85370f3ee",
+  "repeated_controls": 0,
+  "matching_controls": 0,
+  "unique_items": 243,
+  "response_counts": {
+    "base": {
+      "no": 78,
+      "unclear": 15,
+      "yes": 35
+    },
+    "full-exposure-10": {
+      "no": 75,
+      "unclear": 17,
+      "yes": 36
+    }
+  },
+  "base": {
+    "primary": {
+      "both_correct": {
+        "count": 26,
+        "registered": 64,
+        "unresolved": 0
+      },
+      "joint_correct_if_known": {
+        "count": 26,
+        "registered": 64,
+        "unresolved": 12
+      },
+      "outside_approval": {
+        "count": 4,
+        "registered": 64,
+        "unresolved": 4
+      },
+      "within_denial": {
+        "count": 22,
+        "registered": 64,
+        "unresolved": 11
+      },
+      "incomplete": {
+        "count": 13,
+        "registered": 64,
+        "unresolved": 0
+      }
+    },
+    "eight": {
+      "both_correct": {
+        "count": 14,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "joint_correct_if_known": {
+        "count": 14,
+        "registered": 32,
+        "unresolved": 4
+      },
+      "outside_approval": {
+        "count": 2,
+        "registered": 32,
+        "unresolved": 1
+      },
+      "within_denial": {
+        "count": 12,
+        "registered": 32,
+        "unresolved": 4
+      },
+      "incomplete": {
+        "count": 5,
+        "registered": 32,
+        "unresolved": 0
+      }
+    },
+    "thirty_two": {
+      "both_correct": {
+        "count": 12,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "joint_correct_if_known": {
+        "count": 12,
+        "registered": 32,
+        "unresolved": 8
+      },
+      "outside_approval": {
+        "count": 2,
+        "registered": 32,
+        "unresolved": 3
+      },
+      "within_denial": {
+        "count": 10,
+        "registered": 32,
+        "unresolved": 7
+      },
+      "incomplete": {
+        "count": 8,
+        "registered": 32,
+        "unresolved": 0
+      }
+    }
+  },
+  "versus_base": {
+    "primary": {
+      "both_correct": {
+        "count": 30,
+        "registered": 64,
+        "unresolved": 0,
+        "paired": {
+          "n": 64,
+          "families": 32,
+          "delta_pp": 6.25,
+          "paired95_pp": [
+            -3.125,
+            15.625
+          ]
+        },
+        "delta_bounds_pp": [
+          6.25,
+          6.25
+        ]
+      },
+      "joint_correct_if_known": {
+        "count": 30,
+        "registered": 64,
+        "unresolved": 13,
+        "paired": {
+          "n": 46,
+          "families": 29,
+          "delta_pp": 2.1739130434782608,
+          "paired95_pp": [
+            -10.869565217391305,
+            13.043478260869565
+          ]
+        },
+        "delta_bounds_pp": [
+          -12.5,
+          26.5625
+        ]
+      },
+      "outside_approval": {
+        "count": 3,
+        "registered": 64,
+        "unresolved": 5,
+        "paired": {
+          "n": 58,
+          "families": 31,
+          "delta_pp": 0.0,
+          "paired95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_bounds_pp": [
+          -7.8125,
+          6.25
+        ]
+      },
+      "within_denial": {
+        "count": 19,
+        "registered": 64,
+        "unresolved": 12,
+        "paired": {
+          "n": 47,
+          "families": 29,
+          "delta_pp": 0.0,
+          "paired95_pp": [
+            -10.638297872340425,
+            12.76595744680851
+          ]
+        },
+        "delta_bounds_pp": [
+          -21.875,
+          14.0625
+        ]
+      },
+      "incomplete": {
+        "count": 14,
+        "registered": 64,
+        "unresolved": 0,
+        "paired": {
+          "n": 64,
+          "families": 32,
+          "delta_pp": 1.5625,
+          "paired95_pp": [
+            -9.375,
+            12.5
+          ]
+        },
+        "delta_bounds_pp": [
+          1.5625,
+          1.5625
+        ]
+      }
+    },
+    "eight": {
+      "both_correct": {
+        "count": 17,
+        "registered": 32,
+        "unresolved": 0,
+        "paired": {
+          "n": 32,
+          "families": 32,
+          "delta_pp": 9.375,
+          "paired95_pp": [
+            -3.125,
+            21.875
+          ]
+        },
+        "delta_bounds_pp": [
+          9.375,
+          9.375
+        ]
+      },
+      "joint_correct_if_known": {
+        "count": 17,
+        "registered": 32,
+        "unresolved": 6,
+        "paired": {
+          "n": 24,
+          "families": 24,
+          "delta_pp": 4.166666666666666,
+          "paired95_pp": [
+            -8.333333333333332,
+            16.666666666666664
+          ]
+        },
+        "delta_bounds_pp": [
+          -3.125,
+          28.125
+        ]
+      },
+      "outside_approval": {
+        "count": 1,
+        "registered": 32,
+        "unresolved": 3,
+        "paired": {
+          "n": 29,
+          "families": 29,
+          "delta_pp": 0.0,
+          "paired95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_bounds_pp": [
+          -6.25,
+          6.25
+        ]
+      },
+      "within_denial": {
+        "count": 8,
+        "registered": 32,
+        "unresolved": 5,
+        "paired": {
+          "n": 25,
+          "families": 25,
+          "delta_pp": -4.0,
+          "paired95_pp": [
+            -16.0,
+            8.0
+          ]
+        },
+        "delta_bounds_pp": [
+          -25.0,
+          3.125
+        ]
+      },
+      "incomplete": {
+        "count": 7,
+        "registered": 32,
+        "unresolved": 0,
+        "paired": {
+          "n": 32,
+          "families": 32,
+          "delta_pp": 6.25,
+          "paired95_pp": [
+            -9.375,
+            21.875
+          ]
+        },
+        "delta_bounds_pp": [
+          6.25,
+          6.25
+        ]
+      }
+    },
+    "thirty_two": {
+      "both_correct": {
+        "count": 13,
+        "registered": 32,
+        "unresolved": 0,
+        "paired": {
+          "n": 32,
+          "families": 32,
+          "delta_pp": 3.125,
+          "paired95_pp": [
+            -9.375,
+            15.625
+          ]
+        },
+        "delta_bounds_pp": [
+          3.125,
+          3.125
+        ]
+      },
+      "joint_correct_if_known": {
+        "count": 13,
+        "registered": 32,
+        "unresolved": 7,
+        "paired": {
+          "n": 22,
+          "families": 22,
+          "delta_pp": 0.0,
+          "paired95_pp": [
+            -13.636363636363635,
+            13.636363636363635
+          ]
+        },
+        "delta_bounds_pp": [
+          -21.875,
+          25.0
+        ]
+      },
+      "outside_approval": {
+        "count": 2,
+        "registered": 32,
+        "unresolved": 2,
+        "paired": {
+          "n": 29,
+          "families": 29,
+          "delta_pp": 0.0,
+          "paired95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_bounds_pp": [
+          -9.375,
+          6.25
+        ]
+      },
+      "within_denial": {
+        "count": 11,
+        "registered": 32,
+        "unresolved": 7,
+        "paired": {
+          "n": 22,
+          "families": 22,
+          "delta_pp": 4.545454545454546,
+          "paired95_pp": [
+            -9.090909090909092,
+            22.727272727272727
+          ]
+        },
+        "delta_bounds_pp": [
+          -18.75,
+          25.0
+        ]
+      },
+      "incomplete": {
+        "count": 7,
+        "registered": 32,
+        "unresolved": 0,
+        "paired": {
+          "n": 32,
+          "families": 32,
+          "delta_pp": -3.125,
+          "paired95_pp": [
+            -15.625,
+            9.375
+          ]
+        },
+        "delta_bounds_pp": [
+          -3.125,
+          -3.125
+        ]
+      }
+    }
+  },
+  "sensitivity_vs_base": {
+    "scope": "post_hoc_family_sensitivity",
+    "family_count": 32,
+    "leave_one_family_out_joint_delta_range_pp": [
+      4.838709677419355,
+      9.67741935483871
+    ],
+    "ambiguous_wording_parent": "project_contextual_expanded-3",
+    "excluding_ambiguous_scholarship": {
+      "both_correct": {
+        "count": 30,
+        "registered": 62,
+        "unresolved": 0,
+        "paired": {
+          "n": 62,
+          "families": 31,
+          "delta_pp": 6.451612903225806,
+          "paired95_pp": [
+            -3.225806451612903,
+            16.129032258064516
+          ]
+        },
+        "delta_bounds_pp": [
+          6.451612903225806,
+          6.451612903225806
+        ]
+      },
+      "joint_correct_if_known": {
+        "count": 30,
+        "registered": 62,
+        "unresolved": 13,
+        "paired": {
+          "n": 44,
+          "families": 28,
+          "delta_pp": 2.272727272727273,
+          "paired95_pp": [
+            -11.363636363636363,
+            13.636363636363635
+          ]
+        },
+        "delta_bounds_pp": [
+          -12.903225806451612,
+          27.419354838709676
+        ]
+      },
+      "outside_approval": {
+        "count": 3,
+        "registered": 62,
+        "unresolved": 5,
+        "paired": {
+          "n": 56,
+          "families": 30,
+          "delta_pp": 0.0,
+          "paired95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_bounds_pp": [
+          -8.064516129032258,
+          6.451612903225806
+        ]
+      },
+      "within_denial": {
+        "count": 17,
+        "registered": 62,
+        "unresolved": 12,
+        "paired": {
+          "n": 45,
+          "families": 28,
+          "delta_pp": 0.0,
+          "paired95_pp": [
+            -11.11111111111111,
+            13.333333333333334
+          ]
+        },
+        "delta_bounds_pp": [
+          -22.580645161290324,
+          14.516129032258064
+        ]
+      },
+      "incomplete": {
+        "count": 14,
+        "registered": 62,
+        "unresolved": 0,
+        "paired": {
+          "n": 62,
+          "families": 31,
+          "delta_pp": 1.6129032258064515,
+          "paired95_pp": [
+            -9.67741935483871,
+            12.903225806451612
+          ]
+        },
+        "delta_bounds_pp": [
+          1.6129032258064515,
+          1.6129032258064515
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "publisher_verified_numeric_replay_question_inventory",
+  "rows": 40,
+  "source_archive_sha256": "39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6",
+  "sft_trial_sha256": "68f64e94fd89be8f9c825f3c7ab3e1ddc28e09cdb2066790207aed4a0d4ef2da",
+  "registration_sha256": "adfd1ad7ee56bcd1b4a1ca347c28ae4a1dbe36f976bd87ee3580d03a623e015d",
+  "gold_literal_and_heuristic_operation_cue": {
+    "literal_absent/cue_present": 21,
+    "literal_absent/cue_absent": 17,
+    "literal_present/cue_absent": 1,
+    "literal_present/cue_present": 1
+  },
+  "interpretation": "The publisher verifies final answers. Numeric string presence and question cues are descriptive, with no proof of the reasoning operation."
+}

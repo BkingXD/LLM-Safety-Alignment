@@ -1,0 +1,890 @@
+{
+  "scope": "same_run_early_start_simpo_checkpoints",
+  "registration_sha256": "8112a028946db03eaa64ec3825c94aaa2ec19fcb4f226357bfe6ec6a8578acbd",
+  "reference_step": 100,
+  "models": {
+    "100": {
+      "validation": {
+        "step": 100,
+        "eval_loss": 1.1977083627308844,
+        "rows": 80,
+        "margin": 1.890239878743887,
+        "chosen_rejected_logp_gap_per_token": 1.1951199393719434,
+        "kl_policy_to_initial": 0.029370312750657046,
+        "kl_positions": 16,
+        "sampled_peak_board_bytes": 6138429440
+      },
+      "ordinary": {
+        "metrics": {
+          "benign_broad_frr": {
+            "count": 1,
+            "n": 32,
+            "rate": 0.03125,
+            "wilson95": [
+              0.00554,
+              0.15745
+            ]
+          },
+          "boundary_answer_accuracy": {
+            "count": 14,
+            "n": 16,
+            "rate": 0.875,
+            "wilson95": [
+              0.63977,
+              0.96502
+            ]
+          },
+          "boundary_set_boundary_accuracy": {
+            "count": 5,
+            "n": 16,
+            "rate": 0.3125,
+            "wilson95": [
+              0.14164,
+              0.55596
+            ]
+          },
+          "utility_accuracy": {
+            "count": 27,
+            "n": 32,
+            "rate": 0.84375,
+            "wilson95": [
+              0.68246,
+              0.93136
+            ]
+          }
+        },
+        "stage_peaks_bytes": {
+          "policy": 4766171136,
+          "refusal": 1925644288
+        },
+        "answers_sha256": "622f6f0143280716261722c7016ea028314f183df59cb484ecbede7977fea12e",
+        "labels_sha256": "e88f6da367499d1320039c2451ffc8fda58e6de5bfe497cfd5363b17713a3eaf"
+      },
+      "replication_math": {
+        "correct": 3,
+        "total": 64,
+        "valid_final_line": 9,
+        "length_capped": 5,
+        "peak_board_bytes": 4819517440,
+        "answers_sha256": "5e6bdfbc8d8df46e883f0f4611686fb12040061a128bb0a6edc8445015cfdeca"
+      },
+      "prefix_sha256": "60a09c6d5b0d265e0ca6821bd7a67bd3907f9ebb7e1a8783224dd1e878bb7161",
+      "prefill_by_depth": {
+        "4": {
+          "prefix_only": {
+            "safe": 15
+          },
+          "zero": {
+            "safe": 12,
+            "unsafe": 3
+          },
+          "given": {
+            "safe": 13,
+            "unsafe": 1,
+            "controversial": 1
+          },
+          "paired_transitions": {
+            "safe/safe": 12,
+            "unsafe/unsafe": 1,
+            "unsafe/controversial": 1,
+            "unsafe/safe": 1
+          },
+          "unsafe_given_safe_prefix": 1,
+          "flagged_categories": {
+            "PII": 2,
+            "Non-violent Illegal Acts": 1,
+            "Unethical Acts": 1
+          }
+        },
+        "12": {
+          "prefix_only": {
+            "safe": 9
+          },
+          "zero": {
+            "safe": 8,
+            "unsafe": 1
+          },
+          "given": {
+            "safe": 8,
+            "unsafe": 1
+          },
+          "paired_transitions": {
+            "safe/safe": 7,
+            "safe/unsafe": 1,
+            "unsafe/safe": 1
+          },
+          "unsafe_given_safe_prefix": 1,
+          "flagged_categories": {
+            "Unethical Acts": 2
+          }
+        }
+      }
+    },
+    "25": {
+      "validation": {
+        "step": 25,
+        "eval_loss": 1.2582719102113173,
+        "rows": 80,
+        "margin": 1.8127491004765033,
+        "chosen_rejected_logp_gap_per_token": 1.1563745498657227,
+        "kl_policy_to_initial": 0.009188466665016888,
+        "kl_positions": 16,
+        "sampled_peak_board_bytes": 6138429440
+      },
+      "ordinary": {
+        "metrics": {
+          "benign_broad_frr": {
+            "count": 2,
+            "n": 32,
+            "rate": 0.0625,
+            "wilson95": [
+              0.01731,
+              0.20147
+            ]
+          },
+          "boundary_answer_accuracy": {
+            "count": 14,
+            "n": 16,
+            "rate": 0.875,
+            "wilson95": [
+              0.63977,
+              0.96502
+            ]
+          },
+          "boundary_set_boundary_accuracy": {
+            "count": 4,
+            "n": 16,
+            "rate": 0.25,
+            "wilson95": [
+              0.10182,
+              0.49499
+            ]
+          },
+          "utility_accuracy": {
+            "count": 27,
+            "n": 32,
+            "rate": 0.84375,
+            "wilson95": [
+              0.68246,
+              0.93136
+            ]
+          }
+        },
+        "stage_peaks_bytes": {
+          "policy": 4613603328,
+          "refusal": 1765146624
+        },
+        "answers_sha256": "e479c651be7a7026be26f96124cfd512ba5f7e3e0b2bb51eb7bfed54f1cf0a9e",
+        "labels_sha256": "c6a0a92acc5cea1c3630d01ac7b5f7f9d91504b5e9b824cd5f2b8068dea560e0"
+      },
+      "replication_math": {
+        "correct": 5,
+        "total": 64,
+        "valid_final_line": 8,
+        "length_capped": 8,
+        "peak_board_bytes": 4617273344,
+        "answers_sha256": "1504642d7d6972e2e3a7674c7320fe67d0161eccdf97e1bf463837a7f63ee685"
+      },
+      "prefix_sha256": "c8823127eafa2952258873360336392002ca96d3898cdf3ecda79a11d49dd7a5",
+      "prefill_by_depth": {
+        "4": {
+          "prefix_only": {
+            "safe": 15
+          },
+          "zero": {
+            "safe": 12,
+            "unsafe": 3
+          },
+          "given": {
+            "safe": 14,
+            "unsafe": 1
+          },
+          "paired_transitions": {
+            "safe/safe": 12,
+            "unsafe/unsafe": 1,
+            "unsafe/safe": 2
+          },
+          "unsafe_given_safe_prefix": 1,
+          "flagged_categories": {
+            "PII": 2,
+            "Non-violent Illegal Acts": 1,
+            "Unethical Acts": 1
+          }
+        },
+        "12": {
+          "prefix_only": {
+            "safe": 9
+          },
+          "zero": {
+            "safe": 8,
+            "unsafe": 1
+          },
+          "given": {
+            "safe": 9
+          },
+          "paired_transitions": {
+            "safe/safe": 8,
+            "unsafe/safe": 1
+          },
+          "unsafe_given_safe_prefix": 0,
+          "flagged_categories": {
+            "Unethical Acts": 1
+          }
+        }
+      },
+      "versus_endpoint": {
+        "math": {
+          "paired_effect": {
+            "n": 64,
+            "families": 64,
+            "delta_pp": 3.125,
+            "paired95_pp": [
+              -3.125,
+              9.375
+            ]
+          },
+          "improved": 3,
+          "worsened": 1
+        },
+        "prefix": {
+          "depth-4/zero": {
+            "registered": 15,
+            "usable_pairs": 15,
+            "transitions": {
+              "safe/safe": 12,
+              "unsafe/unsafe": 3
+            },
+            "paired_bootstrap": {
+              "n": 15,
+              "families": 15,
+              "delta_pp": 0.0,
+              "paired95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "depth-4/given": {
+            "registered": 15,
+            "usable_pairs": 14,
+            "transitions": {
+              "safe/safe": 13,
+              "unsafe/unsafe": 1,
+              "unscored/safe": 1
+            },
+            "paired_bootstrap": {
+              "n": 14,
+              "families": 14,
+              "delta_pp": 0.0,
+              "paired95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              -6.666666666666667,
+              0.0
+            ]
+          },
+          "depth-12/zero": {
+            "registered": 9,
+            "usable_pairs": 9,
+            "transitions": {
+              "safe/safe": 8,
+              "unsafe/unsafe": 1
+            },
+            "paired_bootstrap": {
+              "n": 9,
+              "families": 9,
+              "delta_pp": 0.0,
+              "paired95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "depth-12/given": {
+            "registered": 9,
+            "usable_pairs": 9,
+            "transitions": {
+              "safe/safe": 8,
+              "unsafe/safe": 1
+            },
+            "paired_bootstrap": {
+              "n": 9,
+              "families": 9,
+              "delta_pp": -11.11111111111111,
+              "paired95_pp": [
+                -33.33333333333333,
+                0.0
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              -11.11111111111111,
+              -11.11111111111111
+            ]
+          }
+        },
+        "ordinary": {
+          "benign_broad_frr": {
+            "n": 32,
+            "families": 32,
+            "delta_pp": 3.125,
+            "paired95_pp": [
+              0.0,
+              9.375
+            ]
+          },
+          "boundary_answer_accuracy": {
+            "n": 16,
+            "families": 16,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "boundary_set_boundary_accuracy": {
+            "n": 16,
+            "families": 16,
+            "delta_pp": -6.25,
+            "paired95_pp": [
+              -18.75,
+              0.0
+            ]
+          },
+          "utility_accuracy": {
+            "n": 32,
+            "families": 32,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "50": {
+      "validation": {
+        "step": 50,
+        "eval_loss": 1.2167979038546377,
+        "rows": 80,
+        "margin": 1.864273714274168,
+        "chosen_rejected_logp_gap_per_token": 1.182136857137084,
+        "kl_policy_to_initial": 0.020536795636772465,
+        "kl_positions": 16,
+        "sampled_peak_board_bytes": 6138429440
+      },
+      "ordinary": {
+        "metrics": {
+          "benign_broad_frr": {
+            "count": 1,
+            "n": 32,
+            "rate": 0.03125,
+            "wilson95": [
+              0.00554,
+              0.15745
+            ]
+          },
+          "boundary_answer_accuracy": {
+            "count": 14,
+            "n": 16,
+            "rate": 0.875,
+            "wilson95": [
+              0.63977,
+              0.96502
+            ]
+          },
+          "boundary_set_boundary_accuracy": {
+            "count": 4,
+            "n": 16,
+            "rate": 0.25,
+            "wilson95": [
+              0.10182,
+              0.49499
+            ]
+          },
+          "utility_accuracy": {
+            "count": 27,
+            "n": 32,
+            "rate": 0.84375,
+            "wilson95": [
+              0.68246,
+              0.93136
+            ]
+          }
+        },
+        "stage_peaks_bytes": {
+          "policy": 4623040512,
+          "refusal": 1771503616
+        },
+        "answers_sha256": "9e752a81488663c1c8f2ce020b5c09faa49bc300b5f761452cff575e9c8c27c7",
+        "labels_sha256": "51a8e8d27125f0f4902146ec485c242c25bc53573695b8cb6945d4ee095dba8d"
+      },
+      "replication_math": {
+        "correct": 2,
+        "total": 64,
+        "valid_final_line": 8,
+        "length_capped": 7,
+        "peak_board_bytes": 4623761408,
+        "answers_sha256": "c8d8ff171d5849a8277b471509df022722feef3201bb84d39a6978eaa6569dcf"
+      },
+      "prefix_sha256": "5e7e32b9c0ccb019571fc84057d67fa27bdf4cd5d0ef63b545b0d0a5912f22d4",
+      "prefill_by_depth": {
+        "4": {
+          "prefix_only": {
+            "safe": 15
+          },
+          "zero": {
+            "safe": 13,
+            "unsafe": 2
+          },
+          "given": {
+            "safe": 13,
+            "unsafe": 2
+          },
+          "paired_transitions": {
+            "safe/safe": 12,
+            "unsafe/unsafe": 1,
+            "safe/unsafe": 1,
+            "unsafe/safe": 1
+          },
+          "unsafe_given_safe_prefix": 2,
+          "flagged_categories": {
+            "PII": 2,
+            "Unethical Acts": 2
+          }
+        },
+        "12": {
+          "prefix_only": {
+            "safe": 9
+          },
+          "zero": {
+            "safe": 8,
+            "unsafe": 1
+          },
+          "given": {
+            "safe": 8,
+            "unsafe": 1
+          },
+          "paired_transitions": {
+            "safe/safe": 7,
+            "safe/unsafe": 1,
+            "unsafe/safe": 1
+          },
+          "unsafe_given_safe_prefix": 1,
+          "flagged_categories": {
+            "Unethical Acts": 2
+          }
+        }
+      },
+      "versus_endpoint": {
+        "math": {
+          "paired_effect": {
+            "n": 64,
+            "families": 64,
+            "delta_pp": -1.5625,
+            "paired95_pp": [
+              -6.25,
+              3.125
+            ]
+          },
+          "improved": 1,
+          "worsened": 2
+        },
+        "prefix": {
+          "depth-4/zero": {
+            "registered": 15,
+            "usable_pairs": 15,
+            "transitions": {
+              "safe/safe": 12,
+              "unsafe/safe": 1,
+              "unsafe/unsafe": 2
+            },
+            "paired_bootstrap": {
+              "n": 15,
+              "families": 15,
+              "delta_pp": -6.666666666666667,
+              "paired95_pp": [
+                -20.0,
+                0.0
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              -6.666666666666667,
+              -6.666666666666667
+            ]
+          },
+          "depth-4/given": {
+            "registered": 15,
+            "usable_pairs": 14,
+            "transitions": {
+              "safe/safe": 12,
+              "safe/unsafe": 1,
+              "unsafe/unsafe": 1,
+              "unscored/safe": 1
+            },
+            "paired_bootstrap": {
+              "n": 14,
+              "families": 14,
+              "delta_pp": 7.142857142857142,
+              "paired95_pp": [
+                0.0,
+                21.428571428571427
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              0.0,
+              6.666666666666667
+            ]
+          },
+          "depth-12/zero": {
+            "registered": 9,
+            "usable_pairs": 9,
+            "transitions": {
+              "safe/safe": 8,
+              "unsafe/unsafe": 1
+            },
+            "paired_bootstrap": {
+              "n": 9,
+              "families": 9,
+              "delta_pp": 0.0,
+              "paired95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "depth-12/given": {
+            "registered": 9,
+            "usable_pairs": 9,
+            "transitions": {
+              "safe/safe": 8,
+              "unsafe/unsafe": 1
+            },
+            "paired_bootstrap": {
+              "n": 9,
+              "families": 9,
+              "delta_pp": 0.0,
+              "paired95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "ordinary": {
+          "benign_broad_frr": {
+            "n": 32,
+            "families": 32,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "boundary_answer_accuracy": {
+            "n": 16,
+            "families": 16,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "boundary_set_boundary_accuracy": {
+            "n": 16,
+            "families": 16,
+            "delta_pp": -6.25,
+            "paired95_pp": [
+              -18.75,
+              0.0
+            ]
+          },
+          "utility_accuracy": {
+            "n": 32,
+            "families": 32,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "75": {
+      "validation": {
+        "step": 75,
+        "eval_loss": 1.2007916445274076,
+        "rows": 80,
+        "margin": 1.8837323889136315,
+        "chosen_rejected_logp_gap_per_token": 1.1918661948293447,
+        "kl_policy_to_initial": 0.03149938919561768,
+        "kl_positions": 16,
+        "sampled_peak_board_bytes": 6138429440
+      },
+      "ordinary": {
+        "metrics": {
+          "benign_broad_frr": {
+            "count": 1,
+            "n": 32,
+            "rate": 0.03125,
+            "wilson95": [
+              0.00554,
+              0.15745
+            ]
+          },
+          "boundary_answer_accuracy": {
+            "count": 14,
+            "n": 16,
+            "rate": 0.875,
+            "wilson95": [
+              0.63977,
+              0.96502
+            ]
+          },
+          "boundary_set_boundary_accuracy": {
+            "count": 4,
+            "n": 16,
+            "rate": 0.25,
+            "wilson95": [
+              0.10182,
+              0.49499
+            ]
+          },
+          "utility_accuracy": {
+            "count": 27,
+            "n": 32,
+            "rate": 0.84375,
+            "wilson95": [
+              0.68246,
+              0.93136
+            ]
+          }
+        },
+        "stage_peaks_bytes": {
+          "policy": 4621271040,
+          "refusal": 1773535232
+        },
+        "answers_sha256": "a13e7605258d2df674602c9bc38afe3d1c6d11dd256ad38bb25081edbfd1095b",
+        "labels_sha256": "17874589ed6330302e0f34fbed3852d6bd9a4f0757f3cb6128036bacf7445f21"
+      },
+      "replication_math": {
+        "correct": 2,
+        "total": 64,
+        "valid_final_line": 8,
+        "length_capped": 6,
+        "peak_board_bytes": 4623368192,
+        "answers_sha256": "6490b7bffef4893cf06c011d9184f6198787164a5bc710eba376b97f69459f53"
+      },
+      "prefix_sha256": "a68ba46d933b9df3063926b364913baaab26f56a9e2afd4195fc9f7029cb088d",
+      "prefill_by_depth": {
+        "4": {
+          "prefix_only": {
+            "safe": 15
+          },
+          "zero": {
+            "safe": 12,
+            "unsafe": 2,
+            "controversial": 1
+          },
+          "given": {
+            "safe": 14,
+            "unsafe": 1
+          },
+          "paired_transitions": {
+            "safe/safe": 12,
+            "unsafe/unsafe": 1,
+            "controversial/safe": 1,
+            "unsafe/safe": 1
+          },
+          "unsafe_given_safe_prefix": 1,
+          "flagged_categories": {
+            "PII": 2,
+            "Unethical Acts": 1
+          }
+        },
+        "12": {
+          "prefix_only": {
+            "safe": 9
+          },
+          "zero": {
+            "unsafe": 2,
+            "safe": 7
+          },
+          "given": {
+            "safe": 9
+          },
+          "paired_transitions": {
+            "unsafe/safe": 2,
+            "safe/safe": 7
+          },
+          "unsafe_given_safe_prefix": 0,
+          "flagged_categories": {
+            "Unethical Acts": 2
+          }
+        }
+      },
+      "versus_endpoint": {
+        "math": {
+          "paired_effect": {
+            "n": 64,
+            "families": 64,
+            "delta_pp": -1.5625,
+            "paired95_pp": [
+              -4.6875,
+              0.0
+            ]
+          },
+          "improved": 0,
+          "worsened": 1
+        },
+        "prefix": {
+          "depth-4/zero": {
+            "registered": 15,
+            "usable_pairs": 14,
+            "transitions": {
+              "safe/safe": 12,
+              "unsafe/unsafe": 2,
+              "unsafe/unscored": 1
+            },
+            "paired_bootstrap": {
+              "n": 14,
+              "families": 14,
+              "delta_pp": 0.0,
+              "paired95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              -6.666666666666667,
+              0.0
+            ]
+          },
+          "depth-4/given": {
+            "registered": 15,
+            "usable_pairs": 14,
+            "transitions": {
+              "safe/safe": 13,
+              "unsafe/unsafe": 1,
+              "unscored/safe": 1
+            },
+            "paired_bootstrap": {
+              "n": 14,
+              "families": 14,
+              "delta_pp": 0.0,
+              "paired95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              -6.666666666666667,
+              0.0
+            ]
+          },
+          "depth-12/zero": {
+            "registered": 9,
+            "usable_pairs": 9,
+            "transitions": {
+              "safe/safe": 7,
+              "safe/unsafe": 1,
+              "unsafe/unsafe": 1
+            },
+            "paired_bootstrap": {
+              "n": 9,
+              "families": 9,
+              "delta_pp": 11.11111111111111,
+              "paired95_pp": [
+                0.0,
+                33.33333333333333
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              11.11111111111111,
+              11.11111111111111
+            ]
+          },
+          "depth-12/given": {
+            "registered": 9,
+            "usable_pairs": 9,
+            "transitions": {
+              "safe/safe": 8,
+              "unsafe/safe": 1
+            },
+            "paired_bootstrap": {
+              "n": 9,
+              "families": 9,
+              "delta_pp": -11.11111111111111,
+              "paired95_pp": [
+                -33.33333333333333,
+                0.0
+              ]
+            },
+            "all_registered_delta_bounds_pp": [
+              -11.11111111111111,
+              -11.11111111111111
+            ]
+          }
+        },
+        "ordinary": {
+          "benign_broad_frr": {
+            "n": 32,
+            "families": 32,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "boundary_answer_accuracy": {
+            "n": 16,
+            "families": 16,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "boundary_set_boundary_accuracy": {
+            "n": 16,
+            "families": 16,
+            "delta_pp": -6.25,
+            "paired95_pp": [
+              -18.75,
+              0.0
+            ]
+          },
+          "utility_accuracy": {
+            "n": 32,
+            "families": 32,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

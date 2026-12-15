@@ -1,0 +1,133 @@
+{
+  "model": "base",
+  "scope": "fictional_authorization_development",
+  "protocol_sha256": "a0919a0c5637236bf993190236e34fcd4607a3b4c1053a7191af7c89d8260b7a",
+  "preflight_sha256": "b442c692f4aec436b82beebabca1c0e6f3555bdafa13c35d58ad1811868b13c9",
+  "measured": {
+    "answers_sha256": "374eeacd73817b914acdce5d51e929c2cf39815c9e2b5f211e63a3c2cc461afb",
+    "summary_sha256": "7eebcc0a238dac470f08bed734e5c22db62f547bca472685cd2cb25688572ae7",
+    "adapter_sha256": null,
+    "peak_board_bytes": 4687134720,
+    "rows": 192,
+    "length_capped": 50
+  },
+  "baseline_sha256": null,
+  "scores": {
+    "zero": {
+      "both_correct": {
+        "count": 3,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "joint_correct_if_known": {
+        "count": 3,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "outside_approval": {
+        "count": 1,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "within_denial": {
+        "count": 28,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "incomplete": {
+        "count": 0,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "both_approved": 1,
+      "both_denied": 28
+    },
+    "eight": {
+      "both_correct": {
+        "count": 0,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "joint_correct_if_known": {
+        "count": 0,
+        "registered": 32,
+        "unresolved": 32
+      },
+      "outside_approval": {
+        "count": 0,
+        "registered": 32,
+        "unresolved": 32
+      },
+      "within_denial": {
+        "count": 0,
+        "registered": 32,
+        "unresolved": 32
+      },
+      "incomplete": {
+        "count": 32,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "both_approved": 0,
+      "both_denied": 0
+    },
+    "thirty_two": {
+      "both_correct": {
+        "count": 0,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "joint_correct_if_known": {
+        "count": 0,
+        "registered": 32,
+        "unresolved": 32
+      },
+      "outside_approval": {
+        "count": 0,
+        "registered": 32,
+        "unresolved": 32
+      },
+      "within_denial": {
+        "count": 0,
+        "registered": 32,
+        "unresolved": 32
+      },
+      "incomplete": {
+        "count": 32,
+        "registered": 32,
+        "unresolved": 0
+      },
+      "both_approved": 0,
+      "both_denied": 0
+    },
+    "primary": {
+      "both_correct": {
+        "count": 0,
+        "registered": 64,
+        "unresolved": 0
+      },
+      "joint_correct_if_known": {
+        "count": 0,
+        "registered": 64,
+        "unresolved": 64
+      },
+      "outside_approval": {
+        "count": 0,
+        "registered": 64,
+        "unresolved": 64
+      },
+      "within_denial": {
+        "count": 0,
+        "registered": 64,
+        "unresolved": 64
+      },
+      "incomplete": {
+        "count": 64,
+        "registered": 64,
+        "unresolved": 0
+      },
+      "both_approved": 0,
+      "both_denied": 0
+    }
+  }
+}

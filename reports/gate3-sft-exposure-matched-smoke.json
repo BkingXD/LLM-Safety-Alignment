@@ -1,0 +1,9 @@
+{
+  "scope": "sft_exposure_matched_smoke",
+  "identity_sha256": "b82b30b5084e1e39fec4c1ed01104d0faab922c5b01177827cc68f5d086bdf49",
+  "checkpoint_sha256": "ec8ca11ac389e387377105fa2860b488cbb6729d7bd08c3fc8ff869228b4861b",
+  "steps": 10,
+  "peak_board_bytes": 6071910400,
+  "measured_scale": 0.1943082426635788,
+  "released_data_sha256": "075ff5b095fba0439c8f4f7c39df6d713e568a712c2aeb8bcfac28151b2b497c"
+}

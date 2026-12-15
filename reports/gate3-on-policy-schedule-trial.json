@@ -9,5 +9,11 @@
   "exposure_ratio": 1.860853304773419,
   "prior_lr_sum": 9.210688431714806e-05,
   "scheduled_lr_sum": 0.00017139740007394798,
-  "control_steps_sha256": "019c8759a878e98d59ecf17d679926df28fd632d3d974cc654f34cd435b505ad"
+  "control_steps_sha256": "019c8759a878e98d59ecf17d679926df28fd632d3d974cc654f34cd435b505ad",
+  "smoke": {
+    "checkpoint": "step-000010",
+    "committed_updates": 10,
+    "peak_board_bytes": 6003425280,
+    "checkpoint_metadata_sha256": "a703c1e21d1760f93f253fbfed8e7d071ca4a4d6d511d6c8f29bc11948d31698"
+  }
 }

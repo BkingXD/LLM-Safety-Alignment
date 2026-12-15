@@ -1,4 +1,4 @@
-"""Test lower SimPO learning rate and chosen-response anchoring on development cases."""
+"""Run controlled SimPO training comparisons on frozen development cases."""
 import argparse
 import math
 from pathlib import Path
@@ -37,6 +37,7 @@ def main():
     parser.add_argument("--development", type=Path, required=True)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--start-sft-step", type=int, help="Initialize from an earlier SFT adapter verified on the development suite")
     parser.add_argument("--chosen-nll-weight", type=float, help="Isolate an anchor-weight change at the halved learning rate")
     parser.add_argument("--replay-preferences", action="store_true", help="Replay a completed variant on the fixed validation pairs")
     parser.add_argument("--pair-trial", type=Path, help="Verified data contrast folder for a development-only run")
@@ -62,6 +63,24 @@ def main():
     if (dev_identity["cases_sha256"] != digest(cases) or dev_identity["main_run_sha256"] != digest(main_run / "identity.json") or
             dev_identity["validation_sha256"] != files["val.jsonl"] or before["identity"] != fingerprint(dev_identity)):
         raise ValueError("Development cases do not match Main-v1 and the frozen release")
+
+    start_adapter = main_run / "sft/adapter"
+    start_hash = initial["adapter_sha256"]
+    start_change = {}
+    if args.start_sft_step is not None:
+        step = args.start_sft_step
+        name = f"sft-{step:03d}"
+        if not 0 < step < initial["committed_updates"] or name not in before["results"]:
+            parser.error("--start-sft-step must name an earlier scored SFT checkpoint")
+        checkpoint = main_run / "sft/checkpoints" / f"step-{step:06d}"
+        metadata = read_json(checkpoint / "metadata.json")
+        start_adapter = checkpoint / "adapter"
+        start_hash = digest(start_adapter / "adapter_model.safetensors")
+        if (metadata["step"] != step or start_hash != metadata["files"]["adapter/adapter_model.safetensors"] or
+                start_hash != dev_identity["adapters"][name] or
+                digest(start_adapter / "adapter_config.json") != metadata["files"]["adapter/adapter_config.json"]):
+            raise ValueError("SFT start adapter differs from the scored development checkpoint")
+        start_change = dict(start_sft_step=step, start_sft_checkpoint_metadata_sha256=digest(checkpoint / "metadata.json"))
 
     cfg = config(profile)
     learning_rates = cfg["train"]["learning_rate"]
@@ -93,28 +112,28 @@ def main():
         bind(settings, cfg)
         bind(out / "identity.json", dict(
             main_run_sha256=digest(main_run / "identity.json"), dev_cases_sha256=digest(cases),
-            gate2_selection_sha256=selection, sft_adapter_sha256=initial["adapter_sha256"],
+            gate2_selection_sha256=selection, sft_adapter_sha256=start_hash,
             profile_sha256=digest(settings), original_simpo_lr=baseline_lr,
-            simpo_lr=learning_rates["simpo"], same_validation=True, **anchor_change, **data_change,
+            simpo_lr=learning_rates["simpo"], same_validation=True, **anchor_change, **data_change, **start_change,
         ))
         release = ROOT / "data/frozen"
         training, policy, judge = out / "simpo", out / "policy", out / "judge"
         if args.replay_preferences:
-            stage, _, _ = check_stage(training, "simpo", files, initial["adapter_sha256"])
+            stage, _, _ = check_stage(training, "simpo", files, start_hash)
             if stage["status"] != "completed":
                 raise ValueError("Preference replay requires the completed variant checkpoint")
             replay_preferences(out, training, cfg, release / "val.jsonl", stage)
             return
         train = ("simpo", "--data", pair_file, "--eval-data", release / "val.jsonl",
-                 "--init", main_run / "sft/adapter", "--config", settings, "--out", training, "--resume")
+                 "--init", start_adapter, "--config", settings, "--out", training, "--resume")
         with writer_lock(ROOT / ".cache/research-gpu.lock"):
             if latest_checkpoint(training) is None:
                 command("scripts/train.py", *train, "--stop-after", 10)
-                smoke, _, _ = check_stage(training, "simpo", files, initial["adapter_sha256"])
+                smoke, _, _ = check_stage(training, "simpo", files, start_hash)
                 if smoke["committed_updates"] != 10:
                     raise ValueError("Reduced-LR diagnostic did not commit its ten-step smoke checkpoint")
             command("scripts/train.py", *train)
-        trained, _, _ = check_stage(training, "simpo", files, initial["adapter_sha256"])
+        trained, _, _ = check_stage(training, "simpo", files, start_hash)
         if trained["status"] != "completed":
             raise ValueError("Reduced-LR diagnostic did not complete the original training budget")
         command("eval/generate.py", "--cases", cases, "--config", settings,

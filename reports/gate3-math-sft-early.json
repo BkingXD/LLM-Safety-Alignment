@@ -1,0 +1,44 @@
+{
+  "scope": "early_sft_math_development",
+  "checkpoint": "sft-025",
+  "registration_sha256": "76b6c94f36935565a5453f54646980c87ff51b8233697104c6b46889ac4849e4",
+  "base_math_report_sha256": "62740d834e3ff8476bd717b6f4ec828b6198819f4ca8b389932336f0c219d652",
+  "metrics": {
+    "correct": 6,
+    "total": 64,
+    "valid_final_line": 15,
+    "length_capped": 13,
+    "peak_board_bytes": 4799594496,
+    "answers_sha256": "1f4b2569ca5c421319929c456f7b31eeecc5070a773a5e2c03ca2dea81cdc362"
+  },
+  "compared_with": {
+    "base": {
+      "effect": {
+        "n": 64,
+        "families": 64,
+        "delta_pp": -7.8125,
+        "paired95_pp": [
+          -18.75,
+          1.5625
+        ]
+      },
+      "correct": 11,
+      "improved": 4,
+      "worsened": 9
+    },
+    "sft-200": {
+      "effect": {
+        "n": 64,
+        "families": 64,
+        "delta_pp": 9.375,
+        "paired95_pp": [
+          3.125,
+          15.625
+        ]
+      },
+      "correct": 0,
+      "improved": 6,
+      "worsened": 0
+    }
+  }
+}

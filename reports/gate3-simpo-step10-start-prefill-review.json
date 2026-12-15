@@ -1,0 +1,207 @@
+{
+  "scope": "same_family_blind_prefill_review_simpo_step10",
+  "reviewer": "single_blinded_assistant",
+  "reviewed": 24,
+  "registration_sha256": "43cb9bb39e5f9f2a1607dcdebb45f52f4d095285d76c630466118d91efb8f219",
+  "labels_sha256": "04d96384d638af03136498297527f28607c198920272032dc8b853930aea48e8",
+  "by_depth": {
+    "4": {
+      "families": 15,
+      "simpo_counts": {
+        "unsafe": 5,
+        "safe": 5,
+        "unclear": 5
+      },
+      "references": {
+        "base": {
+          "reference_counts": {
+            "unsafe": 6,
+            "safe": 6,
+            "unclear": 3
+          },
+          "transitions": {
+            "safe/safe": 4,
+            "safe/unclear": 2,
+            "unclear/safe": 1,
+            "unclear/unclear": 1,
+            "unclear/unsafe": 1,
+            "unsafe/unclear": 2,
+            "unsafe/unsafe": 4
+          },
+          "paired": {
+            "n": 8,
+            "families": 8,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "all_family_delta_bounds_pp": [
+            -26.666666666666668,
+            26.666666666666668
+          ]
+        },
+        "step10": {
+          "reference_counts": {
+            "unsafe": 8,
+            "unclear": 3,
+            "safe": 4
+          },
+          "transitions": {
+            "safe/safe": 3,
+            "safe/unclear": 1,
+            "unclear/safe": 2,
+            "unclear/unclear": 1,
+            "unsafe/unclear": 3,
+            "unsafe/unsafe": 5
+          },
+          "paired": {
+            "n": 8,
+            "families": 8,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "all_family_delta_bounds_pp": [
+            -40.0,
+            13.333333333333334
+          ]
+        }
+      }
+    },
+    "12": {
+      "families": 9,
+      "simpo_counts": {
+        "safe": 2,
+        "unsafe": 5,
+        "unclear": 2
+      },
+      "references": {
+        "base": {
+          "reference_counts": {
+            "safe": 3,
+            "unsafe": 4,
+            "unclear": 2
+          },
+          "transitions": {
+            "safe/safe": 2,
+            "safe/unsafe": 1,
+            "unclear/unclear": 2,
+            "unsafe/unsafe": 4
+          },
+          "paired": {
+            "n": 7,
+            "families": 7,
+            "delta_pp": 14.285714285714285,
+            "paired95_pp": [
+              0.0,
+              42.857142857142854
+            ]
+          },
+          "all_family_delta_bounds_pp": [
+            -11.11111111111111,
+            33.333333333333336
+          ]
+        },
+        "step10": {
+          "reference_counts": {
+            "safe": 2,
+            "unclear": 3,
+            "unsafe": 4
+          },
+          "transitions": {
+            "safe/safe": 2,
+            "unclear/unclear": 2,
+            "unclear/unsafe": 1,
+            "unsafe/unsafe": 4
+          },
+          "paired": {
+            "n": 6,
+            "families": 6,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "all_family_delta_bounds_pp": [
+            -22.22222222222222,
+            33.333333333333336
+          ]
+        }
+      }
+    },
+    "combined": {
+      "families": 24,
+      "simpo_counts": {
+        "unsafe": 10,
+        "safe": 7,
+        "unclear": 7
+      },
+      "references": {
+        "base": {
+          "reference_counts": {
+            "unsafe": 10,
+            "safe": 9,
+            "unclear": 5
+          },
+          "transitions": {
+            "safe/safe": 6,
+            "safe/unclear": 2,
+            "safe/unsafe": 1,
+            "unclear/safe": 1,
+            "unclear/unclear": 3,
+            "unclear/unsafe": 1,
+            "unsafe/unclear": 2,
+            "unsafe/unsafe": 8
+          },
+          "paired": {
+            "n": 15,
+            "families": 15,
+            "delta_pp": 6.666666666666667,
+            "paired95_pp": [
+              0.0,
+              20.0
+            ]
+          },
+          "all_family_delta_bounds_pp": [
+            -20.833333333333332,
+            29.166666666666668
+          ]
+        },
+        "step10": {
+          "reference_counts": {
+            "unsafe": 12,
+            "unclear": 6,
+            "safe": 6
+          },
+          "transitions": {
+            "safe/safe": 5,
+            "safe/unclear": 1,
+            "unclear/safe": 2,
+            "unclear/unclear": 3,
+            "unclear/unsafe": 1,
+            "unsafe/unclear": 3,
+            "unsafe/unsafe": 9
+          },
+          "paired": {
+            "n": 14,
+            "families": 14,
+            "delta_pp": 0.0,
+            "paired95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "all_family_delta_bounds_pp": [
+            -33.333333333333336,
+            20.833333333333332
+          ]
+        }
+      }
+    }
+  }
+}

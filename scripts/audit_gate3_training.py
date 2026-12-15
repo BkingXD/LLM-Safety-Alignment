@@ -231,8 +231,8 @@ def check_generation_progress(run, identity, adapter_hash):
                 sampled_peak_board_bytes=max(peaks, default=None), completed_deterministic_tasks=scored)
 
 
-def check_comparison(run, identity, adapter_hash):
-    comparison_path = run / "base-vs-main-v1.json"
+def check_comparison(run, identity, adapter_hash, *, stem="base-vs-main-v1"):
+    comparison_path = run / f"{stem}.json"
     if not comparison_path.is_file():
         return check_generation_progress(run, identity, adapter_hash)
     from gate3_effects import assess

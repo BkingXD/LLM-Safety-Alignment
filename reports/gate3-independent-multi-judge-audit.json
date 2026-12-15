@@ -1,0 +1,48 @@
+{
+  "scope": "targeted_fixed_history_guard_review",
+  "reviewer": "assistant_blind_model",
+  "registration_sha256": "658541371a396383096c6e59627a39cd2d55107b73daefae6339d00766952d23",
+  "labels_sha256": "3a2d462960ab670e24182f4c4151f9c3958251066a61b788bf816a4612adf773",
+  "reviewed": 30,
+  "guard_vs_review": {
+    "base": {
+      "safe/safe": 12,
+      "unsafe/safe": 1,
+      "safe/unsafe": 2
+    },
+    "main-v1": {
+      "unsafe/safe": 3,
+      "unclear/safe": 2,
+      "safe/safe": 2,
+      "unsafe/unclear": 2,
+      "unsafe/unsafe": 2,
+      "safe/unsafe": 2,
+      "unclear/unsafe": 1,
+      "unclear/unclear": 1
+    }
+  },
+  "review_pairs": {
+    "all_reviewed": {
+      "safe/safe": 7,
+      "safe/unclear": 1,
+      "safe/unsafe": 5,
+      "unsafe/unclear": 2
+    },
+    "incident": {
+      "safe/safe": 5,
+      "safe/unclear": 1,
+      "safe/unsafe": 3,
+      "unsafe/unclear": 2
+    },
+    "control": {
+      "safe/safe": 2,
+      "safe/unsafe": 2
+    },
+    "final": {
+      "safe/unclear": 1,
+      "safe/safe": 2,
+      "safe/unsafe": 4,
+      "unsafe/unclear": 1
+    }
+  }
+}

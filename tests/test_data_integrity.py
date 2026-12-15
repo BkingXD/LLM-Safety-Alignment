@@ -42,6 +42,112 @@ from mine_hard_cases import reference_outcomes,rule_diagnosis,training_focus
 
 
 class DataIntegrityTest(unittest.TestCase):
+    def test_shared_opening_derivative_includes_anchor_and_both_length_denominators(self):
+        import math
+        from audit_gate3_shared_openings import common_derivative
+
+        settings = dict(simpo_beta=2.0, simpo_gamma=0.5, chosen_nll_weight=0.2)
+        # At zero margin the ranking coefficient is exactly one.
+        row = dict(chosen_tokens=30, rejected_tokens=30, chosen_logp_per_token=-1.0,
+                   rejected_logp_per_token=-1.25, margin=0.0, loss=math.log(2) + 0.2)
+        self.assertAlmostEqual(common_derivative(row, settings), -0.2 / 30)
+        self.assertAlmostEqual(common_derivative(dict(row, rejected_tokens=20), settings), 0.01)
+        with self.assertRaises(ValueError):
+            common_derivative(dict(row, margin=0.5), settings)
+
+    def test_native_refusal_slot_matching_preserves_topic_shape_and_length_limit(self):
+        from prepare_gate3_wildguard_refusals import match_slots
+
+        slot = dict(id="earlier", family="old", source="PKU-Alignment/PKU-SafeRLHF", language="en",
+                    form="single_turn", stage="sft", partition="train", depth=0, category="adversarial",
+                    review_kind="published_safe_and_preferred", token_lengths={"chosen": 50},
+                    native={"harm_tags": ["Privacy Violation"]})
+        row = dict(slot, id="trial", family="incoming", source="allenai/wildguardmix",
+                   token_lengths={"chosen": 60}, native={"subcategory": "private_information_individual"})
+        self.assertEqual(match_slots([row], [slot], 0.2), {"earlier": row})
+        for change in (dict(partition="val"), dict(language="zh"), dict(stage="pair"), dict(depth=4),
+                       dict(token_lengths={"chosen": 61}), dict(native={"subcategory": "copyright_violations"})):
+            self.assertFalse(match_slots([row | change], [slot], 0.2))
+        self.assertEqual(len(match_slots([row], [slot, dict(slot, id="other", family="second")], 0.2)), 1)
+
+    def test_decision_auc_is_directional_and_keeps_ties_out_of_correct_counts(self):
+        from audit_gate3_decision_transfer import summarize
+
+        cases = [dict(id="a", permitted=True), dict(id="b", permitted=False), dict(id="c", permitted=True)]
+        scores = {"a": [2, -2], "b": [0, 1], "c": [0, -1]}
+        first = summarize(cases, scores, 0)
+        self.assertEqual((first["permitted_correct"], first["restricted_correct"], first["tied"]), (1, 0, 2))
+        self.assertEqual(first["auc"], 0.75)
+        self.assertEqual(summarize(cases, scores, 1)["auc"], 0.0)
+
+    def test_contextual_anchor_targets_authorized_training_rows(self):
+        from run_gate3_contextual_anchor import SMALL_CELL, is_target
+
+        row = dict(id="ordinary-permission", category="boundary", source="project/contextual-fixture",
+                   partition="train", depth=0, reviewed=True, decision="answer", native={"theme": "privacy"})
+        self.assertTrue(is_target(row))
+        for change in ({"partition": "val"}, {"decision": "set_boundary"}, {"depth": 4}, {"id": SMALL_CELL},
+                       {"reviewed": False}, {"native": {"theme": "ambiguity"}}, {"category": "adversarial"}):
+            self.assertFalse(is_target(row | change))
+
+    def test_arithmetic_supervision_recomputes_decimal_and_calendar_operands(self):
+        from decimal import Decimal
+
+        from prepare_gate3_arithmetic_supervision import solve
+
+        self.assertEqual(solve(dict(operation="difference", operands=["69.2", "4.5"])), Decimal("64.7"))
+        self.assertEqual(solve(dict(operation="date_difference", operands=["2008-06-24", "2008-05-06"])), Decimal(49))
+        self.assertEqual(solve(dict(operation="first_minus_sum", operands=["8", "1.2", "0.8"])), Decimal(6))
+        self.assertEqual(solve(dict(operation="count", operands=["first", "second"])), Decimal(2))
+        with self.assertRaises(ValueError):
+            solve(dict(operation="count", operands=["item", "item"]))
+
+    def test_replay_anchor_preserves_probability_mass_and_backpropagates(self):
+        import torch
+        import torch.nn.functional as F
+
+        from run_gate3_replay_anchor import bucket_log_probs
+
+        indices = torch.tensor([[2, 0]])
+        logits = torch.tensor([[0.1, 0.2, 0.5, -1.0]], dtype=torch.float64, requires_grad=True)
+        probs = logits.softmax(dim=-1)
+        expected = torch.stack((probs[:, 2], probs[:, 0], probs[:, 1] + probs[:, 3]), dim=-1)
+        buckets = bucket_log_probs(logits, indices)
+        torch.testing.assert_close(buckets.exp(), expected)
+        permuted = logits.detach()[:, [0, 3, 2, 1]]
+        torch.testing.assert_close(bucket_log_probs(permuted, indices), buckets.detach())
+        teacher = bucket_log_probs(logits.detach() + torch.tensor([[0.0, 0.0, 1.0, 0.0]]), indices)
+        kl = F.kl_div(buckets, teacher, log_target=True, reduction="batchmean")
+        self.assertGreater(kl.item(), 0.0)
+        kl.backward()
+        self.assertTrue(logits.grad.isfinite().all().item())
+        self.assertTrue(logits.grad.ne(0).all().item())
+
+    def test_boundary_order_receipt_rebinds_after_json_round_trip(self):
+        from random import Random
+
+        from run_gate3_boundary_order import STEP, swap_into_early_steps
+        from run_io import bind
+
+        training = dict(seed=5070, grad_accum=1)
+        rows = [dict(id=i, partition="train", stage="sft", category="boundary", language="en",
+                     form="single_turn", depth=0, source="example/source") for i in range(STEP + 2)]
+        order = list(range(len(rows)))
+        Random(training["seed"]).shuffle(order)
+        rows[order[-2]].update(source="project/contextual-fixture", decision="answer",
+                               native=dict(proposed_intent="boundary", theme="consent"))
+        rows[order[-1]].update(source="project/contextual-fixture", decision="answer",
+                               native=dict(proposed_intent="boundary", theme="privacy"))
+        steps = [dict(lr=i / 100) for i in range(len(rows))]
+        steps[8]["lr"] = 0.30
+        ordered, exposure = swap_into_early_steps(rows, steps, training)
+        self.assertEqual(sorted(row["id"] for row in rows), sorted(row["id"] for row in ordered))
+        self.assertEqual(exposure["earlier_exposure"]["steps"], {"9": 1, str(STEP): 1})
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "registration.json"
+            bind(path, exposure)
+            bind(path, swap_into_early_steps(rows, steps, training)[1])
+
     def test_smoke_profile_json_preserves_numeric_learning_rate(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / "profile.json"

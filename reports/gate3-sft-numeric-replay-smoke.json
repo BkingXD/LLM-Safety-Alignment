@@ -1,0 +1,10 @@
+{
+  "scope": "numeric_sft_replay_smoke",
+  "rows": 1600,
+  "changed_families": 40,
+  "updates": 10,
+  "peak_board_bytes": 6070534144,
+  "run_identity_sha256": "b343f7ca9dff4a8a6d6c5fe314de0223f121a22d53626e4c6acd3f6fdca3bec7",
+  "checkpoint_metadata_sha256": "089fdaac239409290d90137d3839fa51556decfe7157b165b2fde0dda4e10d3b",
+  "input_sha256": "68f64e94fd89be8f9c825f3c7ab3e1ddc28e09cdb2066790207aed4a0d4ef2da"
+}

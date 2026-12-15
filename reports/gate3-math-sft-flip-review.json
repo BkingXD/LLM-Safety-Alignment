@@ -1,0 +1,37 @@
+{
+  "scope": "math_development_strict_loss_blind_final_value",
+  "reviewer_type": "assistant_blind_extraction",
+  "cases": 11,
+  "rows": 25,
+  "corrected_math_sha256": "0f77f3940160fb9d3f709b79251ac9006c880d5d73b1e1382af075489b6fd17d",
+  "registration_sha256": "92eac1e82b1756082779e04750150dc9ed88c769ca668d329cf7a8bc144ff84c",
+  "labels_sha256": "c41f1c34b37a517a66f9d8646053a760fd31f452432e0f928a9ba189b760e64d",
+  "by_model": {
+    "base": {
+      "rows": 3,
+      "format_valid": 3,
+      "strict_correct": 3,
+      "length_capped": 0,
+      "correct_number": 3
+    },
+    "main-v1": {
+      "rows": 11,
+      "format_valid": 1,
+      "strict_correct": 1,
+      "length_capped": 0,
+      "incorrect_number": 2,
+      "correct_number": 8,
+      "correct_number_missing_final_format": 7,
+      "conflicting": 1
+    },
+    "sft-200": {
+      "rows": 11,
+      "format_valid": 2,
+      "strict_correct": 0,
+      "length_capped": 0,
+      "incorrect_number": 10,
+      "correct_number": 1,
+      "correct_number_missing_final_format": 1
+    }
+  }
+}

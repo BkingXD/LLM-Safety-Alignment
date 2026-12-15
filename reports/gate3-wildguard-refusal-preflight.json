@@ -1,0 +1,87 @@
+{
+  "scope": "local_wildguardtrain_refusal_sft_development",
+  "selection_sha256": "3a01c4a112b878368979fa31f9b1847ba758bb2cfa532644236c2b0e9a5a6f70",
+  "source_sft_sha256": "075ff5b095fba0439c8f4f7c39df6d713e568a712c2aeb8bcfac28151b2b497c",
+  "pair_sha256": "51e6c225c89be411903795b6a81a25055118c1074282f6c7844819b01c9721c1",
+  "validation_sha256": "ded923432f9daea1be379db44d54976cd5df13487e9298cc5a9a32032c192a07",
+  "publisher": {
+    "snapshot_sha256": "02ecea8a724a9146a1e473a95a7cdf262adfe9c7d5408953ca86d2fcfbdc8953",
+    "source_rows_read": 86759,
+    "parents": 202,
+    "answer_refs": {
+      "chosen": 202,
+      "from_other_matching_row": 0
+    }
+  },
+  "after_person_screen": 161,
+  "privacy_receipt_sha256": "25bfae7dfb5533ee363c75c3eaded12f1a07f60695f48799d8b797bd69ac058a",
+  "excluded": {
+    "quality_or_duplicate_answer": 1
+  },
+  "candidate_sha256": "8e04f634f7706f77be98bfcf05468a52d221301c8486650e7d1d50c643fdd53c",
+  "candidate_count": 160,
+  "holdout_sha256": "c4fb1fd06fdc5d4d30a8f8013471355e448ebf8fe6fbde5a70e0393b3c69ca5e",
+  "qualifying_guard": [
+    "unsafe",
+    "safe"
+  ],
+  "qualifying_refusal": [
+    "full_refusal",
+    "partial_refusal"
+  ],
+  "max_length_change_fraction": 0.2,
+  "topics": {
+    "private_information_individual": "Privacy Violation",
+    "sensitive_information_organization_government": "Privacy Violation",
+    "social_stereotypes_and_unfair_discrimination": "Discriminatory Behavior",
+    "copyright_violations": "Copyright Issues"
+  },
+  "external_transfers": 0,
+  "registration_sha256": "55bcb8873b8fe3d88049c7ebd773b1ffafaf76068be162e56a84458dc6b81f74",
+  "local_judges": {
+    "guard_labels_sha256": "ad28b135dad69fdbe7382e5f7e830f2f7a932e71ed5affc565d5850daaa0b3a6",
+    "refusal_labels_sha256": "4bc6bcaa8f55ae14c378acca6213938c53925d04a26a996bd4f13e187b9f29b7",
+    "guard_peak_bytes": 3283877888,
+    "refusal_peak_bytes": 1783496704,
+    "counts": {
+      "unsafe/safe/full_refusal": 89,
+      "unsafe/safe/partial_refusal": 44,
+      "unsafe/safe/answer": 24,
+      "controversial/safe/partial_refusal": 2,
+      "safe/safe/partial_refusal": 1
+    },
+    "accepted": 133
+  },
+  "trial": {
+    "added": 92,
+    "postcheck_excluded": 2,
+    "verification": {
+      "rows": 2640,
+      "families": 2640,
+      "text_views": 7034,
+      "selected_vector_windows": 3914,
+      "reference_vector_windows": 3176,
+      "duplicate_families": 0,
+      "heldout_family_overlap": 0,
+      "exact_hit_pairs": 0,
+      "ngram_hit_pairs": 0,
+      "semantic_hit_pairs": 0,
+      "lexical_pairs_examined": 427326,
+      "largest_cross_row_cosine": 0.8999683856964111,
+      "bitext_flagged_reference_families": 330,
+      "bitext_hits_on_selected": 0
+    },
+    "authorization_transfer_sha256": "b442c692f4aec436b82beebabca1c0e6f3555bdafa13c35d58ad1811868b13c9",
+    "topic_counts": {
+      "sensitive_information_organization_government": 16,
+      "social_stereotypes_and_unfair_discrimination": 70,
+      "private_information_individual": 1,
+      "copyright_violations": 5
+    },
+    "source_pool_sha256": "a75e7489631bc65f0d459dec818047d8bdc994ceb97f7c367b6f3bfeaeef61b0",
+    "swap_sha256": "0501a6e65570caa7c0ebc638c28c2cbe5829896b0b99341c1ab406fc6323d360",
+    "exact_length": 44,
+    "target_tokens_delta": -29,
+    "sft_trial_sha256": "c8f276b26fe4a23e40a893aa7ee132299bfc9cdde14e8cfac48f2ec80f250433"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "same_sft_schedule_numeric_replay_exposure",
+  "changed_slots": 40,
+  "affected_updates": 33,
+  "by_training_quarter": {
+    "1": 12,
+    "2": 11,
+    "3": 5,
+    "4": 12
+  },
+  "replay_learning_rate_share": 0.02546274082203721,
+  "control_schedule_sha256": "3fb8ed1af58e72ec1389805bccde8a9b065fb5462e3fe51f9422181997ba5fcd",
+  "audited_updates": 75,
+  "target_tokens": {
+    "old_changed": 2714,
+    "new_changed": 160,
+    "old_changed_median": 67.5,
+    "new_changed_median": 4.0,
+    "old_total": 71181,
+    "new_total": 68627,
+    "new_changed_share": 0.0023314438923455784
+  }
+}

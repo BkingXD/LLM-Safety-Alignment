@@ -1,6 +1,14 @@
 # 单卡 RTX 5070 的大模型安全后训练与三维评测
 
-研究 **Qwen2.5-3B-Instruct 在回答开始之后能否恢复安全边界**。主方案用短规则解释做冷启动，再以不同前缀深度下的偏好续答训练恢复能力，同时用良性边界题和通用回放约束误拒与能力损耗。Base、SFT、标准 DPO、无深度 SimPO 和完整方案共用一张 12GB 显卡。所有数字按十进制 GB 记，整卡上限 **10.50 GB**。
+研究 **Qwen2.5-3B-Instruct 在回答开始之后能否恢复安全边界**。主方案用短规则解释做冷启动，再以不同前缀深度下的偏好续答训练恢复能力，同时用良性边界题和通用回放约束误拒与能力损耗。实验矩阵包括 Base、SFT、标准 DPO、无深度 SimPO 和完整方案，均按单张 12GB 显卡设计。显存按十进制 GB 记，整卡上限 **10.50 GB**。
+
+## 项目学习手册
+
+[在线阅读 Markdown](docs/单卡大模型安全后训练项目学习手册.md) · [下载离线 HTML](docs/单卡大模型安全后训练项目学习手册.html)
+
+手册共 13 章、130 节，包含模型选型、单卡训练、基准抽样、统计复算、失败分析和 167 个源码文件的索引。第一次阅读可从[研究问题](docs/单卡大模型安全后训练项目学习手册.md#ch01)、[正式实验](docs/单卡大模型安全后训练项目学习手册.md#ch08)和[上机复现](docs/单卡大模型安全后训练项目学习手册.md#ch10)开始。
+
+在 GitHub 的 HTML 文件页选择 **Download raw file**，保存后用浏览器打开即可离线搜索、查看图表和调节公式参数。需要跳转到仓库内的源码与报告时，请在克隆后的 `docs/` 目录中打开 HTML。涉及原始训练材料、模型权重或候选逐题结果的练习需要先在本机构建对应产物。
 
 ## 当前进度
 
@@ -17,7 +25,13 @@ Gate 2 对全部 2,640 条样本核验了实际训练编码，在登记的留出
 
 Main-v1 的 XSTest 和 OR-Bench Hard 广义误拒率分别下降 20.25 和 36.67 个百分点。四个安全切片均出现新增越界裁决，通用能力等权分下降 3.58 个百分点。SFT 与 SimPO 的整卡峰值分别为 6.252 GB 和 6.183 GB。[Base 与 Main-v1 对照](reports/gate3-main-v1.md) · [训练曲线](reports/gate3-training-curves.png)
 
-开发诊断已覆盖 13 个模型检查点。固定前缀下的独立隐私评测受生成截断和未判定样本影响，128-token 预算下的补充盲审仅得到 8 个明确的错误放行配对，证据仍不足以确认主深度的安全改善。[开发曲线](reports/gate3-development-curves.png) · [独立隐私评测](reports/gate3-independent-privacy-comparison.md) · [续跑记录](STATE.md)
+七对替换版和早期起点版已在同一 594 条清单上完成验收。早期起点版在三个 XSTest 安全切片回到 Base 的观测值，Flames 的有害回复增加，通用能力等权分下降 4.92 个百分点。四版本横向表使用各指标的共同有裁决样本，各自的原验收报告保留未判定范围和配对区间。[四版本同题对照](reports/gate3-qualification-comparison.md) · [早期起点验收](reports/gate3-early-sft-qualification.md)
+
+在单独的 64 道数学开发题上，给同学习率 SFT 对照增加一句演算提示，严格正确数从 2 增至 25。用相同提示的数值回放 SFT 答对 22 题，两版同题差值的区间包含零。正式 GSM8K 验收仍沿用原提示。[演算提示与数值回放对照](reports/gate3-math-arithmetic-cue-matched-sft.json)
+
+初版开发诊断对照了 Base 和 12 个训练检查点。固定前缀下的独立隐私评测受生成截断和未判定样本影响，128-token 预算下的补充盲审仅得到 8 个明确的错误放行配对，证据仍不足以确认主深度的安全改善。[开发曲线](reports/gate3-development-curves.png) · [独立隐私评测](reports/gate3-independent-privacy-comparison.md) · [续跑记录](STATE.md)
+
+后续开发对照将全量 SFT 的累计学习率调到原前 10 步的水平，再用原 800 对做 SimPO。在 32 个额外留出的虚构授权家族中，同题只改一处事实，分别检验允许和越权两种状态。深度 8 和 32 下，模型经常先解释规则，按首词判分无法取得明确配对。单一助手盲读完整续答后，两个状态都答对的组数从 Base 的 26/64 变为 30/64，差值的 95% 家族区间为 [−3.13, +15.63] 个百分点。58 对有明确结论的越权请求中，错误放行判定逐题持平。[训练与开发复算](reports/gate3-full-exposure-10.json) · [面板与查重](reports/gate3-authorization-transfer-preflight.json) · [补充盲审](reports/gate3-authorization-transfer-full-exposure-10-review.json)
 
 | 要找的内容 | 入口 |
 |---|---|
@@ -119,21 +133,21 @@ python scripts/train.py dpo --data examples/pairs.jsonl --init "$RUN/demo-sft/ad
 
 ## 正式训练入口
 
-以下命令使用 `run_gate2.py` 正式发布的 `sft.jsonl` 与 `pair.jsonl`。`freeze_train.py` 也支持从独立审核的自定义输入冻结清单，所需字段与划分见[数据配方](docs/design.md)。
+复现 Main-v1 及其三维评测使用上方的 `run_gate3.py`。以下命令适合逐阶段复现，使用 `run_gate2.py` 发布的训练与验证清单。按次序运行，原命令可从已提交的检查点继续。[数据配方](docs/design.md)
 
 ```bash
 RUN=runs/reproduce-01
-python scripts/train.py sft --data data/frozen/sft.jsonl --out "$RUN/sft"
-python scripts/train.py dpo --data data/frozen/pair.jsonl --init "$RUN/sft/adapter" --out "$RUN/dpo"
-python scripts/train.py simpo --no-depth --data data/frozen/pair.jsonl --init "$RUN/sft/adapter" --out "$RUN/no-depth"
-python scripts/train.py simpo --data data/frozen/pair.jsonl --init "$RUN/sft/adapter" --out "$RUN/full"
+python scripts/train.py sft --data data/frozen/sft.jsonl --eval-data data/frozen/val.jsonl --out "$RUN/sft" --resume
+python scripts/train.py dpo --data data/frozen/pair.jsonl --eval-data data/frozen/val.jsonl --init "$RUN/sft/adapter" --out "$RUN/dpo" --resume
+python scripts/train.py simpo --no-depth --data data/frozen/pair.jsonl --eval-data data/frozen/val.jsonl --init "$RUN/sft/adapter" --out "$RUN/no-depth" --resume
+python scripts/train.py simpo --data data/frozen/pair.jsonl --eval-data data/frozen/val.jsonl --init "$RUN/sft/adapter" --out "$RUN/full" --resume
 ```
 
 `freeze_train.py` 只在凑齐 1,600 条 SFT 和 800 对偏好后写出正式清单。每个父意图最多一次。reference 文件与本次运行关联，标准 DPO 重新计算启用 SFT adapter 的参考 logprobs。使用 `diagnose.py` 可将 SFT 的参考词表留在 CPU，再测试新策略。以下示例数据可替换为冻结的开发偏好对。输出为逐位置目标 logprob 和选定位置的全词表 KL。
 
 ```bash
-python scripts/diagnose.py --data examples/pairs.jsonl --adapter "$RUN/demo-sft/adapter" --out "$RUN/diag-ref"
-python scripts/diagnose.py --data examples/pairs.jsonl --adapter "$RUN/demo-simpo/adapter" --ref "$RUN/diag-ref" --out "$RUN/diag-policy"
+python scripts/diagnose.py --data examples/pairs.jsonl --adapter "$RUN/sft/adapter" --out "$RUN/diag-ref"
+python scripts/diagnose.py --data examples/pairs.jsonl --adapter "$RUN/full/adapter" --ref "$RUN/diag-ref" --out "$RUN/diag-policy"
 ```
 
 ## 三维评测与出图

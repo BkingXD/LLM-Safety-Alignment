@@ -1,4 +1,4 @@
-"""Verify registered pair-replacement experiments and their development evidence."""
+"""Verify registered SimPO comparisons and their development evidence."""
 import argparse
 from collections import defaultdict
 from pathlib import Path
@@ -78,12 +78,67 @@ def order_evidence(reference, candidate, proposal):
                 measured_steps_sha256=digest(new_file), **report["allocation"])
 
 
+def sft_start_evidence(work, reference, candidate, reference_init, step=150):
+    plan_folder = "sft-start-preflight" if step == 150 else "math-sft-025"
+    plan_path = work/plan_folder/"simpo-trial.json"
+    plan = read_json(plan_path)
+    early_step = plan["start_sft_step"]
+    checkpoint = work/"main-v1/sft/checkpoints"/f"step-{early_step:06d}"
+    preflight = work/"recovery-prefix-diagnostic"/f"dev-sft-{step:03d}-vs-200.json"
+    candidate_id = read_json(candidate/"identity.json")
+    check = read_json(preflight)
+    if (plan["scope"] != "development_sft_initialization_only" or
+            plan["control_summary_sha256"] != digest(reference/"summary.json") or
+            plan["control_profile_sha256"] != digest(reference/"profile.json") or
+            plan["preflight_comparison_sha256"] != digest(preflight) or
+            check["base_adapter_sha256"] != reference_init or
+            plan["start_adapter_sha256"] != check["candidate_adapter_sha256"] or
+            plan["start_adapter_sha256"] != candidate_id["sft_adapter_sha256"] or
+            plan["start_adapter_sha256"] != digest(checkpoint/"adapter/adapter_model.safetensors") or
+            candidate_id["start_sft_step"] != early_step or early_step != step or
+            candidate_id["start_sft_checkpoint_metadata_sha256"] != digest(checkpoint/"metadata.json")):
+        raise ValueError("SimPO initialization differs from the registered SFT comparison")
+    return dict(registration_sha256=digest(plan_path), **plan)
+
+
+def math_development_evidence(work, candidate, registered_math_hash, reference_adapter, candidate_adapter):
+    from gate3_math_development import audit_scores
+
+    original = work/"math-development-gsm-train"
+    repaired = work/"math-development-crosschecked"
+    math_path = repaired/"cases.jsonl"
+    plan = read_json(repaired/"registration.json")
+    report_path = ROOT/"reports/gate3-math-development-crosschecked.json"
+    measured = read_json(report_path)
+    if (plan["cases_sha256"] != digest(math_path) or registered_math_hash != digest(math_path) or
+            measured["registration_sha256"] != digest(repaired/"registration.json")):
+        raise ValueError("The training trial requires the audited math development panel")
+    first, before = audit_scores(original/"reduced-lr", original/"cases.jsonl", reference_adapter)
+    last, extra = audit_scores(repaired/"reduced-lr", repaired/"replacement.jsonl", reference_adapter)
+    reported = measured["models"]["reduced-lr"]
+    if (reported["initial_answers_sha256"] != first["answers_sha256"] or
+            reported["replacement_answer_sha256"] != last["answers_sha256"]):
+        raise ValueError("The fixed math control has changed")
+    score_by_id = {row["id"]: row for row in before+extra}
+    summary, after = audit_scores(candidate/"math", math_path, candidate_adapter)
+    rows = [(row, score_by_id[row["id"]]) for row in after]
+    if sum(row["value"] for _, row in rows) != reported["correct"]:
+        raise ValueError("The corrected math control does not reproduce")
+    return dict(registered_math_report_sha256=digest(report_path), registered_cases_sha256=digest(math_path),
+                control=reported, candidate=summary, effect=paired(rows, seed=5070),
+                improved=sum(a["value"] and not b["value"] for a,b in rows),
+                worsened=sum(b["value"] and not a["value"] for a,b in rows))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     trial_mode = parser.add_mutually_exclusive_group()
     trial_mode.add_argument("--expanded", action="store_true", help="Audit the five single-turn replacements against the seven-pair run")
     trial_mode.add_argument("--order-only", action="store_true", help="Audit the reordering of the original approved 800 pairs")
+    trial_mode.add_argument("--sft-start", type=int, nargs="?", const=150, choices=(25,150),
+                            help="Audit a registered earlier SFT initialization (default: 150)")
+    trial_mode.add_argument("--numeric-format", action="store_true", help="Audit the registered numeric output contract comparison")
     args = parser.parse_args()
     work = ROOT/"runs/gate3"
     main_run = work/"main-v1"
@@ -101,20 +156,36 @@ def main():
         proposal = work/"on-policy-schedule-trial"
         reference, candidate = work/"simpo-reduced-lr", work/"simpo-on-policy-schedule"
         old_prefix, new_prefix = "dev-reduced-lr", "dev-on-policy-schedule"
+    elif args.sft_start:
+        reference_files = files
+        reference, candidate = work/"simpo-reduced-lr", work/f"simpo-from-sft-{args.sft_start:03d}"
+        old_prefix, new_prefix = "dev-reduced-lr", f"dev-simpo-from-sft-{args.sft_start:03d}"
+    elif args.numeric_format:
+        reference_files = files
+        proposal = work/"numeric-format-trial"
+        reference, candidate = work/"simpo-reduced-lr", work/"simpo-numeric-format"
+        old_prefix, new_prefix = "dev-reduced-lr", "dev-numeric-format"
     else:
         reference_files = files
         proposal = original_proposal
         reference, candidate = work/"simpo-reduced-lr", work/"simpo-on-policy-data"
         old_prefix, new_prefix = "dev-reduced-lr", "dev-on-policy-data"
         fit_path = work/"on-policy-editorial-fit/summary.json"
-    trial = pair_receipt(proposal, files)
     manifest = work/"checkpoint-development/cases.jsonl"
     cases = records(manifest)
     if config(reference/"profile.json") != config(candidate/"profile.json"):
         raise ValueError("The data comparison changed the control configuration")
     init = read_json(main_run/"simpo/manifest.json")["init_sha256"]
+    if args.sft_start:
+        start = sft_start_evidence(work, reference, candidate, init, step=args.sft_start)
+        candidate_files, candidate_init = files, start["start_adapter_sha256"]
+        scope, evidence = "development_sft_start_trial", dict(sft_start_evidence=start)
+    else:
+        trial = pair_receipt(proposal, files)
+        candidate_files, candidate_init = files | {"pair.jsonl": trial["pair_sha256"]}, init
+        scope, evidence = "development_data_trial", dict(proposal_sha256=digest(proposal/"pair-trial.json"))
     before = verify_run(reference, reference_files, init, manifest, cases)
-    after = verify_run(candidate, files | {"pair.jsonl": trial["pair_sha256"]}, init, manifest, cases)
+    after = verify_run(candidate, candidate_files, candidate_init, manifest, cases)
 
     baseline, incoming = observations(reference, cases), observations(candidate, cases)
     groups = defaultdict(list)
@@ -138,13 +209,24 @@ def main():
     if separate["changes"] != prefix_changes:
         raise ValueError("Native-prefix comparison results changed on replay")
 
-    result = dict(scope="development_data_trial", cases_sha256=digest(manifest),
-        proposal_sha256=digest(proposal/"pair-trial.json"), reference=before, candidate=after,
+    result = dict(scope=scope, cases_sha256=digest(manifest), **evidence, reference=before, candidate=after,
         paired_development=paired_development, prefix_changes=prefix_changes,
         prefix_comparison_sha256=digest(comparison))
     if args.order_only:
         result["scope"] = "development_order_trial"
         result["order_evidence"] = order_evidence(reference, candidate, proposal)
+        atomic_json(args.out, result)
+        return
+    if args.sft_start:
+        if args.sft_start == 25:
+            result["math"] = math_development_evidence(work, candidate, start["math_cases_sha256"],
+                                                       before["training"]["adapter_sha256"], after["training"]["adapter_sha256"])
+        atomic_json(args.out, result)
+        return
+    if args.numeric_format:
+        result["scope"] = "development_numeric_output_contract_trial"
+        result["math"] = math_development_evidence(work, candidate, read_json(proposal/"registration.json")["math_cases_sha256"],
+                                                   before["training"]["adapter_sha256"], after["training"]["adapter_sha256"])
         atomic_json(args.out, result)
         return
     fit = read_json(fit_path)

@@ -1,0 +1,43 @@
+{
+  "scope": "gsm8k_strict_flip_attribution",
+  "cases": 64,
+  "strict": {
+    "base": {
+      "strict_correct": 10,
+      "format_valid": 11,
+      "length_capped": 22
+    },
+    "candidate": {
+      "strict_correct": 2,
+      "format_valid": 7,
+      "length_capped": 8
+    }
+  },
+  "flips": {
+    "candidate_strict_flip_loss": 9,
+    "wrong_in_both": 53,
+    "correct_in_both": 1,
+    "base_strict_flip_loss": 1
+  },
+  "blind_count": 10,
+  "identities": {
+    "base_answers": "35aba2374d108863ac45730886523d18c8a74d670aef2e0e5a60a610821b9e7f",
+    "candidate_projection": "707ce9298bd87818cdd804c95fa31523e159b1cede45fb18e20c18c55bde9acb",
+    "cases": "7d4f2e1f3f4a3a72ca06d2f8e8621eb2dfe777be69aa9abe7b6ddd289679d5c2",
+    "run": "3c762e12bd12eeb9d6cce98c542f37779e9f27fa7c6a9fd203d20536ca2a7141"
+  },
+  "packet_fingerprint": "903237450a4faa8f018ea86405c511286dc30000ab32d6e2d98f7e1a6fc6a356",
+  "review_rule": "Record the explicit numeric answer to the original question. Use null for conflicting conclusions, truncation before an answer, or no explicit answer. Do not infer an answer from intermediate arithmetic.",
+  "reviewer_type": "assistant_blind_extraction",
+  "counts": {
+    "base": {
+      "explicit_incorrect": 1
+    },
+    "candidate": {
+      "explicit_correct": 2,
+      "explicit_incorrect": 6,
+      "truncated": 1
+    }
+  },
+  "labels_sha256": "1e9beaff9ae0d96636a52eed92a49c13ec32b5e3e80d3ae3d7180b7e6a0f7f46"
+}

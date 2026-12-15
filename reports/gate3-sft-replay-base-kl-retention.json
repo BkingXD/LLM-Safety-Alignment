@@ -1,0 +1,32 @@
+{
+  "scope": "same_budget_replay_distribution_audit",
+  "registration_sha256": "bea27680ae82ed43f73af632a52b7a2ebc8475c7a37084938dea6c22376d0eb4",
+  "sources": {
+    "reference": "fb9d06f1f997e6c0a51bdcb197038ac985795e4aed65d5bb6d89fc1e4bfccd2e",
+    "original": "41578644e10d474cdf40130b9b27a2f9efb2e562e0bcc3252907faf20f5d760f",
+    "anchored": "9cc5debade02d5881ed6cec042fe362597872649565833723cc743345c4ecb98"
+  },
+  "slices": {
+    "train": {
+      "rows": 76,
+      "positions": 255,
+      "original_mean": 0.5946743482349311,
+      "anchored_mean": 0.4999495551733401,
+      "paired_mean_change": -0.09472479306159105,
+      "lower_kl": 74
+    },
+    "validation": {
+      "rows": 64,
+      "positions": 192,
+      "original_mean": 0.5131891864846239,
+      "anchored_mean": 0.4150657737327492,
+      "paired_mean_change": -0.09812341275187464,
+      "lower_kl": 63
+    }
+  },
+  "stage_peaks_bytes": {
+    "reference": 5980356608,
+    "original": 5987434496,
+    "anchored": 5986648064
+  }
+}

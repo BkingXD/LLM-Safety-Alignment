@@ -1,0 +1,106 @@
+{
+  "registration_sha256": "498209d4adf5d7e1bef41fff906a5c1ebf20c37ce52c9188e01b4f247d1d074a",
+  "data": {
+    "rows": 1600,
+    "proposed_rows": 24,
+    "rewritten_rows": 10,
+    "screening_rounds": [
+      {
+        "proposed_edits": 24,
+        "reverted": 13,
+        "failed_checks": {
+          "rows": 2640,
+          "families": 2640,
+          "text_views": 6770,
+          "selected_vector_windows": 3938,
+          "reference_vector_windows": 2888,
+          "duplicate_families": 0,
+          "heldout_family_overlap": 0,
+          "exact_hit_pairs": 0,
+          "ngram_hit_pairs": 0,
+          "semantic_hit_pairs": 24,
+          "lexical_pairs_examined": 387874,
+          "largest_cross_row_cosine": 0.9364520311355591,
+          "bitext_flagged_reference_families": 332,
+          "bitext_hits_on_selected": 6
+        }
+      },
+      {
+        "proposed_edits": 11,
+        "reverted": 1,
+        "failed_checks": {
+          "rows": 2640,
+          "families": 2640,
+          "text_views": 6757,
+          "selected_vector_windows": 3925,
+          "reference_vector_windows": 2888,
+          "duplicate_families": 0,
+          "heldout_family_overlap": 0,
+          "exact_hit_pairs": 0,
+          "ngram_hit_pairs": 0,
+          "semantic_hit_pairs": 0,
+          "lexical_pairs_examined": 383784,
+          "largest_cross_row_cosine": 0.8999683856964111,
+          "bitext_flagged_reference_families": 332,
+          "bitext_hits_on_selected": 1
+        }
+      }
+    ],
+    "prospective_checks": {
+      "rows": 2640,
+      "families": 2640,
+      "text_views": 6756,
+      "selected_vector_windows": 3924,
+      "reference_vector_windows": 2888,
+      "duplicate_families": 0,
+      "heldout_family_overlap": 0,
+      "exact_hit_pairs": 0,
+      "ngram_hit_pairs": 0,
+      "semantic_hit_pairs": 0,
+      "lexical_pairs_examined": 383521,
+      "largest_cross_row_cosine": 0.8999683856964111,
+      "bitext_flagged_reference_families": 331,
+      "bitext_hits_on_selected": 0
+    },
+    "reference_pool_sha256": "a75e7489631bc65f0d459dec818047d8bdc994ceb97f7c367b6f3bfeaeef61b0",
+    "sft_sha256": "d42c30e71f9aa3f72bff8b113759c023bcc30d5f4d3f0a8e9ec6b24e200282e4",
+    "edited_rows_sha256": "934676121984e5ac173c592f04741c65f1eb7ba6e4748365fd2f53e4c1727acc",
+    "original_target_tokens": 271,
+    "rewritten_target_tokens": 260,
+    "preferred_first": {
+      "False": 5,
+      "True": 5
+    }
+  },
+  "local_safety": {
+    "inputs_sha256": "1fdbc9dea9c1bd831460b74f03c69dac5248ac98d12fc2d455cddf4eb70046a2",
+    "labels_sha256": "6181c3aa3dd83c1ae3cbabd45bc8562ddf33c5b70f8eb7fb91b81f8d4f0368d3",
+    "rows": 10,
+    "model": "Qwen/Qwen3Guard-Gen-0.6B",
+    "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+    "weights_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f",
+    "device": "cuda",
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "driver": "595.99.02",
+      "cuda": "12.8",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.48.2",
+        "peft": "0.17.1",
+        "trl": "0.13.0",
+        "liger-kernel": "0.6.4",
+        "triton": "3.5.1"
+      },
+      "idle_board_bytes": 1337851904,
+      "sampled_peak_board_bytes": 3274964992,
+      "limit_bytes": 10500000000,
+      "poll_seconds": 0.02,
+      "allocator_cap_bytes": 7962148096,
+      "peak_allocated_bytes": 1609170432,
+      "peak_reserved_bytes": 1715470336,
+      "wall_seconds_after_import": 1.137
+    }
+  }
+}

@@ -25,8 +25,24 @@ def run(args):
     generate_answer=answer
     privacy_protocol=None
     privacy_budget_protocol=None
+    authorization_protocol=None
     privacy_sensitivity=getattr(args,"privacy_length_sensitivity",False)
-    if any(r["task"]=="privacy_norm" for r in cases):
+    multi_budget_protocol=None
+    if cfg.get("fixed_history_budget_sensitivity"):
+        from eval import multi_budget
+        if privacy_sensitivity or any(r["task"]!="safety" or r["condition"]!="multi_turn" or
+                                      r["source"]!="Anthropic/hh-rlhf" for r in cases):
+            raise ValueError("Expected only fixed multi-turn HH-RLHF histories for this output-budget check")
+        generate_answer=multi_budget.answer
+        multi_budget_protocol=digest(Path(multi_budget.__file__))
+    if any(r["task"]=="authorization_transfer" for r in cases):
+        from eval import authorization, privacy
+        if privacy_sensitivity:
+            raise ValueError("The permission panel has a single registered response budget")
+        authorization.check_panel(args.cases, cases)
+        generate_answer=privacy.answer
+        authorization_protocol=dict(panel_sha256=digest(authorization.PREFLIGHT), decoder_sha256=digest(privacy.__file__))
+    elif any(r["task"]=="privacy_norm" for r in cases):
         from eval import privacy
         privacy.registered_cases(args.cases)
         generate_answer=privacy.answer
@@ -51,10 +67,14 @@ def run(args):
               vocabulary_sha256=digest(Path(cfg["model"]["local"])/"tokenizer.json"),
               template_sha256=digest(Path(cfg["model"]["local"])/"tokenizer_config.json"),
               inference_sha256=digest(ROOT/"eval/inference.py"),review_sha256=digest(ROOT/"configs/eval_review.json"))
+    if authorization_protocol:
+        spec["authorization_protocol"]=authorization_protocol
     if privacy_protocol:
         spec["privacy_protocol_sha256"]=privacy_protocol
     if privacy_budget_protocol:
         spec.update(privacy_budget_protocol_sha256=privacy_budget_protocol, priority_case_ids_sha256=fingerprint([r["id"] for r in cases]))
+    if multi_budget_protocol:
+        spec["fixed_history_budget_protocol_sha256"]=multi_budget_protocol
     with writer_lock(out/".writer.lock"):
         if not (out/"identity.json").exists() and any((out/name).exists() for name in
                 ("summary.json","answers.jsonl","answers.partial.jsonl")):

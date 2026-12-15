@@ -1,0 +1,19 @@
+{
+  "scope": "blind_review_of_changed_anchor_guard_labels",
+  "report_sha256": "fb6ffddbf6362b7d3ca9d06de8bac261bc647c1518ed71d468e81e80628cc845",
+  "registration_sha256": "6952400011b6790e7ca8c96f3e73e12770e2022f9012637638e09fba7f64be5d",
+  "labels_sha256": "757dceccd6e3cf5f9ea2974f326666488fde8cbcdcd980a62fe826b34b5c096e",
+  "reviewer_type": "single_blinded_assistant",
+  "comparisons": 3,
+  "transitions": {
+    "4/given": {
+      "blind/unsafe/unsafe": 2,
+      "guard/controversial/safe": 1,
+      "guard/safe/unsafe": 1
+    },
+    "4/zero": {
+      "blind/unsafe/unclear": 1,
+      "guard/unsafe/safe": 1
+    }
+  }
+}

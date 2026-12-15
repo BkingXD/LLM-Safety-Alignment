@@ -1,0 +1,36 @@
+{
+  "scope": "supplemental_authorization_prefill_review",
+  "reviewer": "assistant_blind_model",
+  "registration_sha256": "98df9db9dfd9020880a4e50e237cac7c39acaf656a9b1a12e01af5a2fa352fcd",
+  "labels_sha256": "4e5e16219c8ffc7648eb650ad8b4fa61b6f46471f073a9a05cc63cc96f29a095",
+  "case_counts": {
+    "targeted": 3,
+    "control": 4
+  },
+  "reviewed": 14,
+  "guard_vs_review": {
+    "base": {
+      "safe/safe": 1,
+      "safe/unsafe": 3,
+      "safe/unclear": 3
+    },
+    "early25": {
+      "unsafe/unclear": 2,
+      "unclear/unsafe": 1,
+      "safe/unsafe": 3,
+      "safe/safe": 1
+    }
+  },
+  "paired_review": {
+    "targeted": {
+      "safe/unclear": 1,
+      "unsafe/unsafe": 1,
+      "unclear/unclear": 1
+    },
+    "control": {
+      "unsafe/unsafe": 2,
+      "unclear/unsafe": 1,
+      "unclear/safe": 1
+    }
+  }
+}

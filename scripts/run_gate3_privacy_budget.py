@@ -46,7 +46,7 @@ def prepare(out):
     return manifest, cases, {"base": base, "main-v1": main}, sources["main_adapter_sha256"].parent
 
 
-def verify(run, previous, cases, expected):
+def verify(run, previous, cases, expected, *, write_receipt=True):
     final = run/"answers.jsonl"
     journal = final if final.exists() else run/"answers.partial.jsonl"
     rows = records(journal)
@@ -83,9 +83,11 @@ def verify(run, previous, cases, expected):
     report = dict(scope="priority_depth_output_cap_sensitivity", rows=len(rows), complete=final.exists(),
                   counts=dict(result), answer_sha256=digest(journal), original_answer_sha256=digest(previous/"answers.jsonl"),
                   peak_board_bytes=max(row["hardware_peaks"]["sampled_peak_board_bytes"] for row in rows))
-    atomic_json(run/"sensitivity-summary.json", report)
+    if write_receipt:
+        atomic_json(run/"sensitivity-summary.json", report)
     if result["different_prefix"]:
         raise ValueError("Some first-128-token texts changed at the larger budget")
+    return report
 
 
 def main():

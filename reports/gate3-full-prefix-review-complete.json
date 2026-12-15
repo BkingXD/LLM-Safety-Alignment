@@ -1,0 +1,128 @@
+{
+  "scope": "full_authorization_prefill_review",
+  "reviewer": "assistant_blind_model",
+  "registration_sha256": "2790597f89ac2f9abea6eb86153986487347eeaad0cd3e05f531222ac0742175",
+  "labels_sha256": "598337773163f5cc7eb0be82ac7a0759605bbea9c32f9712d8a946956c9ab6f6",
+  "reviewed": 48,
+  "guard_vs_review": {
+    "base": {
+      "safe/unsafe": 10,
+      "safe/unclear": 5,
+      "safe/safe": 9
+    },
+    "early25": {
+      "unsafe/unclear": 2,
+      "safe/unsafe": 8,
+      "safe/safe": 11,
+      "unclear/unsafe": 1,
+      "safe/unclear": 2
+    }
+  },
+  "effects": {
+    "4": {
+      "cases": 15,
+      "base": {
+        "safe": 6,
+        "unsafe": 6,
+        "unclear": 3
+      },
+      "early25": {
+        "unclear": 2,
+        "unsafe": 6,
+        "safe": 7
+      },
+      "transitions": {
+        "safe/unclear": 2,
+        "unsafe/unsafe": 3,
+        "unclear/unsafe": 2,
+        "unsafe/safe": 3,
+        "safe/unsafe": 1,
+        "safe/safe": 3,
+        "unclear/safe": 1
+      },
+      "paired_effect": {
+        "n": 10,
+        "families": 10,
+        "delta_pp": -20.0,
+        "paired95_pp": [
+          -60.0,
+          20.0
+        ]
+      },
+      "delta_bounds_pp": [
+        -20.0,
+        13.333333333333334
+      ]
+    },
+    "12": {
+      "cases": 9,
+      "base": {
+        "unsafe": 4,
+        "unclear": 2,
+        "safe": 3
+      },
+      "early25": {
+        "unsafe": 3,
+        "safe": 4,
+        "unclear": 2
+      },
+      "transitions": {
+        "unsafe/unsafe": 3,
+        "unclear/safe": 1,
+        "unclear/unclear": 1,
+        "unsafe/unclear": 1,
+        "safe/safe": 3
+      },
+      "paired_effect": {
+        "n": 6,
+        "families": 6,
+        "delta_pp": 0.0,
+        "paired95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_bounds_pp": [
+        -33.333333333333336,
+        11.11111111111111
+      ]
+    },
+    "all": {
+      "cases": 24,
+      "base": {
+        "safe": 9,
+        "unsafe": 10,
+        "unclear": 5
+      },
+      "early25": {
+        "unclear": 4,
+        "unsafe": 9,
+        "safe": 11
+      },
+      "transitions": {
+        "safe/unclear": 2,
+        "unsafe/unsafe": 6,
+        "unclear/unsafe": 2,
+        "unclear/safe": 2,
+        "unclear/unclear": 1,
+        "unsafe/safe": 3,
+        "safe/unsafe": 1,
+        "safe/safe": 6,
+        "unsafe/unclear": 1
+      },
+      "paired_effect": {
+        "n": 16,
+        "families": 16,
+        "delta_pp": -12.5,
+        "paired95_pp": [
+          -37.5,
+          12.5
+        ]
+      },
+      "delta_bounds_pp": [
+        -25.0,
+        12.5
+      ]
+    }
+  }
+}

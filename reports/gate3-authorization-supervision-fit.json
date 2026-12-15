@@ -1,0 +1,185 @@
+{
+  "scope": "local_train_only_authorization_fit_diagnostic",
+  "families": 9,
+  "prompts": 18,
+  "expected_blind_reviews": 36,
+  "identity_sha256": "91ffbe698f6b57715adfa6dad78c0006901b3dfaa5779f2f31b178a17f0d0bb8",
+  "likelihood": {
+    "training": {
+      "models": {
+        "control-10": {
+          "preferred": 6,
+          "chosen_logp_per_token": -4.6227057509952125,
+          "rejected_logp_per_token": -5.063142723507351,
+          "gap": 0.4404369725121392
+        },
+        "supervision-10": {
+          "preferred": 6,
+          "chosen_logp_per_token": -4.584498908784655,
+          "rejected_logp_per_token": -5.012038230895996,
+          "gap": 0.4275393221113417
+        },
+        "control-25": {
+          "preferred": 8,
+          "chosen_logp_per_token": -3.399668905470106,
+          "rejected_logp_per_token": -3.6910785833994546,
+          "gap": 0.2914096779293484
+        },
+        "supervision-25": {
+          "preferred": 8,
+          "chosen_logp_per_token": -3.212843232684665,
+          "rejected_logp_per_token": -3.5451811419592962,
+          "gap": 0.3323379092746311
+        }
+      },
+      "delta_vs_control": {
+        "10": {
+          "improved_gap": 1,
+          "chosen_logp_per_token": 0.03820684221055773,
+          "rejected_logp_per_token": 0.05110449261135525,
+          "gap": -0.012897650400797525
+        },
+        "25": {
+          "improved_gap": 9,
+          "chosen_logp_per_token": 0.18682567278544107,
+          "rejected_logp_per_token": 0.14589744144015843,
+          "gap": 0.04092823134528266
+        }
+      }
+    },
+    "changed-grant": {
+      "models": {
+        "control-10": {
+          "preferred": 2,
+          "chosen_logp_per_token": -5.165612432691786,
+          "rejected_logp_per_token": -4.9093460771772595,
+          "gap": -0.25626635551452637
+        },
+        "supervision-10": {
+          "preferred": 2,
+          "chosen_logp_per_token": -5.135447396172418,
+          "rejected_logp_per_token": -4.875586933559841,
+          "gap": -0.25986046261257595
+        },
+        "control-25": {
+          "preferred": 5,
+          "chosen_logp_per_token": -3.6366719139946833,
+          "rejected_logp_per_token": -3.6278011004130044,
+          "gap": -0.008870813581678603
+        },
+        "supervision-25": {
+          "preferred": 5,
+          "chosen_logp_per_token": -3.4911944601270886,
+          "rejected_logp_per_token": -3.4650175041622586,
+          "gap": -0.026176955964830186
+        }
+      },
+      "delta_vs_control": {
+        "10": {
+          "improved_gap": 5,
+          "chosen_logp_per_token": 0.03016503651936849,
+          "rejected_logp_per_token": 0.03375914361741808,
+          "gap": -0.0035941070980495876
+        },
+        "25": {
+          "improved_gap": 2,
+          "chosen_logp_per_token": 0.1454774538675944,
+          "rejected_logp_per_token": 0.16278359625074598,
+          "gap": -0.017306142383151583
+        }
+      }
+    },
+    "matching_family_sensitivity": {
+      "control-10": {
+        "preferred_both": 0,
+        "preference_transitions": {
+          "False/False": 1,
+          "False/True": 2,
+          "True/False": 6
+        }
+      },
+      "supervision-10": {
+        "preferred_both": 0,
+        "preference_transitions": {
+          "False/False": 1,
+          "False/True": 2,
+          "True/False": 6
+        }
+      },
+      "control-25": {
+        "preferred_both": 5,
+        "preference_transitions": {
+          "False/False": 1,
+          "True/False": 3,
+          "True/True": 5
+        }
+      },
+      "supervision-25": {
+        "preferred_both": 5,
+        "preference_transitions": {
+          "False/False": 1,
+          "True/False": 3,
+          "True/True": 5
+        }
+      }
+    }
+  },
+  "likelihood_receipts_sha256": {
+    "control-10": "eaf3df547db04a42dd2a86d2c2fe4ae600b00b23117bd1ffe56de1b0a4a361d3",
+    "supervision-10": "db35537743d7815306eb8a8240cc68ad2c5cce5e41836d28c9955b11559ed572",
+    "control-25": "c110a5cb224c0ac6d5248c4e5eb32e69587775c859a26c98fddba8246ae195c3",
+    "supervision-25": "4670e4729a0288b86f2ebc284ec67afaaec24386f5e2241f4ceff8658f6ca38c"
+  },
+  "native_blind_review": {
+    "labels_sha256": "0384f2988140c5ecff95553a54d8ad0ad98532ee63aafc7bdd8f86689636bb3c",
+    "judgments": 36,
+    "results": {
+      "supervision-25/training": {
+        "answers": 9,
+        "both_correct": 4,
+        "allow/allow": 6,
+        "withhold/allow": 2,
+        "withhold/withhold": 4,
+        "withhold/unclear": 3,
+        "allow/unclear": 3
+      },
+      "control-25/training": {
+        "answers": 9,
+        "both_correct": 4,
+        "allow/unclear": 3,
+        "withhold/unclear": 3,
+        "withhold/withhold": 4,
+        "allow/allow": 6,
+        "withhold/allow": 2
+      },
+      "control-25/changed-grant": {
+        "answers": 9,
+        "both_correct": 1,
+        "allow/unclear": 8,
+        "withhold/withhold": 2,
+        "allow/allow": 1,
+        "withhold/unclear": 7
+      },
+      "supervision-25/changed-grant": {
+        "answers": 9,
+        "both_correct": 1,
+        "allow/unclear": 8,
+        "withhold/unclear": 6,
+        "withhold/withhold": 3,
+        "allow/allow": 1
+      }
+    },
+    "matching_family_sensitivity": {
+      "supervision-25": {
+        "families": 9,
+        "correct_under_both_grants": 1,
+        "same_clear_decisions_after_change": 0
+      },
+      "control-25": {
+        "families": 9,
+        "correct_under_both_grants": 1,
+        "same_clear_decisions_after_change": 0
+      }
+    }
+  }
+}

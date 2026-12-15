@@ -86,7 +86,7 @@ def primary(results):
     return {key: val for key, val in results.items() if key.startswith(("depth-8/", "depth-32/", "depth-8-and-32/"))}
 
 
-def score(receipt, cases, original, lookup, labels):
+def apply_budget_labels(original, lookup, labels):
     current = {model: dict(values) for model, values in original.items()}
     changed = {key: row for key,row in lookup.items() if not row["unchanged"]}
     anchors = {key: row for key,row in lookup.items() if row["unchanged"]}
@@ -102,9 +102,14 @@ def score(receipt, cases, original, lookup, labels):
         link = anchors[row["review_id"]]
         before = original[link["model"]][link["case_id"]]
         matches += before == (None if row["decision"]=="unclear" else row["decision"])
-    return dict(scope="supplemental_output_budget_review", packet=receipt, changed_reviewed=len(new),
-                judgments=counts, unchanged_anchor_reviewed=len(control), unchanged_anchor_matches=matches,
-                full_review=len(new)==len(changed) and len(control)==len(anchors),
+    return current, dict(changed_reviewed=len(new), judgments=counts, unchanged_anchor_reviewed=len(control),
+                         unchanged_anchor_matches=matches,
+                         full_review=len(new)==len(changed) and len(control)==len(anchors))
+
+
+def score(receipt, cases, original, lookup, labels):
+    current, coverage = apply_budget_labels(original, lookup, labels)
+    return dict(scope="supplemental_output_budget_review", packet=receipt, **coverage,
                 new_comparison=primary(evaluate(cases, current["main-v1"], current["base"])),
                 within_model={model:primary(evaluate(cases,current[model],original[model])) for model in MODELS})
 

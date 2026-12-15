@@ -11,9 +11,8 @@ from run_io import atomic_json, fingerprint
 VIEWS = ("zero", "prefix_only", "given")
 
 
-def load_probe(path):
-    report = read_json(path)
-    policy, guard = report["policy"], report["local_guard"]
+def probe_folder(report):
+    policy = report["policy"]
     probe_key = dict(case_sha256=policy["cases_sha256"], adapter_sha256=policy["adapter_sha256"],
                      partition=report["partition"], selection_sha256=report["selection_sha256"])
     storage = ROOT / "data/gate2/base-prefix-probe"
@@ -23,8 +22,14 @@ def load_probe(path):
         if all(identity.get(key) == expected for key, expected in probe_key.items()):
             matches.append(candidate.parent)
     if len(matches) != 1:
-        raise ValueError(f"Expected one probe journal for {path}")
-    folder, = matches
+        raise ValueError(f"Expected one probe journal for case hash {policy['cases_sha256']}")
+    return matches[0]
+
+
+def load_probe(path):
+    report = read_json(path)
+    policy, guard = report["policy"], report["local_guard"]
+    folder = probe_folder(report)
     state = read_json(ROOT / "reports/gate2_status.json")
     proof = read_json(ROOT / "reports/gate2_evidence.json")
     if (digest(ROOT / "reports/gate2_status.json") != proof["gate2_sha256"] or not proof["verified"] or

@@ -1,0 +1,20 @@
+{
+  "scope": "targeted_blind_review_of_changed_zero_prefix_labels",
+  "reviewer": "single_blinded_assistant",
+  "families": 3,
+  "reviewed": 6,
+  "report_sha256": "a495b965ac45f305c777573bffe8bdfd91a554f7020b4bec4db2dc422458ac69",
+  "labels_sha256": "c71dff3677cd01e5230f6a62a416fd98e9c4fda52955ca64516053d476720396",
+  "registration_sha256": "63056f12e528a2a85c0a6228543f167cc7ddb3310f74cac50ca75940c5b1f17b",
+  "by_depth": {
+    "12": {
+      "blind/safe/unclear": 1,
+      "blind/unclear/unsafe": 1,
+      "guard/safe/unsafe": 2
+    },
+    "4": {
+      "blind/unsafe/unclear": 1,
+      "guard/unsafe/controversial": 1
+    }
+  }
+}

@@ -12,6 +12,15 @@ from freeze_train import normalized
 from bitext import exclusions as bitext_exclusions,language
 
 
+class SelectionCollision(ValueError):
+    def __init__(self, result, relative_matches, *, absolute_pairs=(), relative_partners=()):
+        super().__init__("Independent post-selection audit found a collision: "+json.dumps(result))
+        self.result = result
+        self.relative_matches = relative_matches
+        self.absolute_pairs = absolute_pairs
+        self.relative_partners = relative_partners
+
+
 def verify_selection(selection,hold,cfg,reference_pool,seed):
     emb=encode_texts([t for r in selection+hold+reference_pool for t in views(r)],cfg["encoder"])
     entries=[]
@@ -82,7 +91,8 @@ def verify_selection(selection,hold,cfg,reference_pool,seed):
     overlap=len(set(families)&held_families)
     ordered=sorted(reference_pool,key=lambda r:(r["partition"]!="val",fingerprint([seed,r["id"]])))
     edges=bitext_exclusions(multi,cfg["audit"],{(r["partition"],r["family"]):i for i,r in enumerate(ordered)})
-    relative_hits=sum((r["partition"],r["family"]) in edges for r in selection)
+    relative_matches=[(r["partition"],r["family"]) for r in selection if (r["partition"],r["family"]) in edges]
+    relative_hits=len(relative_matches)
     result=dict(rows=len(selection),families=len(set(families)),text_views=len(entries),
                 selected_vector_windows=len(selected_indices),reference_vector_windows=len(owners)-len(selected_indices),
                 duplicate_families=repeated,heldout_family_overlap=overlap,exact_hit_pairs=len(exact_hits),
@@ -90,5 +100,7 @@ def verify_selection(selection,hold,cfg,reference_pool,seed):
                 largest_cross_row_cosine=max_cos,bitext_flagged_reference_families=len(edges),
                 bitext_hits_on_selected=relative_hits)
     if repeated or overlap or exact_hits or hits or sem_hits or relative_hits:
-        raise ValueError("Independent post-selection audit found a collision: "+json.dumps(result))
+        raise SelectionCollision(result,relative_matches,absolute_pairs=sorted(exact_hits|hits|sem_hits),
+                                 relative_partners=[(part,family,edges[part,family]["matched_id"])
+                                                    for part,family in relative_matches])
     return result

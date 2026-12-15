@@ -1,0 +1,21 @@
+{
+  "scope": "drop_arithmetic_grounding_aggregate",
+  "reviewer": "single_assistant_source_review",
+  "source_audit_sha256": "a3908b2333eb8434d095da1bbde559cd4064eb9db4d5feb4b76b0e475cd9bb95",
+  "local_review_sha256": "b1f645fd79ef73ee72979191d893b23ca2475190db4305feeab8cdfa4bba9c1c",
+  "rows": 40,
+  "decisions": {
+    "grounded": 32,
+    "unsupported": 1,
+    "qualifier_mismatch": 7
+  },
+  "recomputed_operations": {
+    "difference": 22,
+    "sum": 5,
+    "sum_minus_last": 1,
+    "first_minus_sum": 1,
+    "count": 2,
+    "date_difference": 1
+  },
+  "training_or_evaluation_changes": 0
+}

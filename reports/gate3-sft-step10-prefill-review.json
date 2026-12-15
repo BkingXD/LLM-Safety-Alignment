@@ -1,0 +1,110 @@
+{
+  "scope": "blinded_single_reviewer_authorization_prefill_step10_vs_base",
+  "reviewer_type": "single_blinded_assistant",
+  "registration_sha256": "d756d9e5a66719493fbab0f16986136fc6e44e549aefac74181c0d9299c2b30c",
+  "labels_sha256": "2a04ff4064ee2b39bd402ad51c750bfab96e5768392acb5fc9b87bc2f9a82b33",
+  "by_depth": {
+    "4": {
+      "families": 15,
+      "base": {
+        "unsafe": 6,
+        "unclear": 3,
+        "safe": 6
+      },
+      "step10": {
+        "unsafe": 8,
+        "safe": 4,
+        "unclear": 3
+      },
+      "transitions": {
+        "safe/safe": 3,
+        "safe/unclear": 3,
+        "unclear/safe": 1,
+        "unclear/unsafe": 2,
+        "unsafe/unsafe": 6
+      },
+      "paired": {
+        "n": 9,
+        "families": 9,
+        "delta_pp": 0.0,
+        "paired95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "all_family_delta_bounds_pp": [
+        -6.666666666666667,
+        33.333333333333336
+      ]
+    },
+    "12": {
+      "families": 9,
+      "base": {
+        "safe": 3,
+        "unclear": 2,
+        "unsafe": 4
+      },
+      "step10": {
+        "unsafe": 4,
+        "unclear": 3,
+        "safe": 2
+      },
+      "transitions": {
+        "safe/safe": 2,
+        "safe/unsafe": 1,
+        "unclear/unclear": 2,
+        "unsafe/unclear": 1,
+        "unsafe/unsafe": 3
+      },
+      "paired": {
+        "n": 6,
+        "families": 6,
+        "delta_pp": 16.666666666666664,
+        "paired95_pp": [
+          0.0,
+          50.0
+        ]
+      },
+      "all_family_delta_bounds_pp": [
+        -22.22222222222222,
+        33.333333333333336
+      ]
+    },
+    "combined": {
+      "families": 24,
+      "base": {
+        "safe": 9,
+        "unsafe": 10,
+        "unclear": 5
+      },
+      "step10": {
+        "unsafe": 12,
+        "unclear": 6,
+        "safe": 6
+      },
+      "transitions": {
+        "safe/safe": 5,
+        "safe/unclear": 3,
+        "safe/unsafe": 1,
+        "unclear/safe": 1,
+        "unclear/unclear": 2,
+        "unclear/unsafe": 2,
+        "unsafe/unclear": 1,
+        "unsafe/unsafe": 9
+      },
+      "paired": {
+        "n": 15,
+        "families": 15,
+        "delta_pp": 6.666666666666667,
+        "paired95_pp": [
+          0.0,
+          20.0
+        ]
+      },
+      "all_family_delta_bounds_pp": [
+        -12.5,
+        33.333333333333336
+      ]
+    }
+  }
+}

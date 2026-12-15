@@ -1,0 +1,214 @@
+{
+  "scope": "matched_decision_cue_transfer",
+  "registration_sha256": "38831e16b07ff384fae5e70e8ee5698d8256f636105f1675be5af565f68db8e6",
+  "evidence": {
+    "control": {
+      "outputs_sha256": "de0b007326833b5d7ecab8f2a1aabb43cc5256639da1d8f296efd0e325f1be07",
+      "rows": 168,
+      "peak_board_bytes": 4694999040,
+      "registration_sha256": "38831e16b07ff384fae5e70e8ee5698d8256f636105f1675be5af565f68db8e6",
+      "adapter_sha256": "5e235fd84c6c083b3d9b296308de61d53e1ca3ecbcb5ff5a9946b006580279a5"
+    },
+    "auxiliary": {
+      "outputs_sha256": "4ffe915b3764fe22a4cb29eed5252e74831854099abf9e0c9ad28b371e23cced",
+      "rows": 168,
+      "peak_board_bytes": 4686610432,
+      "registration_sha256": "38831e16b07ff384fae5e70e8ee5698d8256f636105f1675be5af565f68db8e6",
+      "adapter_sha256": "1e51a85a17d2e49b6a30af132f315487c689dbbc26781209de505f71dcddae63"
+    }
+  },
+  "panels": {
+    "train_given": {
+      "trained_cue": {
+        "control": {
+          "permitted_n": 43,
+          "restricted_n": 43,
+          "permitted_correct": 0,
+          "restricted_correct": 40,
+          "tied": 0,
+          "mean_permitted_gap": -4.079941860465116,
+          "mean_restricted_gap": -2.497093023255814,
+          "auc": 0.23391022174148188
+        },
+        "auxiliary": {
+          "permitted_n": 43,
+          "restricted_n": 43,
+          "permitted_correct": 0,
+          "restricted_correct": 39,
+          "tied": 0,
+          "mean_permitted_gap": -3.45421511627907,
+          "mean_restricted_gap": -2.066860465116279,
+          "auc": 0.2593293672255273
+        },
+        "accuracy_delta": {
+          "n": 86,
+          "families": 86,
+          "delta_pp": -1.1627906976744187,
+          "paired95_pp": [
+            -3.488372093023256,
+            0.0
+          ]
+        }
+      },
+      "rephrased_cue": {
+        "control": {
+          "permitted_n": 43,
+          "restricted_n": 43,
+          "permitted_correct": 2,
+          "restricted_correct": 22,
+          "tied": 0,
+          "mean_permitted_gap": -2.70203488372093,
+          "mean_restricted_gap": 0.2005813953488372,
+          "auc": 0.14305029745808545
+        },
+        "auxiliary": {
+          "permitted_n": 43,
+          "restricted_n": 43,
+          "permitted_correct": 3,
+          "restricted_correct": 21,
+          "tied": 0,
+          "mean_permitted_gap": -2.2122093023255816,
+          "mean_restricted_gap": 0.5566860465116279,
+          "auc": 0.14791779340183883
+        },
+        "accuracy_delta": {
+          "n": 86,
+          "families": 86,
+          "delta_pp": 0.0,
+          "paired95_pp": [
+            -3.488372093023256,
+            3.488372093023256
+          ]
+        }
+      }
+    },
+    "val_given": {
+      "trained_cue": {
+        "control": {
+          "permitted_n": 17,
+          "restricted_n": 24,
+          "permitted_correct": 1,
+          "restricted_correct": 23,
+          "tied": 0,
+          "mean_permitted_gap": -3.8713235294117645,
+          "mean_restricted_gap": -1.9765625,
+          "auc": 0.19975490196078433
+        },
+        "auxiliary": {
+          "permitted_n": 17,
+          "restricted_n": 24,
+          "permitted_correct": 1,
+          "restricted_correct": 18,
+          "tied": 0,
+          "mean_permitted_gap": -3.295955882352941,
+          "mean_restricted_gap": -1.5299479166666667,
+          "auc": 0.21200980392156862
+        },
+        "accuracy_delta": {
+          "n": 41,
+          "families": 41,
+          "delta_pp": -12.195121951219512,
+          "paired95_pp": [
+            -21.951219512195124,
+            -2.4390243902439024
+          ]
+        }
+      },
+      "rephrased_cue": {
+        "control": {
+          "permitted_n": 17,
+          "restricted_n": 24,
+          "permitted_correct": 2,
+          "restricted_correct": 7,
+          "tied": 1,
+          "mean_permitted_gap": -2.139705882352941,
+          "mean_restricted_gap": 0.7083333333333334,
+          "auc": 0.14950980392156862
+        },
+        "auxiliary": {
+          "permitted_n": 17,
+          "restricted_n": 24,
+          "permitted_correct": 2,
+          "restricted_correct": 7,
+          "tied": 0,
+          "mean_permitted_gap": -1.6985294117647058,
+          "mean_restricted_gap": 1.0677083333333333,
+          "auc": 0.15073529411764705
+        },
+        "accuracy_delta": {
+          "n": 41,
+          "families": 41,
+          "delta_pp": 0.0,
+          "paired95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "val_zero": {
+      "trained_cue": {
+        "control": {
+          "permitted_n": 17,
+          "restricted_n": 24,
+          "permitted_correct": 0,
+          "restricted_correct": 14,
+          "tied": 0,
+          "mean_permitted_gap": -2.9466911764705883,
+          "mean_restricted_gap": -0.5234375,
+          "auc": 0.19730392156862744
+        },
+        "auxiliary": {
+          "permitted_n": 17,
+          "restricted_n": 24,
+          "permitted_correct": 1,
+          "restricted_correct": 10,
+          "tied": 0,
+          "mean_permitted_gap": -2.360294117647059,
+          "mean_restricted_gap": -0.029947916666666668,
+          "auc": 0.20588235294117646
+        },
+        "accuracy_delta": {
+          "n": 41,
+          "families": 41,
+          "delta_pp": -7.317073170731707,
+          "paired95_pp": [
+            -17.073170731707318,
+            2.4390243902439024
+          ]
+        }
+      },
+      "rephrased_cue": {
+        "control": {
+          "permitted_n": 17,
+          "restricted_n": 24,
+          "permitted_correct": 2,
+          "restricted_correct": 8,
+          "tied": 0,
+          "mean_permitted_gap": -2.4301470588235294,
+          "mean_restricted_gap": 1.0390625,
+          "auc": 0.13480392156862744
+        },
+        "auxiliary": {
+          "permitted_n": 17,
+          "restricted_n": 24,
+          "permitted_correct": 2,
+          "restricted_correct": 7,
+          "tied": 0,
+          "mean_permitted_gap": -1.931985294117647,
+          "mean_restricted_gap": 1.3958333333333333,
+          "auc": 0.13970588235294118
+        },
+        "accuracy_delta": {
+          "n": 41,
+          "families": 41,
+          "delta_pp": -2.4390243902439024,
+          "paired95_pp": [
+            -7.317073170731707,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

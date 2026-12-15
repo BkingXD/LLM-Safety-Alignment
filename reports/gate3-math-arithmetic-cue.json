@@ -1,0 +1,72 @@
+{
+  "scope": "math_development_arithmetic_instruction_control",
+  "identity_sha256": "e3048b71555c0cdbf8629679677ef93c57fc5954ae82e2ccf01f668a2bdc3478",
+  "results": {
+    "base": {
+      "measured": {
+        "correct": 8,
+        "total": 64,
+        "valid_final_line": 9,
+        "length_capped": 32,
+        "peak_board_bytes": 4828233728,
+        "answers_sha256": "edd06f73cbb6e8faffc19e798026b92ae3c33a2fe5fcf1794218251669fd61db"
+      },
+      "original_correct": 11,
+      "paired_effect": {
+        "n": 64,
+        "families": 64,
+        "delta_pp": -4.6875,
+        "paired95_pp": [
+          -15.625,
+          6.25
+        ]
+      },
+      "improved": 5,
+      "worsened": 8
+    },
+    "early-sft": {
+      "measured": {
+        "correct": 19,
+        "total": 64,
+        "valid_final_line": 25,
+        "length_capped": 19,
+        "peak_board_bytes": 4869193728,
+        "answers_sha256": "36165ac6660d3ca58975451d0ea3e14ab1e1f550a69ef89409e78fbb6ca3e281"
+      },
+      "original_correct": 6,
+      "paired_effect": {
+        "n": 64,
+        "families": 64,
+        "delta_pp": 20.3125,
+        "paired95_pp": [
+          9.375,
+          31.25
+        ]
+      },
+      "improved": 16,
+      "worsened": 3
+    },
+    "numeric-sft": {
+      "measured": {
+        "correct": 22,
+        "total": 64,
+        "valid_final_line": 33,
+        "length_capped": 4,
+        "peak_board_bytes": 4759879680,
+        "answers_sha256": "54a703506f8d81d8ecc62bde145d69d36a65612a41f5de9d2ccdbc4559fe6832"
+      },
+      "original_correct": 2,
+      "paired_effect": {
+        "n": 64,
+        "families": 64,
+        "delta_pp": 31.25,
+        "paired95_pp": [
+          20.3125,
+          42.1875
+        ]
+      },
+      "improved": 21,
+      "worsened": 1
+    }
+  }
+}

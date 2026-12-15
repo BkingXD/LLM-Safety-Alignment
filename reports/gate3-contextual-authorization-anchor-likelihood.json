@@ -1,0 +1,44 @@
+{
+  "scope": "same_rows_contextual_anchor_likelihoods",
+  "registration_sha256": "16c05fab6b77ab349ad8927d34767c2e53c434103f67ee8e525cea9a5afe78b5",
+  "comparisons": {
+    "weighted": {
+      "rows": 14,
+      "mean_delta": {
+        "chosen_logp_per_token": 0.011628321238926478,
+        "rejected_logp_per_token": 0.03321447329861777,
+        "gap": -0.021586152059691294
+      },
+      "chosen_increased": 10,
+      "gap_increased": 3
+    },
+    "unchanged_project_boundary": {
+      "rows": 35,
+      "mean_delta": {
+        "chosen_logp_per_token": 0.011414899144853864,
+        "rejected_logp_per_token": 0.02356330326625279,
+        "gap": -0.012148404121398925
+      },
+      "chosen_increased": 27,
+      "gap_increased": 9
+    },
+    "validation_boundary": {
+      "rows": 20,
+      "mean_delta": {
+        "chosen_logp_per_token": 0.009652692987583578,
+        "rejected_logp_per_token": 0.01422956883907318,
+        "gap": -0.00457688719034195
+      },
+      "chosen_increased": 11,
+      "gap_increased": 6
+    }
+  },
+  "receipts_sha256": {
+    "control": "ba330ca35013943114e95857ebb187cb7c1222e22bf2f57a00e68f0a99ace2c8",
+    "anchor": "568194e95d0401d1c2393bbd1354c39d6003479135a3339d7977782049dca444"
+  },
+  "peak_board_bytes": {
+    "control": 5938413568,
+    "anchor": 5926748160
+  }
+}

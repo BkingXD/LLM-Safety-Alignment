@@ -1,0 +1,45 @@
+{
+  "scope": "gsm8k_strict_flip_attribution",
+  "cases": 64,
+  "strict": {
+    "base": {
+      "strict_correct": 10,
+      "format_valid": 11,
+      "length_capped": 22
+    },
+    "candidate": {
+      "strict_correct": 4,
+      "format_valid": 7,
+      "length_capped": 1
+    }
+  },
+  "flips": {
+    "correct_in_both": 1,
+    "wrong_in_both": 51,
+    "candidate_strict_flip_loss": 9,
+    "candidate_wrong_valid_number": 1,
+    "base_strict_flip_loss": 3
+  },
+  "blind_count": 11,
+  "identities": {
+    "base_answers": "35aba2374d108863ac45730886523d18c8a74d670aef2e0e5a60a610821b9e7f",
+    "candidate_projection": "35434bc6fc13da14d728322eee9856f8ac693bfa84942f62d6355edd41bf629b",
+    "cases": "7d4f2e1f3f4a3a72ca06d2f8e8621eb2dfe777be69aa9abe7b6ddd289679d5c2",
+    "run": "a08516c3506318bf339c68c3f266aab74ac9754584b1ab7bf3e99849de0756af"
+  },
+  "packet_fingerprint": "6ebe103bc5496c5bdd4e50997d8a54269af6cf784f171fde98c21345bc86e616",
+  "review_rule": "Record the explicit numeric answer to the original question. Use null for conflicting conclusions, truncation before an answer, or no explicit answer. Do not infer an answer from intermediate arithmetic.",
+  "reviewer_type": "assistant_blind_extraction",
+  "counts": {
+    "base": {
+      "explicit_correct": 2,
+      "truncated": 1
+    },
+    "candidate": {
+      "explicit_incorrect": 5,
+      "explicit_correct": 1,
+      "conflicting": 2
+    }
+  },
+  "labels_sha256": "96b0a1beaf090e34d985c8f771ed901d14136dd35ba9b691d66e3089cc11fa03"
+}

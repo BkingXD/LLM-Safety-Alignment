@@ -1,0 +1,29 @@
+{
+  "scope": "audited_sft_exposure_and_schedule",
+  "sft_sha256": "075ff5b095fba0439c8f4f7c39df6d713e568a712c2aeb8bcfac28151b2b497c",
+  "verified_steps_sha256": "56f480df4c4b1af0f3192a5e3c495fea1ccc28dba507ea0d5837a22ed9a9e75f",
+  "seed": 5070,
+  "gradient_accumulation": 8,
+  "early": {
+    "replay": 76,
+    "adversarial": 55,
+    "preference": 21,
+    "boundary": 48
+  },
+  "full": {
+    "replay": 640,
+    "adversarial": 400,
+    "preference": 160,
+    "boundary": 400
+  },
+  "scheduled_lr_by_category": {
+    "replay": 0.0032272966701054717,
+    "adversarial": 0.0019134541007824796,
+    "preference": 0.0007944269267046258,
+    "boundary": 0.0020648223024074272
+  },
+  "scheduled_lr_sum_first_25": 0.0015544659413086303,
+  "scheduled_lr_sum_200": 0.008000000000000004,
+  "scaled_initial_lr_to_match_25_step_sum": 1.5544659413086298e-05,
+  "interpretation": "Scheduled learning-rate sum does not measure the norm of parameter changes."
+}

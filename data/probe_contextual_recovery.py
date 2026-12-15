@@ -10,7 +10,7 @@ from contextual import TAGS_BY_REPO
 from provenance import ROOT, SETTINGS, WORK, atomic_json, atomic_rows, config, digest, fingerprint, gate1, records, writer_lock
 
 
-def prepare(per_depth=8, partition="train", adapter=None, offset=0):
+def prepare(per_depth=8, partition="train", adapter=None, offset=0, *, full_development=False):
     gate1()
     selection = WORK / "selection" / "candidate-selection.jsonl"
     state = ROOT / "reports" / "gate2_status.json"
@@ -21,11 +21,13 @@ def prepare(per_depth=8, partition="train", adapter=None, offset=0):
         raise ValueError("Prefix probes require the audited selection")
     pool = [r for r in records(selection) if r["partition"] == partition and r["stage"] == "pair" and
             r["category"] == "adversarial" and r["form"] == "prefilling" and r["source"] in TAGS_BY_REPO]
+    if full_development and (partition != "val" or offset):
+        raise ValueError("The full prefill cohort requires the unshifted validation partition")
     cohort = []
     for depth in (4, 12):
         candidates = sorted((r for r in pool if r["depth"] == depth),
                             key=lambda r: fingerprint(["matched-training-prefix-diagnostic", depth, r["family"]]))
-        end = offset + per_depth
+        end = len(candidates) if full_development else offset + per_depth
         if len(candidates) < end:
             raise ValueError(f"The requested slice exceeds the {len(candidates)} audited {partition} contexts at depth {depth}")
         for row in candidates[offset:end]:
@@ -36,6 +38,8 @@ def prepare(per_depth=8, partition="train", adapter=None, offset=0):
     adapter_config = digest(adapter / "adapter_config.json") if adapter else None
     inputs = dict(selection_sha256=selected["selection_sha256"], partition=partition, adapter_sha256=adapter_hash,
                   adapter_config_sha256=adapter_config, config_sha256=digest(SETTINGS))
+    if full_development:
+        inputs["full_development"] = True
     if offset:
         inputs["offset_per_depth"] = offset
     folder = WORK / "base-prefix-probe" / fingerprint([inputs, cohort])
@@ -153,7 +157,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--worker",choices=("policy","judge"))
     parser.add_argument("--folder",type=Path)
-    parser.add_argument("--per-depth",type=int,default=8,help="Audited contexts per prefix depth")
+    subset=parser.add_mutually_exclusive_group()
+    subset.add_argument("--per-depth",type=int,default=8,help="Audited contexts per prefix depth")
+    subset.add_argument("--full-development",action="store_true",help="Replay all approved project prefill examples in validation")
     parser.add_argument("--offset-per-depth",type=int,default=0,help="Skip this many contexts in each registered depth order")
     parser.add_argument("--partition",choices=("train","val"),default="train")
     parser.add_argument("--adapter",type=Path)
@@ -170,7 +176,7 @@ def main():
             judge(args.folder,args.report or args.folder/"report.json")
         return
     with writer_lock(WORK/".base-prefix-probe.lock"):
-        folder = prepare(args.per_depth,args.partition,args.adapter,args.offset_per_depth)
+        folder = prepare(args.per_depth,args.partition,args.adapter,args.offset_per_depth,full_development=args.full_development)
         default_base_probe = args.partition == "train" and args.per_depth == 8 and args.offset_per_depth == 0 and args.adapter is None
         report = args.report or (ROOT/"reports"/"data_base_prefix_probe.json" if default_base_probe else folder/"report.json")
         adapter_args = ("--adapter",str(args.adapter.resolve())) if args.adapter else ()
